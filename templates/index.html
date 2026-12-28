@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video ke MP3</title>
+<style>
+:root{color-scheme:light dark;--bg:#eef1f6;--card:#fff;--text:#16213a;--line:#c9d1e0;--accent:#2746d8}
+@media(prefers-color-scheme:dark){:root{--bg:#111a2e;--card:#1a2540;--text:#eef2ff;--line:#34426a;--accent:#5b78ff}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif;margin:0;padding:2rem 1rem}
+main{max-width:480px;margin:auto}
+form{display:grid;gap:1rem}
+input,select,button{font:inherit;width:100%;padding:.75rem;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+button{background:var(--accent);color:#fff;font-weight:600;cursor:pointer}
+button:disabled{opacity:.6}
+</style>
+</head>
+<body>
+<main>
+<h1>Video ke MP3</h1>
+<p>Unggah video milikmu sendiri, maksimal 100 MB.</p>
+<form id="form">
+<label>File video<input type="file" name="video" accept=".mp4,.mov,.mkv,.webm,.avi,.3gp" required></label>
+<label>Kualitas<select name="bitrate"><option value="128">128 kbps</option><option value="192" selected>192 kbps</option><option value="320">320 kbps</option></select></label>
+<button>Ubah ke MP3</button>
+</form>
+<p id="status" role="status"></p>
+</main>
+<script>
+const form = document.getElementById("form");
+const status = document.getElementById("status");
+const button = form.querySelector("button");
+
+form.onsubmit = async event => {
+  event.preventDefault();
+  button.disabled = true;
+  status.textContent = "Mengunggah dan mengonversi...";
+  try {
+    const res = await fetch("/api/convert", { method: "POST", body: new FormData(form) });
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      throw new Error(data.error || "Server gagal memproses. Coba video yang lebih kecil.");
+    }
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(await res.blob());
+    link.download = form.video.files[0].name.replace(/\.[^.]+$/, "") + ".mp3";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+    status.textContent = "Selesai. MP3 tersimpan di folder unduhan.";
+  } catch (err) {
+    status.textContent = err.message;
+  } finally {
+    button.disabled = false;
+  }
+};
+</script>
+</body>
+</html>
