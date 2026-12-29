@@ -1447,6 +1447,436 @@ button:disabled { opacity: 0.65; cursor: not-allowed; }
   box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.82), 0 8px 18px -10px rgba(42, 28, 16, 0.26);
 }
 
+
+/* ========== 3D COVER FLOW NOW PLAYING OVERLAY ========== */
+.np-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: max(1rem, env(safe-area-inset-top)) 1rem max(1.1rem, env(safe-area-inset-bottom));
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(28px) scale(0.985);
+  transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1), transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+  background: #0b0a0e;
+  color: #fff;
+}
+
+.np-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.np-bg {
+  position: absolute;
+  inset: -40px;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(78px) saturate(1.75) brightness(0.42);
+  transform: scale(1.18);
+  transition: background-image 0.5s ease;
+  pointer-events: none;
+}
+
+.np-bg-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 50% 44%, rgba(0, 0, 0, 0.08) 0%, rgba(8, 7, 12, 0.62) 66%, rgba(6, 6, 10, 0.92) 100%),
+    linear-gradient(180deg, rgba(8, 7, 12, 0.45) 0%, transparent 32%, transparent 66%, rgba(6, 6, 10, 0.72) 100%);
+  pointer-events: none;
+}
+
+[data-theme="glass-light"] .np-overlay {
+  background: #1c1614;
+}
+
+[data-theme="glass-light"] .np-bg {
+  filter: blur(74px) saturate(1.65) brightness(0.56);
+}
+
+.np-top, .np-center, .np-bottom, .np-foot {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 720px;
+}
+
+.np-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.np-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.36rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(16px) saturate(155%);
+  -webkit-backdrop-filter: blur(16px) saturate(155%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.94);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+.np-brand-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff7b4a;
+  box-shadow: 0 0 10px rgba(255, 123, 74, 0.85);
+}
+
+.np-icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.np-icon-btn:hover { background: rgba(255, 255, 255, 0.22); }
+.np-icon-btn.fav-on { color: #fb7185; border-color: rgba(251, 113, 133, 0.55); background: rgba(244, 63, 94, 0.22); }
+
+/* 3D Cover Flow Stage */
+.np-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.95rem;
+  min-height: 0;
+  padding: 0.5rem 0;
+}
+
+.cf-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(275px, 44vh, 340px);
+  perspective: 1100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  overflow: visible;
+}
+
+.cf-stage:active { cursor: grabbing; }
+
+.cf-card {
+  position: absolute;
+  width: clamp(210px, 56vw, 260px);
+  height: clamp(255px, 66vw, 312px);
+  border-radius: 22px;
+  overflow: hidden;
+  background: rgba(28, 26, 32, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  box-shadow: 0 28px 60px -18px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  display: flex;
+  flex-direction: column;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.46s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.42s ease,
+    filter 0.42s ease;
+  will-change: transform, opacity;
+  cursor: pointer;
+}
+
+.cf-stage.dragging .cf-card {
+  transition: none !important;
+}
+
+.cf-card-art {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  background: #18161c;
+}
+
+.cf-card-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.cf-card-meta {
+  padding: 0.68rem 0.82rem 0.74rem;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.cf-card-artist {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.01em;
+}
+
+.cf-card-title {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.82);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 0.08rem;
+}
+
+.np-swipe-hint {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.56);
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Bottom Controls: Seekbar + Liquid Glass Pill Dock */
+.np-bottom {
+  display: grid;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.np-seek-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0 0.25rem;
+}
+
+.np-time {
+  font-size: 0.74rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.84);
+  min-width: 38px;
+}
+
+.np-time.right { text-align: right; }
+
+.np-seek {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  outline: none;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.np-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid rgba(255, 123, 74, 0.9);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  transition: transform 0.14s ease;
+}
+
+.np-seek:active::-webkit-slider-thumb { transform: scale(1.22); }
+
+.np-seek::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid rgba(255, 123, 74, 0.9);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+/* Liquid Glass Pill Control Bar (matches Photo 1) */
+.np-dock {
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 20px 44px -14px rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.np-ctrl-group {
+  display: flex;
+  align-items: center;
+  gap: 0.12rem;
+  flex-shrink: 0;
+}
+
+.np-ctrl-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.92);
+  flex-shrink: 0;
+}
+
+.np-ctrl-btn:hover { background: rgba(255, 255, 255, 0.16); }
+.np-ctrl-btn.play-main { width: 42px; height: 42px; background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.32); }
+.np-ctrl-btn.fav-on { color: #fb7185; }
+
+.np-mini-pill {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 0.65rem 0 0.38rem;
+  border-radius: 14px;
+  background: rgba(14, 12, 16, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.np-mini-pill img {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #222;
+}
+
+.np-mini-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.np-mini-artist {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+}
+
+.np-mini-title {
+  font-size: 0.64rem;
+  color: rgba(255, 255, 255, 0.66);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+}
+
+.np-wave {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.np-wave span {
+  width: 2.5px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  transition: height 0.2s ease;
+}
+
+.np-wave.playing span:nth-child(1) { animation: npWave 0.9s ease-in-out infinite; }
+.np-wave.playing span:nth-child(2) { animation: npWave 0.75s ease-in-out 0.15s infinite; }
+.np-wave.playing span:nth-child(3) { animation: npWave 0.85s ease-in-out 0.3s infinite; }
+
+@keyframes npWave {
+  0%, 100% { height: 4px; }
+  50% { height: 14px; }
+}
+
+.np-mini-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.np-mini-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ff7b4a, #f43f5e);
+  transition: width 0.25s linear;
+}
+
+.np-foot {
+  text-align: center;
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.44);
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 520px) {
+  .np-dock { padding: 0.42rem 0.45rem; gap: 0.2rem; }
+  .np-ctrl-btn { width: 34px; height: 34px; }
+  .np-ctrl-btn.play-main { width: 38px; height: 38px; }
+  .np-mini-pill { height: 40px; padding: 0 0.48rem 0 0.3rem; gap: 0.38rem; }
+  .np-mini-pill img { width: 28px; height: 28px; }
+  .np-wave { display: none; }
+}
+
+/* Make mini-player meta visually clickable */
+.mini-player .player-meta:hover .player-title {
+  color: #ff9c73;
+}
+
 </style>
 </head>
 <body>
@@ -1541,6 +1971,70 @@ button:disabled { opacity: 0.65; cursor: not-allowed; }
   <div class="player-progress"><div id="playerProgressFill" class="player-progress-fill"></div></div>
 </div>
 
+
+<!-- 3D Cover Flow Now Playing Overlay -->
+<div id="nowPlayingOverlay" class="np-overlay" role="dialog" aria-modal="true" aria-label="Pemutar Layar Penuh">
+  <div id="npBg" class="np-bg" aria-hidden="true"></div>
+  <div class="np-bg-scrim" aria-hidden="true"></div>
+
+  <div class="np-top">
+    <button id="npCloseBtn" class="np-icon-btn" type="button" aria-label="Kecilkan pemutar" title="Kembali">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="np-brand">
+      <span class="np-brand-dot"></span>
+      <span>Converter Lagu</span>
+    </div>
+    <button id="npTopFavBtn" class="np-icon-btn" type="button" aria-label="Sukai lagu" title="Favorit"></button>
+  </div>
+
+  <div class="np-center">
+    <div id="cfStage" class="cf-stage" aria-label="Geser kiri atau kanan untuk mengganti lagu"></div>
+    <div id="npSwipeHint" class="np-swipe-hint">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      <span>Geser kiri / kanan untuk ganti lagu</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+    </div>
+  </div>
+
+  <div class="np-bottom">
+    <div class="np-seek-wrap">
+      <span id="npTimeCur" class="np-time">0:00</span>
+      <input id="npSeek" class="np-seek" type="range" min="0" max="100" step="0.5" value="0" aria-label="Geser posisi detik lagu">
+      <span id="npTimeDur" class="np-time right">0:00</span>
+    </div>
+
+    <div class="np-dock">
+      <div class="np-ctrl-group">
+        <button id="npPrevBtn" class="np-ctrl-btn" type="button" aria-label="Lagu sebelumnya" title="Sebelumnya">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 20 9 12l10-8v16zM7 4H5v16h2V4z"/></svg>
+        </button>
+        <button id="npPlayBtn" class="np-ctrl-btn play-main" type="button" aria-label="Putar atau jeda"></button>
+        <button id="npNextBtn" class="np-ctrl-btn" type="button" aria-label="Lagu berikutnya" title="Berikutnya">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M5 4l10 8-10 8V4zm12 0h2v16h-2V4z"/></svg>
+        </button>
+      </div>
+
+      <div class="np-mini-pill">
+        <img id="npMiniThumb" src="" alt="">
+        <div class="np-mini-text">
+          <div id="npMiniArtist" class="np-mini-artist">—</div>
+          <div id="npMiniTitle" class="np-mini-title">—</div>
+        </div>
+        <div id="npWave" class="np-wave" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="np-mini-bar"><div id="npMiniBarFill" class="np-mini-bar-fill"></div></div>
+      </div>
+
+      <div class="np-ctrl-group">
+        <button id="npMuteBtn" class="np-ctrl-btn" type="button" aria-label="Bisukan suara" title="Suara"></button>
+        <button id="npDlBtn" class="np-ctrl-btn" type="button" aria-label="Unduh lagu" title="Unduh"></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="np-foot">MP3 &amp; MP4 • Converter Lagu</div>
+</div>
+
 <!-- Hidden YouTube IFrame Player -->
 <div id="ytPlayerWrap"><div id="ytPlayer"></div></div>
 
@@ -1605,7 +2099,9 @@ const ICON = {
   copy: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
   shuffle: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 4 3 3-3 3"/><path d="m18 14 3 3-3 3"/><path d="M3 7h4l10 10h4"/><path d="M3 17h4l2-2"/><path d="m14 9 3-2h4"/></svg>`,
   sun: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
-  moon: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`
+  moon: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
+  volOn: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`,
+  volOff: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`
 };
 
 function readJSON(k, fb) { try { return JSON.parse(localStorage.getItem(k)) ?? fb; } catch { return fb; } }
@@ -1839,31 +2335,197 @@ window.onYouTubeIframeAPIReady = () => {
   document.head.appendChild(tag);
 })();
 
+let isSeeking = false, isMuted = false, npOpen = false, cfOffsetPx = 0;
+
+function formatTime(sec) {
+  sec = Math.max(0, Math.floor(Number(sec) || 0));
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = sec % 60;
+  if (h > 0) return `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  return `${m}:${String(s).padStart(2, "0")}`;
+}
+
+function parseDurationStr(str) {
+  if (!str) return 0;
+  const parts = String(str).trim().split(":").map(n => parseInt(n, 10));
+  if (parts.some(isNaN)) return 0;
+  return parts.reduce((acc, v) => acc * 60 + v, 0);
+}
+
+function updateSeekFill(pct) {
+  const clamped = Math.max(0, Math.min(100, pct || 0));
+  const seek = $("npSeek");
+  if (seek) {
+    seek.style.background = `linear-gradient(90deg, #ff7b4a 0%, #f43f5e ${clamped}%, rgba(255,255,255,0.22) ${clamped}%)`;
+  }
+  const mb = $("npMiniBarFill");
+  if (mb) mb.style.width = `${clamped}%`;
+  const pb = $("playerProgressFill");
+  if (pb) pb.style.width = `${clamped}%`;
+}
+
 function startProgress() {
   stopProgress();
   progressTimer = setInterval(() => {
     if (!ytPlayer || !ytReady || typeof ytPlayer.getCurrentTime !== "function") return;
+    if (isSeeking) return;
     const cur = ytPlayer.getCurrentTime() || 0;
-    const dur = ytPlayer.getDuration() || 1;
-    $("playerProgressFill").style.width = `${Math.min(100, (cur / dur) * 100)}%`;
-  }, 400);
+    const ytDur = typeof ytPlayer.getDuration === "function" ? (ytPlayer.getDuration() || 0) : 0;
+    const fallbackDur = parseDurationStr(state.currentTrack?.duration);
+    const dur = ytDur > 0 ? ytDur : fallbackDur;
+    const pct = dur > 0 ? (cur / dur) * 100 : 0;
+    updateSeekFill(pct);
+    $("npTimeCur").textContent = formatTime(cur);
+    $("npTimeDur").textContent = dur > 0 ? formatTime(dur) : (state.currentTrack?.duration || "0:00");
+    if (dur > 0) {
+      $("npSeek").max = String(dur);
+      $("npSeek").value = String(Math.min(dur, cur));
+    }
+  }, 300);
 }
 function stopProgress() { clearInterval(progressTimer); progressTimer = null; }
 
-function playTrack(track, queueList = null) {
+function getCurrentIndex() {
+  if (!state.queue.length || !state.currentTrack) return -1;
+  return state.queue.findIndex(t => t.url === state.currentTrack.url);
+}
+
+function renderCoverFlow(dragFraction = 0) {
+  const stage = $("cfStage");
+  if (!stage) return;
+  const q = state.queue.length ? state.queue : (state.currentTrack ? [state.currentTrack] : []);
+  if (!q.length) { stage.innerHTML = ""; return; }
+  const activeIdx = Math.max(0, q.findIndex(t => state.currentTrack && t.url === state.currentTrack.url));
+
+  // Build cards once per queue/track change if count or identity changed
+  const key = q.map(t => t.url).join("|");
+  if (stage.dataset.queueKey !== key) {
+    stage.dataset.queueKey = key;
+    stage.innerHTML = "";
+    q.forEach((track, i) => {
+      const card = document.createElement("div");
+      card.className = "cf-card";
+      card.dataset.index = String(i);
+      const art = document.createElement("div");
+      art.className = "cf-card-art";
+      const img = document.createElement("img");
+      img.src = track.thumbnail || FALLBACK_THUMB;
+      img.alt = track.title || "";
+      img.onerror = () => { img.onerror = null; img.src = FALLBACK_THUMB; };
+      art.appendChild(img);
+
+      const meta = document.createElement("div");
+      meta.className = "cf-card-meta";
+      const artist = document.createElement("div");
+      artist.className = "cf-card-artist";
+      artist.textContent = track.uploader || "YouTube";
+      const title = document.createElement("div");
+      title.className = "cf-card-title";
+      title.textContent = track.title || "Lagu";
+      meta.append(artist, title);
+
+      card.append(art, meta);
+      card.addEventListener("click", () => {
+        if (stage.dataset.justDragged === "1") return;
+        const curIdx = getCurrentIndex();
+        if (i !== curIdx) {
+          playTrack(q[i], q, false);
+        } else {
+          togglePlayPause();
+        }
+      });
+      stage.appendChild(card);
+    });
+  }
+
+  const isMobile = window.innerWidth < 560;
+  const stepX = isMobile ? 88 : 132;
+  const cards = stage.querySelectorAll(".cf-card");
+  cards.forEach((card, i) => {
+    const rel = (i - activeIdx) + dragFraction;
+    const abs = Math.abs(rel);
+    if (abs > 3.2) {
+      card.style.opacity = "0";
+      card.style.pointerEvents = "none";
+      card.style.transform = `translate3d(${rel * stepX}px, 0, -280px) scale(0.65)`;
+      return;
+    }
+    const tx = rel * stepX * (1 - Math.min(abs, 2.5) * 0.12);
+    const tz = -abs * 110;
+    const rotY = Math.max(-42, Math.min(42, -rel * 22));
+    const scale = Math.max(0.68, 1 - abs * 0.13);
+    const opacity = Math.max(0, 1 - abs * 0.24);
+    const brightness = Math.max(0.55, 1 - abs * 0.16);
+    card.style.zIndex = String(Math.round(50 - abs * 10));
+    card.style.opacity = String(opacity);
+    card.style.filter = `brightness(${brightness})`;
+    card.style.pointerEvents = abs < 2.6 ? "auto" : "none";
+    card.style.transform = `translate3d(${tx}px, 0, ${tz}px) rotateY(${rotY}deg) scale(${scale})`;
+  });
+
+  const hint = $("npSwipeHint");
+  if (hint) hint.style.opacity = q.length > 1 ? "1" : "0.35";
+}
+
+function openNowPlaying() {
+  if (!state.currentTrack) return;
+  npOpen = true;
+  $("nowPlayingOverlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+  syncNowPlaying();
+}
+
+function closeNowPlaying() {
+  npOpen = false;
+  $("nowPlayingOverlay").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+function syncNowPlaying() {
+  const ov = $("nowPlayingOverlay");
+  const t = state.currentTrack;
+  if (!t || !ov) return;
+  const thumb = t.thumbnail || FALLBACK_THUMB;
+  $("npBg").style.backgroundImage = `url("${thumb}")`;
+  $("npMiniThumb").src = thumb;
+  $("npMiniThumb").onerror = () => { $("npMiniThumb").onerror = null; $("npMiniThumb").src = FALLBACK_THUMB; };
+  $("npMiniArtist").textContent = t.uploader || "YouTube";
+  $("npMiniTitle").textContent = t.title || "Lagu";
+  $("npPlayBtn").innerHTML = state.isPlaying ? ICON.pause : ICON.play;
+  $("npWave").classList.toggle("playing", state.isPlaying);
+  const liked = isFav(t.url);
+  $("npTopFavBtn").classList.toggle("fav-on", liked);
+  $("npTopFavBtn").innerHTML = liked ? ICON.heartFill : ICON.heart;
+  $("npMuteBtn").innerHTML = isMuted ? ICON.volOff : ICON.volOn;
+  $("npDlBtn").innerHTML = ICON.dl;
+  renderCoverFlow(0);
+}
+
+function playTrack(track, queueList = null, shouldOpen = true) {
   const vid = extractVideoId(track.url);
   if (!vid) return toast("Link video tidak mendukung pemutaran langsung.", "error");
-  if (Array.isArray(queueList) && queueList.length) state.queue = queueList.filter(x => extractVideoId(x.url));
+  if (Array.isArray(queueList) && queueList.length) {
+    state.queue = queueList.filter(x => extractVideoId(x.url));
+  } else if (!state.queue.length || !state.queue.some(x => x.url === track.url)) {
+    state.queue = [track];
+  }
   state.currentTrack = track;
   state.isPlaying = true;
-  $("playerProgressFill").style.width = "0%";
+  updateSeekFill(0);
+  const fDur = parseDurationStr(track.duration);
+  $("npTimeCur").textContent = "0:00";
+  $("npTimeDur").textContent = fDur > 0 ? formatTime(fDur) : (track.duration || "0:00");
+  $("npSeek").max = String(fDur > 0 ? fDur : 100);
+  $("npSeek").value = "0";
   if (ytReady && ytPlayer && typeof ytPlayer.loadVideoById === "function") {
     ytPlayer.loadVideoById(vid);
   } else {
     pendingVideoId = vid;
   }
   syncMiniPlayer();
-  toast(`Memutar: ${track.title}`, "info", 2200);
+  if (shouldOpen) openNowPlaying();
+  else syncNowPlaying();
 }
 
 function togglePlayPause() {
@@ -1873,16 +2535,23 @@ function togglePlayPause() {
   else ytPlayer.playVideo();
 }
 
-function playNext() {
+function playNext(autoOpen = false) {
   if (!state.queue.length || !state.currentTrack) return;
-  const idx = state.queue.findIndex(t => t.url === state.currentTrack.url);
+  const idx = getCurrentIndex();
   const next = state.queue[(idx + 1) % state.queue.length];
-  if (next) playTrack(next);
+  if (next) playTrack(next, state.queue, autoOpen || npOpen);
+}
+
+function playPrev(autoOpen = false) {
+  if (!state.queue.length || !state.currentTrack) return;
+  const idx = getCurrentIndex();
+  const prev = state.queue[(idx - 1 + state.queue.length) % state.queue.length];
+  if (prev) playTrack(prev, state.queue, autoOpen || npOpen);
 }
 
 function syncMiniPlayer() {
   const mp = $("miniPlayer");
-  if (!state.currentTrack) { mp.classList.remove("visible"); return; }
+  if (!state.currentTrack) { mp.classList.remove("visible"); closeNowPlaying(); return; }
   mp.classList.add("visible");
   $("playerTitle").textContent = state.currentTrack.title;
   $("playerArtist").textContent = state.currentTrack.uploader || "YouTube";
@@ -1892,12 +2561,118 @@ function syncMiniPlayer() {
   $("playerFavBtn").innerHTML = liked ? ICON.heartFill : ICON.heart;
   $("playerDlBtn").innerHTML = ICON.dl;
   document.querySelectorAll(".track-row").forEach(r => r.classList.toggle("is-playing", r.dataset.url === state.currentTrack.url));
+  if (npOpen) syncNowPlaying();
 }
 
+$("playerMeta").onclick = openNowPlaying;
 $("playerPlayBtn").onclick = togglePlayPause;
-$("playerNextBtn").onclick = playNext;
+$("playerNextBtn").onclick = () => playNext(false);
 $("playerFavBtn").onclick = () => { if (state.currentTrack) { toggleFav(state.currentTrack); syncMiniPlayer(); } };
 $("playerDlBtn").onclick = () => { if (state.currentTrack) triggerDownload(state.currentTrack, state.prefs.format, state.prefs.quality, $("miniPlayer"), $("playerDlBtn"), () => { $("playerDlBtn").innerHTML = ICON.dl; }); };
+
+/* Now Playing Controls */
+$("npCloseBtn").onclick = closeNowPlaying;
+$("npPlayBtn").onclick = togglePlayPause;
+$("npPrevBtn").onclick = () => playPrev(true);
+$("npNextBtn").onclick = () => playNext(true);
+$("npTopFavBtn").onclick = () => { if (state.currentTrack) { toggleFav(state.currentTrack); syncMiniPlayer(); syncNowPlaying(); } };
+$("npDlBtn").onclick = () => { if (state.currentTrack) triggerDownload(state.currentTrack, state.prefs.format, state.prefs.quality, $("nowPlayingOverlay"), $("npDlBtn"), () => { $("npDlBtn").innerHTML = ICON.dl; }); };
+$("npMuteBtn").onclick = () => {
+  if (!ytReady || !ytPlayer) return;
+  if (isMuted) { ytPlayer.unMute?.(); isMuted = false; }
+  else { ytPlayer.mute?.(); isMuted = true; }
+  $("npMuteBtn").innerHTML = isMuted ? ICON.volOff : ICON.volOn;
+};
+
+/* Interactive Seek Slider (pilih detik ke berapa) */
+const npSeekEl = $("npSeek");
+npSeekEl.addEventListener("pointerdown", () => { isSeeking = true; });
+npSeekEl.addEventListener("input", () => {
+  isSeeking = true;
+  const val = parseFloat(npSeekEl.value) || 0;
+  const max = parseFloat(npSeekEl.max) || 1;
+  $("npTimeCur").textContent = formatTime(val);
+  updateSeekFill((val / max) * 100);
+});
+function commitSeek() {
+  if (!isSeeking) return;
+  const target = parseFloat(npSeekEl.value) || 0;
+  isSeeking = false;
+  if (ytReady && ytPlayer && typeof ytPlayer.seekTo === "function") {
+    ytPlayer.seekTo(target, true);
+  }
+}
+npSeekEl.addEventListener("change", commitSeek);
+npSeekEl.addEventListener("pointerup", commitSeek);
+npSeekEl.addEventListener("pointercancel", () => { isSeeking = false; });
+
+/* Swipe Left / Right on Cover Flow Stage */
+(() => {
+  const stage = $("cfStage");
+  if (!stage) return;
+  let dragging = false, moved = false, pid = null, startX = 0, lastDx = 0, startTime = 0;
+
+  stage.addEventListener("pointerdown", e => {
+    if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+    if (state.queue.length < 2) return;
+    dragging = true;
+    moved = false;
+    pid = e.pointerId;
+    startX = e.clientX;
+    lastDx = 0;
+    startTime = Date.now();
+    stage.dataset.justDragged = "0";
+  });
+
+  window.addEventListener("pointermove", e => {
+    if (!dragging || e.pointerId !== pid) return;
+    const dx = e.clientX - startX;
+    if (!moved && Math.abs(dx) > 6) {
+      moved = true;
+      stage.classList.add("dragging");
+    }
+    if (!moved) return;
+    lastDx = dx;
+    const step = window.innerWidth < 560 ? 150 : 190;
+    const frac = Math.max(-1.15, Math.min(1.15, dx / step));
+    renderCoverFlow(frac);
+  }, { passive: true });
+
+  function finishDrag(e) {
+    if (!dragging || (e && e.pointerId !== pid)) return;
+    const wasMoved = moved;
+    const dx = lastDx;
+    const dt = Math.max(1, Date.now() - startTime);
+    const vel = dx / dt;
+    dragging = false;
+    moved = false;
+    pid = null;
+    stage.classList.remove("dragging");
+
+    if (wasMoved) {
+      stage.dataset.justDragged = "1";
+      setTimeout(() => { stage.dataset.justDragged = "0"; }, 120);
+      const threshold = 48;
+      if (dx < -threshold || vel < -0.45) {
+        playNext(true);
+      } else if (dx > threshold || vel > 0.45) {
+        playPrev(true);
+      } else {
+        renderCoverFlow(0);
+      }
+    }
+  }
+  window.addEventListener("pointerup", finishDrag);
+  window.addEventListener("pointercancel", finishDrag);
+  window.addEventListener("resize", () => { if (npOpen) renderCoverFlow(0); });
+  window.addEventListener("keydown", e => {
+    if (!npOpen) return;
+    if (e.key === "Escape") closeNowPlaying();
+    else if (e.key === "ArrowRight") playNext(true);
+    else if (e.key === "ArrowLeft") playPrev(true);
+    else if (e.key === " ") { e.preventDefault(); togglePlayPause(); }
+  });
+})();
 
 /* ===== Favorites, History & Prefs ===== */
 function isFav(url) { return state.favs.some(f => f.url === url); }
