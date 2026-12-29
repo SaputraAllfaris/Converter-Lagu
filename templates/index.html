@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="glass-light">
+<html lang="id" data-theme="glass-dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#c8b9a8">
-<title>Unduh MP3 &amp; MP4 — Liquid Glass</title>
+<meta name="theme-color" content="#121114">
+<title>Converter Lagu — MP3 &amp; MP4</title>
 <style>
 :root {
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
   --spring: cubic-bezier(0.22, 1, 0.36, 1);
   --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
 
-  /* Light Warm Spatial Glass (inspired by reference) */
+  /* Light Theme — Original Warm Backdrop + Crystal-Clear Glass */
   --bg-base: #b8a898;
   --bg-mesh:
     radial-gradient(950px 620px at 14% 12%, rgba(255, 241, 222, 0.92), transparent 62%),
@@ -19,61 +19,64 @@
     radial-gradient(760px 640px at 78% 88%, rgba(164, 129, 98, 0.82), transparent 62%),
     radial-gradient(680px 560px at 18% 86%, rgba(119, 107, 99, 0.72), transparent 64%),
     linear-gradient(135deg, #d7c7b7 0%, #9b8878 52%, #7c6b5e 100%);
-  --orb-1: rgba(255, 226, 186, 0.55);
-  --orb-2: rgba(212, 168, 124, 0.45);
-  --orb-3: rgba(145, 165, 200, 0.3);
+  --orb-1: rgba(255, 226, 186, 0.50);
+  --orb-2: rgba(212, 168, 124, 0.42);
+  --orb-3: rgba(145, 165, 200, 0.28);
 
-  --glass-shell: rgba(255, 252, 248, 0.08);
+  --glass-shell: rgba(255, 255, 255, 0.08);
   --glass-card: rgba(255, 255, 255, 0.09);
   --glass-card-hover: rgba(255, 255, 255, 0.18);
-  --glass-pill: rgba(255, 255, 255, 0.13);
-  --glass-pill-active: rgba(255, 255, 255, 0.92);
-  --glass-input: rgba(255, 255, 255, 0.05);
-  --glass-modal: rgba(255, 250, 245, 0.30);
+  --glass-pill: rgba(255, 255, 255, 0.12);
+  --glass-pill-active: rgba(255, 255, 255, 0.34);
+  --glass-input: rgba(255, 255, 255, 0.10);
+  --glass-modal: rgba(255, 252, 248, 0.28);
   --glass-border: rgba(255, 255, 255, 0.68);
-  --glass-border-soft: rgba(255, 255, 255, 0.42);
-  --glass-shine: inset 0 1.5px 1px rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(255, 255, 255, 0.22), inset 1px 0 0 rgba(255, 255, 255, 0.3);
-  --glass-shadow: 0 28px 64px -22px rgba(42, 28, 16, 0.38), 0 8px 24px -10px rgba(42, 28, 16, 0.2);
+  --glass-border-soft: rgba(255, 255, 255, 0.40);
+  --glass-shine: inset 0 1.5px 1px rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(255, 255, 255, 0.22);
+  --glass-shadow: 0 22px 54px -22px rgba(42, 28, 16, 0.32), 0 8px 20px -10px rgba(42, 28, 16, 0.16);
 
   --text: #1c1917;
   --text-soft: rgba(28, 25, 23, 0.74);
-  --text-faint: rgba(28, 25, 23, 0.55);
+  --text-faint: rgba(28, 25, 23, 0.54);
   --text-on-active: #111827;
-  --accent: #ffffff;
-  --accent-warm: #c28852;
-  --accent-warm-soft: rgba(194, 136, 82, 0.28);
+  --accent-warm: #e86b3a;
+  --accent-pink: #f43f5e;
+  --accent-warm-grad: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(232, 107, 58, 0.14));
   --success: #059669;
   --danger: #e11d48;
+  --player-bg: rgba(255, 255, 255, 0.18);
 }
 
 [data-theme="glass-dark"] {
-  --bg-base: #121114;
+  --bg-base: #0d0c10;
   --bg-mesh:
-    radial-gradient(900px 600px at 14% 12%, rgba(92, 68, 52, 0.58), transparent 62%),
-    radial-gradient(780px 560px at 88% 16%, rgba(44, 62, 102, 0.52), transparent 60%),
-    radial-gradient(760px 600px at 78% 88%, rgba(78, 54, 40, 0.55), transparent 62%),
-    radial-gradient(640px 540px at 18% 86%, rgba(34, 42, 66, 0.55), transparent 64%),
-    linear-gradient(135deg, #1b191c 0%, #101218 55%, #171316 100%);
-  --orb-1: rgba(235, 168, 102, 0.24);
-  --orb-2: rgba(96, 148, 255, 0.22);
-  --orb-3: rgba(168, 120, 220, 0.18);
+    radial-gradient(900px 600px at 14% 12%, rgba(128, 56, 36, 0.42), transparent 62%),
+    radial-gradient(780px 560px at 88% 16%, rgba(88, 36, 78, 0.42), transparent 60%),
+    radial-gradient(760px 600px at 78% 88%, rgba(64, 42, 30, 0.48), transparent 62%),
+    radial-gradient(640px 540px at 18% 86%, rgba(28, 36, 62, 0.52), transparent 64%),
+    linear-gradient(135deg, #161214 0%, #0b0b0f 55%, #120e12 100%);
+  --orb-1: rgba(232, 107, 58, 0.20);
+  --orb-2: rgba(186, 64, 130, 0.18);
+  --orb-3: rgba(96, 132, 220, 0.16);
 
-  --glass-shell: rgba(255, 255, 255, 0.04);
-  --glass-card: rgba(255, 255, 255, 0.03);
-  --glass-card-hover: rgba(255, 255, 255, 0.09);
-  --glass-pill: rgba(255, 255, 255, 0.07);
-  --glass-pill-active: rgba(255, 255, 255, 0.92);
-  --glass-input: rgba(255, 255, 255, 0.05);
-  --glass-modal: rgba(24, 24, 30, 0.38);
-  --glass-border: rgba(255, 255, 255, 0.36);
-  --glass-border-soft: rgba(255, 255, 255, 0.22);
-  --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.32), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
-  --glass-shadow: 0 30px 70px -24px rgba(0, 0, 0, 0.72), 0 8px 24px -10px rgba(0, 0, 0, 0.45);
+  --glass-shell: rgba(255, 255, 255, 0.045);
+  --glass-card: rgba(255, 255, 255, 0.055);
+  --glass-card-hover: rgba(255, 255, 255, 0.11);
+  --glass-pill: rgba(255, 255, 255, 0.08);
+  --glass-pill-active: rgba(255, 255, 255, 0.22);
+  --glass-input: rgba(255, 255, 255, 0.06);
+  --glass-modal: rgba(22, 20, 26, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.28);
+  --glass-border-soft: rgba(255, 255, 255, 0.16);
+  --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+  --glass-shadow: 0 28px 64px -22px rgba(0, 0, 0, 0.72), 0 8px 22px -10px rgba(0, 0, 0, 0.45);
 
   --text: #f8fafc;
-  --text-soft: rgba(248, 250, 252, 0.74);
-  --text-faint: rgba(248, 250, 252, 0.52);
-  --text-on-active: #0f172a;
+  --text-soft: rgba(248, 250, 252, 0.72);
+  --text-faint: rgba(248, 250, 252, 0.50);
+  --text-on-active: #ffffff;
+  --accent-warm-grad: linear-gradient(135deg, rgba(212, 86, 38, 0.34), rgba(92, 30, 58, 0.28));
+  --player-bg: rgba(26, 22, 28, 0.54);
 }
 
 *, *::before, *::after {
@@ -93,13 +96,13 @@ body {
   color: var(--text);
   line-height: 1.45;
   overflow-x: hidden;
-  padding: 1.1rem 0.9rem 5.8rem;
+  padding: 0.9rem 0.85rem 9.8rem;
   transition: color 0.3s ease, background-color 0.3s ease;
 }
 
 @media (min-width: 900px) {
   body {
-    padding: 1.6rem 1.8rem 2.2rem;
+    padding: 1.35rem 1.7rem 6.2rem;
   }
 }
 
@@ -109,53 +112,27 @@ body {
   inset: 0;
   z-index: -2;
   background: var(--bg-mesh);
-  transition: background 0.4s ease;
 }
 
 .orb {
   position: fixed;
   border-radius: 50%;
-  filter: blur(72px);
+  filter: blur(76px);
   z-index: -1;
   pointer-events: none;
-  animation: drift 18s ease-in-out infinite alternate;
+  animation: drift 20s ease-in-out infinite alternate;
 }
 
-.orb-1 {
-  width: 380px;
-  height: 380px;
-  top: -80px;
-  left: -60px;
-  background: var(--orb-1);
-}
-
-.orb-2 {
-  width: 420px;
-  height: 420px;
-  bottom: -100px;
-  right: -80px;
-  background: var(--orb-2);
-  animation-delay: -6s;
-}
-
-.orb-3 {
-  width: 300px;
-  height: 300px;
-  top: 42%;
-  left: 44%;
-  background: var(--orb-3);
-  animation-delay: -11s;
-}
+.orb-1 { width: 380px; height: 380px; top: -80px; left: -60px; background: var(--orb-1); }
+.orb-2 { width: 420px; height: 420px; bottom: -100px; right: -80px; background: var(--orb-2); animation-delay: -7s; }
+.orb-3 { width: 300px; height: 300px; top: 44%; left: 42%; background: var(--orb-3); animation-delay: -12s; }
 
 @keyframes drift {
   0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(34px, -24px) scale(1.08); }
+  100% { transform: translate(32px, -22px) scale(1.08); }
 }
 
-button, input {
-  font: inherit;
-  color: inherit;
-}
+button, input { font: inherit; color: inherit; }
 
 button {
   border: none;
@@ -163,41 +140,28 @@ button {
   cursor: pointer;
   position: relative;
   overflow: hidden;
-  transition: transform 0.18s var(--bounce), background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, color 0.22s ease, opacity 0.2s ease;
+  transition: transform 0.16s var(--bounce), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, opacity 0.2s ease;
 }
 
-button:active:not(:disabled) {
-  transform: scale(0.94);
-}
-
-button:disabled {
-  opacity: 0.68;
-  cursor: not-allowed;
-}
-
-:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.85);
-  outline-offset: 2px;
-}
+button:active:not(:disabled) { transform: scale(0.95); }
+button:disabled { opacity: 0.65; cursor: not-allowed; }
+:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.8); outline-offset: 2px; }
 
 .ripple {
   position: absolute;
   border-radius: 50%;
   transform: scale(0);
-  background: rgba(255, 255, 255, 0.48);
-  animation: rippleOut 0.55s ease-out forwards;
+  background: rgba(255, 255, 255, 0.42);
+  animation: rippleOut 0.5s ease-out forwards;
   pointer-events: none;
 }
 
-@keyframes rippleOut {
-  to { transform: scale(4.2); opacity: 0; }
-}
+@keyframes rippleOut { to { transform: scale(4.2); opacity: 0; } }
 
-/* Liquid Glass base */
 .glass {
   background: var(--glass-shell);
-  backdrop-filter: blur(11px) saturate(135%) brightness(1.04);
-  -webkit-backdrop-filter: blur(11px) saturate(135%) brightness(1.04);
+  backdrop-filter: blur(14px) saturate(145%) brightness(1.04);
+  -webkit-backdrop-filter: blur(14px) saturate(145%) brightness(1.04);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shine), var(--glass-shadow);
 }
@@ -205,10 +169,10 @@ button:disabled {
 /* Dynamic Island Toast */
 .island-wrap {
   position: fixed;
-  top: 0.85rem;
+  top: 0.8rem;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 120;
+  z-index: 160;
   display: grid;
   gap: 0.45rem;
   width: min(92vw, 390px);
@@ -218,71 +182,67 @@ button:disabled {
 .island-toast {
   pointer-events: auto;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.6rem;
-  padding: 0.65rem 1rem;
-  border-radius: 999px;
-  background: rgba(20, 20, 24, 0.84);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  padding: 0.7rem 0.9rem;
+  border-radius: 18px;
+  background: rgba(18, 18, 22, 0.88);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
   border: 1px solid rgba(255, 255, 255, 0.22);
   color: #f8fafc;
-  font-size: 0.84rem;
-  font-weight: 600;
-  box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  animation: islandIn 0.34s var(--bounce);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.4;
+  max-height: 150px;
+  overflow-y: auto;
+  word-break: break-word;
+  box-shadow: 0 16px 34px -14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  animation: islandIn 0.32s var(--bounce);
 }
 
-.island-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  flex-shrink: 0;
-  background: #f5b971;
-}
-
+.island-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; margin-top: 0.32rem; background: #f5b971; }
 .island-toast.success .island-dot { background: #34d399; }
 .island-toast.error .island-dot { background: #fb7185; }
-.island-toast.out {
-  opacity: 0;
-  transform: translateY(-10px) scale(0.92);
-  transition: all 0.22s ease;
-}
+.island-msg { flex: 1; min-width: 0; }
+.island-close { width: 22px; height: 22px; border-radius: 999px; display: grid; place-items: center; color: rgba(248, 250, 252, 0.7); flex-shrink: 0; font-size: 1rem; line-height: 1; }
+.island-close:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.island-toast.out { opacity: 0; transform: translateY(-10px) scale(0.94); transition: all 0.22s ease; }
 
 @keyframes islandIn {
-  from { opacity: 0; transform: translateY(-16px) scale(0.85); }
+  from { opacity: 0; transform: translateY(-16px) scale(0.86); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-/* Spatial Layout (Dock + Main Window) */
+/* Spatial Stage Grid */
 .spatial-stage {
-  max-width: 1120px;
+  max-width: 1140px;
   margin: 0 auto;
   display: grid;
-  gap: 1rem;
+  gap: 0.9rem;
   align-items: start;
 }
 
 @media (min-width: 900px) {
   .spatial-stage {
-    grid-template-columns: 70px 1fr;
-    gap: 1.25rem;
-    align-items: center;
-    min-height: calc(100vh - 3.8rem);
+    grid-template-columns: 72px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 1.25rem;
+    row-gap: 0.85rem;
+    align-content: start;
   }
 }
 
-/* Top decorative spatial address bar (desktop) */
-.spatial-browser-bar {
-  display: none;
-}
+/* Clean Desktop Top Bar (Only Converter Lagu + MP3 & MP4) */
+.desktop-top-bar { display: none; }
 
 @media (min-width: 900px) {
-  .spatial-browser-bar {
+  .desktop-top-bar {
     grid-column: 2;
-    max-width: 680px;
+    grid-row: 1;
+    max-width: 460px;
     width: 100%;
-    margin: 0 auto -0.25rem;
+    margin: 0 auto;
     height: 36px;
     padding: 0 1rem;
     border-radius: 999px;
@@ -290,107 +250,139 @@ button:disabled {
     align-items: center;
     justify-content: space-between;
     font-size: 0.78rem;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--text-soft);
     background: var(--glass-pill);
-    backdrop-filter: blur(10px) saturate(135%);
-    -webkit-backdrop-filter: blur(10px) saturate(135%);
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
     border: 1px solid var(--glass-border-soft);
-    box-shadow: var(--glass-shine);
-  }
-
-  .bar-center {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    opacity: 0.85;
+    box-shadow: var(--glass-shine), 0 8px 18px -10px rgba(0, 0, 0, 0.28);
   }
 }
 
-/* Floating Vertical Dock (desktop) / Bottom Glass Tab Bar (mobile) */
+/* Draggable Liquid Glass Tracks */
+.nav-pills, .seg, .hero-seg {
+  position: relative;
+  touch-action: pan-y;
+  overflow: hidden;
+}
+
+/* Floating Liquid Glass Dock */
 .dock {
   position: fixed;
   left: 50%;
-  bottom: 0.9rem;
+  bottom: 0.75rem;
   transform: translateX(-50%);
-  z-index: 60;
+  z-index: 80;
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.45rem;
+  gap: 0.3rem;
+  padding: 0.4rem;
   border-radius: 999px;
   background: var(--glass-shell);
-  backdrop-filter: blur(12px) saturate(145%) brightness(1.05);
-  -webkit-backdrop-filter: blur(12px) saturate(145%) brightness(1.05);
+  backdrop-filter: blur(14px) saturate(155%) brightness(1.04);
+  -webkit-backdrop-filter: blur(14px) saturate(155%) brightness(1.04);
   border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shine), 0 18px 40px -14px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--glass-shine), 0 16px 36px -14px rgba(0, 0, 0, 0.42);
+  touch-action: pan-y;
+  overflow: hidden;
 }
 
 @media (min-width: 900px) {
   .dock {
     position: sticky;
-    top: 2rem;
+    top: 1.2rem;
     left: auto;
     bottom: auto;
     transform: none;
     flex-direction: column;
-    padding: 0.55rem 0.45rem;
-    gap: 0.5rem;
-    align-self: center;
+    padding: 0.5rem 0.42rem;
+    gap: 0.45rem;
+    align-self: start;
     grid-column: 1;
     grid-row: 2;
   }
 }
 
 .dock-btn {
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   border-radius: 999px;
   display: grid;
   place-items: center;
   color: var(--text-soft);
   flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+  background: transparent !important;
+  box-shadow: none !important;
 }
 
-.dock-btn:hover {
-  background: var(--glass-pill);
-  color: var(--text);
-}
-
-.dock-btn.active {
-  background: var(--glass-pill-active);
-  color: var(--text-on-active);
-  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.35);
-}
+.dock-btn:hover { color: var(--text); }
+.dock-btn.active { color: var(--text-on-active); }
 
 .dock-badge {
   position: absolute;
   top: 6px;
   right: 6px;
-  min-width: 16px;
-  height: 16px;
+  min-width: 15px;
+  height: 15px;
   padding: 0 4px;
   border-radius: 999px;
-  background: #c28852;
+  background: #e86b3a;
   color: #fff;
-  font-size: 0.65rem;
+  font-size: 0.62rem;
   font-weight: 800;
   display: grid;
   place-items: center;
 }
 
-.dock-badge:empty,
-.dock-badge[data-count="0"] {
-  display: none;
+.dock-badge[data-count="0"], .dock-badge:empty { display: none; }
+
+/* Single Subtle Sliding Glass Thumb */
+.glass-thumb {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.36);
+  backdrop-filter: blur(12px) saturate(155%);
+  -webkit-backdrop-filter: blur(12px) saturate(155%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.36s cubic-bezier(0.32, 1.32, 0.5, 1), width 0.32s cubic-bezier(0.32, 1.32, 0.5, 1), height 0.32s cubic-bezier(0.32, 1.32, 0.5, 1), background-color 0.18s ease, box-shadow 0.18s ease;
+  will-change: transform, width;
 }
+
+[data-theme="glass-dark"] .glass-thumb {
+  background: rgba(255, 255, 255, 0.20);
+  border-color: rgba(255, 255, 255, 0.44);
+}
+
+.glass-thumb.dragging {
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.34);
+}
+
+[data-theme="glass-dark"] .glass-thumb.dragging {
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.58);
+}
+
+.hero-seg .glass-thumb { background: rgba(255, 255, 255, 0.32); border-color: rgba(255, 255, 255, 0.72); }
 
 /* Main Glass Window */
 .window {
-  border-radius: 30px;
-  padding: 1.05rem;
+  border-radius: 28px;
+  padding: 1rem;
   display: grid;
-  gap: 1.1rem;
+  gap: 1.15rem;
+  min-width: 0;
+  width: 100%;
   position: relative;
   overflow: hidden;
 }
@@ -399,25 +391,74 @@ button:disabled {
   .window {
     grid-column: 2;
     grid-row: 2;
-    padding: 1.35rem;
-    border-radius: 34px;
+    padding: 1.3rem;
+    border-radius: 32px;
   }
 }
 
-/* Top Toolbar inside Glass Window */
+/* Header & Toolbar */
 .window-header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.7rem;
+  justify-content: space-between;
+  gap: 0.65rem;
 }
 
-.search-form {
-  flex: 1 1 280px;
+.brand-inline {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.brand-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e86b3a, #c84b86);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 6px 14px -6px rgba(232, 107, 58, 0.5);
+}
+
+.brand-title {
+  font-weight: 800;
+  font-size: 0.98rem;
+  letter-spacing: -0.02em;
+}
+
+.header-actions {
   display: flex;
   align-items: center;
   gap: 0.45rem;
-  min-width: 0;
+}
+
+.circle-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: var(--glass-pill);
+  backdrop-filter: blur(12px) saturate(145%);
+  -webkit-backdrop-filter: blur(12px) saturate(145%);
+  border: 1px solid var(--glass-border-soft);
+  box-shadow: var(--glass-shine), 0 6px 14px -8px rgba(0, 0, 0, 0.25);
+  display: grid;
+  place-items: center;
+  color: var(--text);
+}
+
+.circle-btn:hover { background: var(--glass-card-hover); }
+
+/* Search Bar */
+.search-form {
+  flex: 1 1 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
 }
 
 .search-pill {
@@ -444,34 +485,18 @@ button:disabled {
   background: var(--glass-input);
   border: 1px solid var(--glass-border-soft);
   box-shadow: var(--glass-shine);
-  padding: 0 5.1rem 0 2.55rem;
+  padding: 0 5.1rem 0 2.5rem;
   font-size: 0.92rem;
   font-weight: 500;
   outline: none;
-  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.search-input::placeholder {
-  color: var(--text-faint);
-}
+.search-input::placeholder { color: var(--text-faint); }
+.search-input:focus { background: rgba(255, 255, 255, 0.22); border-color: var(--glass-border); }
+[data-theme="glass-dark"] .search-input:focus { background: rgba(255, 255, 255, 0.14); }
 
-.search-input:focus {
-  background: rgba(255, 255, 255, 0.22);
-  border-color: var(--glass-border);
-  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.22), var(--glass-shine);
-}
-
-[data-theme="glass-dark"] .search-input:focus {
-  background: rgba(255, 255, 255, 0.16);
-}
-
-.input-actions {
-  position: absolute;
-  right: 0.32rem;
-  display: flex;
-  align-items: center;
-  gap: 0.15rem;
-}
+.input-actions { position: absolute; right: 0.3rem; display: flex; align-items: center; gap: 0.15rem; }
 
 .pill-mini {
   height: 30px;
@@ -480,98 +505,40 @@ button:disabled {
   font-size: 0.74rem;
   font-weight: 700;
   color: var(--text-soft);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
 }
 
-.pill-mini:hover {
-  background: var(--glass-pill);
-  color: var(--text);
-}
-
-.pill-mini.hidden {
-  display: none;
-}
+.pill-mini.hidden { display: none; }
 
 .search-submit {
   height: 44px;
   padding: 0 1.15rem;
   border-radius: 999px;
-  background: var(--glass-pill-active);
-  color: var(--text-on-active);
+  background: rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  color: var(--text);
   font-size: 0.88rem;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  box-shadow: 0 10px 22px -10px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--glass-shine), 0 8px 18px -10px rgba(0, 0, 0, 0.28);
   white-space: nowrap;
 }
 
-.search-submit:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 14px 26px -10px rgba(0, 0, 0, 0.42);
+[data-theme="glass-dark"] .search-submit {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.36);
+  color: #f8fafc;
 }
 
-/* Segmented Nav Pills in Header */
-.nav-pills {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-  overflow-x: auto;
-  scrollbar-width: none;
-  padding: 2px;
-}
-
-.nav-pills::-webkit-scrollbar { display: none; }
-
-.nav-pill {
-  height: 36px;
-  padding: 0 0.9rem;
-  border-radius: 999px;
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: var(--text-soft);
-  white-space: nowrap;
-}
-
-.nav-pill:hover:not(.active) {
-  background: var(--glass-pill);
-  color: var(--text);
-}
-
-.nav-pill.active {
-  background: var(--glass-pill-active);
-  color: var(--text-on-active);
-  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.35);
-}
-
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin-left: auto;
-}
-
-.circle-btn {
-  width: 38px;
-  height: 38px;
-  border-radius: 999px;
-  background: var(--glass-pill);
-  border: 1px solid var(--glass-border-soft);
-  box-shadow: var(--glass-shine);
-  display: grid;
-  place-items: center;
-  color: var(--text);
-}
-
-.circle-btn:hover {
-  background: var(--glass-card-hover);
-}
-
-/* Subtle mode strip */
+/* Status & Mode Strip */
 .status-strip {
   display: flex;
   align-items: center;
@@ -593,371 +560,13 @@ button:disabled {
   font-weight: 600;
 }
 
-.mode-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--text-faint);
-}
+.mode-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-faint); }
+.mode-chip.is-url .mode-dot { background: #10b981; box-shadow: 0 0 8px rgba(16, 185, 129, 0.8); }
 
-.mode-chip.is-url .mode-dot {
-  background: #10b981;
-  box-shadow: 0 0 8px rgba(16, 185, 129, 0.8);
-}
-
-.filter-pill {
+/* Segmented Controls */
+.seg, .hero-seg {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.25rem 0.75rem;
-  border-radius: 999px;
-  background: var(--glass-pill);
-  border: 1px solid var(--glass-border-soft);
-  font-weight: 600;
-  font-size: 0.76rem;
-  color: var(--text-soft);
-}
-
-.filter-pill.active {
-  background: var(--glass-pill-active);
-  color: var(--text-on-active);
-}
-
-/* Featured Hero Card (First Result) */
-.hero-card {
-  position: relative;
-  border-radius: 26px;
-  overflow: hidden;
-  min-height: 250px;
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shine), 0 22px 46px -20px rgba(0, 0, 0, 0.55);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  animation: glassRise 0.42s var(--spring) both;
-}
-
-@media (min-width: 640px) {
-  .hero-card {
-    min-height: 300px;
-  }
-}
-
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s var(--spring);
-}
-
-.hero-card:hover .hero-bg {
-  transform: scale(1.03);
-}
-
-.hero-scrim {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgba(12, 10, 9, 0.14) 0%, rgba(12, 10, 9, 0.36) 45%, rgba(12, 10, 9, 0.88) 100%),
-    linear-gradient(90deg, rgba(12, 10, 9, 0.68) 0%, transparent 72%);
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  padding: 1.25rem;
-  color: #ffffff;
-  display: grid;
-  gap: 0.65rem;
-}
-
-.hero-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  align-items: center;
-}
-
-.tag-glass {
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 0.22rem 0.62rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  color: #fff;
-}
-
-.tag-glass.warm {
-  background: rgba(194, 136, 82, 0.65);
-  border-color: rgba(255, 224, 190, 0.45);
-}
-
-.hero-title {
-  font-size: clamp(1.22rem, 3.2vw, 1.75rem);
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  max-width: 620px;
-  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
-}
-
-.hero-sub {
-  font-size: 0.86rem;
-  color: rgba(255, 255, 255, 0.82);
-}
-
-.hero-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.55rem;
-  margin-top: 0.2rem;
-}
-
-.hero-btn-white {
-  height: 42px;
-  padding: 0 1.25rem;
-  border-radius: 999px;
-  background: #ffffff;
-  color: #111827;
-  font-weight: 700;
-  font-size: 0.88rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  box-shadow: 0 10px 22px -10px rgba(0, 0, 0, 0.45);
-}
-
-.hero-btn-warm {
-  height: 42px;
-  padding: 0 1.15rem;
-  border-radius: 999px;
-  background: rgba(194, 136, 82, 0.72);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 228, 196, 0.48);
-  color: #fff;
-  font-weight: 700;
-  font-size: 0.88rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-}
-
-.hero-btn-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.34);
-  color: #fff;
-  display: grid;
-  place-items: center;
-}
-
-.hero-btn-icon.fav-on {
-  background: rgba(244, 63, 94, 0.85);
-  border-color: rgba(255, 200, 210, 0.7);
-}
-
-.hero-seg {
-  display: inline-flex;
-  background: rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 999px;
-  padding: 3px;
-  gap: 2px;
-}
-
-.hero-seg button {
-  height: 34px;
-  padding: 0 0.78rem;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.82);
-}
-
-.hero-seg button.active {
-  background: #ffffff;
-  color: #111827;
-}
-
-/* Section Label */
-.section-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-top: 0.25rem;
-}
-
-.section-title {
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
-/* Results Grid */
-.grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.9rem;
-}
-
-@media (min-width: 600px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-/* Glass Video Card */
-.card {
-  border-radius: 22px;
-  background: var(--glass-card);
-  border: 1px solid var(--glass-border-soft);
-  box-shadow: var(--glass-shine), 0 12px 28px -16px rgba(0, 0, 0, 0.32);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  animation: glassRise 0.38s var(--spring) both;
-  transition: transform 0.22s var(--spring), background-color 0.22s ease, border-color 0.22s ease;
-}
-
-.card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.26), transparent 62%);
-  opacity: 0;
-  transition: opacity 0.28s ease;
-}
-
-.card:hover::before {
-  opacity: 1;
-}
-
-.card:hover {
-  background: var(--glass-card-hover);
-  border-color: var(--glass-border);
-  transform: translateY(-2px);
-}
-
-@keyframes glassRise {
-  from { opacity: 0; transform: translateY(14px) scale(0.98); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.thumb-box {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: rgba(0, 0, 0, 0.2);
-}
-
-.thumb-box img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.4s var(--spring);
-}
-
-.card:hover .thumb-box img {
-  transform: scale(1.04);
-}
-
-.dur-pill {
-  position: absolute;
-  right: 0.55rem;
-  bottom: 0.55rem;
-  padding: 0.16rem 0.52rem;
-  border-radius: 999px;
-  background: rgba(15, 15, 20, 0.72);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  color: #fff;
-  font-size: 0.72rem;
-  font-weight: 700;
-}
-
-.dur-pill.unknown {
-  background: rgba(245, 158, 11, 0.85);
-  color: #111827;
-}
-
-.fav-float {
-  position: absolute;
-  top: 0.55rem;
-  right: 0.55rem;
-  width: 34px;
-  height: 34px;
-  border-radius: 999px;
-  background: rgba(15, 15, 20, 0.52);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  color: #fff;
-  display: grid;
-  place-items: center;
-}
-
-.fav-float.fav-on {
-  background: rgba(244, 63, 94, 0.9);
-  border-color: rgba(255, 210, 220, 0.7);
-}
-
-.card-body {
-  padding: 0.9rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.72rem;
-  flex: 1;
-}
-
-.card-title {
-  font-size: 0.96rem;
-  font-weight: 700;
-  line-height: 1.32;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  overflow-wrap: anywhere;
-}
-
-.card-uploader {
-  font-size: 0.78rem;
-  color: var(--text-soft);
-  margin-top: -0.4rem;
-}
-
-.card-controls {
-  margin-top: auto;
-  display: grid;
-  gap: 0.5rem;
-}
-
-.seg-pair {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.seg {
-  display: inline-flex;
   background: var(--glass-pill);
   border: 1px solid var(--glass-border-soft);
   border-radius: 999px;
@@ -965,721 +574,877 @@ button:disabled {
   gap: 2px;
 }
 
-.seg button {
+.seg button, .hero-seg button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
   height: 28px;
-  padding: 0 0.65rem;
+  padding: 0 0.7rem;
   border-radius: 999px;
   font-size: 0.74rem;
   font-weight: 700;
   color: var(--text-soft);
+  background: transparent !important;
+  box-shadow: none !important;
+  position: relative;
+  z-index: 2;
+  white-space: nowrap;
 }
 
-.seg button.active {
-  background: var(--glass-pill-active);
-  color: var(--text-on-active);
-  box-shadow: 0 4px 10px -4px rgba(0, 0, 0, 0.3);
-}
+.seg button.active { color: var(--text); }
+.hero-seg button.active { color: #fff; }
+.mode-seg button { height: 30px; padding: 0 0.85rem; font-size: 0.76rem; }
 
-.btn-row {
-  display: flex;
-  gap: 0.45rem;
-}
+/* ========== SOUNDCLOUD-INSPIRED HOME SECTIONS ========== */
 
-.btn-dl {
-  flex: 1;
-  height: 38px;
-  border-radius: 999px;
-  background: var(--glass-pill-active);
-  color: var(--text-on-active);
-  font-size: 0.82rem;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.38);
-}
-
-.btn-dl.done {
-  background: #10b981;
-  color: #fff;
-}
-
-.btn-dl.error {
-  background: #e11d48;
-  color: #fff;
-  animation: shake 0.34s ease;
-}
-
-@keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-5px); }
-  75% { transform: translateX(5px); }
-}
-
-.btn-copy {
-  width: 38px;
-  height: 38px;
-  border-radius: 999px;
-  background: var(--glass-pill);
-  border: 1px solid var(--glass-border-soft);
-  color: var(--text);
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-
-.btn-copy.copied {
-  background: #10b981;
-  color: #fff;
-  border-color: transparent;
-}
-
-/* Progress shimmer bar */
-.dl-bar {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 3px;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.downloading .dl-bar::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: 45%;
-  background: linear-gradient(90deg, transparent, #ffffff, #f3c492, transparent);
-  animation: slideBar 1s ease-in-out infinite;
-}
-
-@keyframes slideBar {
-  from { transform: translateX(-110%); }
-  to { transform: translateX(250%); }
-}
-
-.spinner {
-  width: 15px;
-  height: 15px;
-  border: 2.2px solid rgba(128, 128, 128, 0.35);
-  border-top-color: currentColor;
-  border-radius: 50%;
-  animation: spin 0.7s linear infinite;
-}
-
-@keyframes spin { to { transform: rotate(360deg); } }
-
-/* Empty State */
-.empty-glass {
-  border-radius: 26px;
-  padding: 2.8rem 1.4rem;
-  text-align: center;
-  background: var(--glass-card);
-  border: 1px dashed var(--glass-border);
-  box-shadow: var(--glass-shine);
-  display: grid;
-  gap: 0.45rem;
-  justify-items: center;
-}
-
-.empty-icon {
-  width: 60px;
-  height: 60px;
+/* Your Likes Banner */
+.likes-banner {
   border-radius: 20px;
-  background: var(--glass-pill);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shine);
-  display: grid;
-  place-items: center;
-  margin-bottom: 0.35rem;
+  padding: 0.9rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: var(--accent-warm-grad);
+  border: 1px solid rgba(255, 180, 140, 0.36);
+  box-shadow: var(--glass-shine), 0 12px 28px -14px rgba(212, 86, 38, 0.35);
+  cursor: pointer;
 }
 
-.empty-glass h2 {
-  font-size: 1.15rem;
-  font-weight: 700;
-}
-
-.empty-glass p {
-  color: var(--text-soft);
-  font-size: 0.88rem;
-  max-width: 380px;
-}
-
-/* Skeleton Loader */
-.sk-hero {
-  height: 270px;
-  border-radius: 26px;
-  background: linear-gradient(90deg, var(--glass-card) 25%, rgba(255,255,255,0.28) 50%, var(--glass-card) 75%);
-  background-size: 200% 100%;
-  animation: shimmer 1.25s infinite linear;
-  border: 1px solid var(--glass-border-soft);
-}
-
-.sk-card {
-  height: 220px;
-  border-radius: 22px;
-  background: linear-gradient(90deg, var(--glass-card) 25%, rgba(255,255,255,0.28) 50%, var(--glass-card) 75%);
-  background-size: 200% 100%;
-  animation: shimmer 1.25s infinite linear;
-  border: 1px solid var(--glass-border-soft);
-}
-
-@keyframes shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
-}
-
-/* History rows */
-.list-stack {
-  display: grid;
-  gap: 0.6rem;
-}
-
-.history-row {
+.likes-banner-left {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.7rem 0.85rem;
-  border-radius: 18px;
+  min-width: 0;
+}
+
+.heart-stack {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(232, 107, 58, 0.22);
+  border: 1px solid rgba(255, 178, 142, 0.45);
+  display: grid;
+  place-items: center;
+  color: #ff7b4a;
+  flex-shrink: 0;
+}
+
+.likes-banner h2 {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.likes-banner p {
+  font-size: 0.78rem;
+  color: var(--text-soft);
+}
+
+/* 2x2 Quick Pick Grid (like SoundCloud top grid) */
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.quick-tile {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.42rem 0.6rem 0.42rem 0.42rem;
+  border-radius: 14px;
   background: var(--glass-card);
   border: 1px solid var(--glass-border-soft);
   box-shadow: var(--glass-shine);
+  text-align: left;
+  min-width: 0;
+  width: 100%;
 }
 
-.history-thumb {
-  width: 68px;
-  aspect-ratio: 16/9;
+.quick-tile:hover {
+  background: var(--glass-card-hover);
+  border-color: var(--glass-border);
+}
+
+.quick-tile img {
+  width: 44px;
+  height: 44px;
   border-radius: 10px;
   object-fit: cover;
   flex-shrink: 0;
   background: rgba(0, 0, 0, 0.2);
 }
 
-.history-info {
-  flex: 1;
+.quick-meta {
   min-width: 0;
+  flex: 1;
 }
 
-.history-title {
-  font-size: 0.88rem;
+.quick-title {
+  font-size: 0.8rem;
   font-weight: 700;
+  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
-.history-meta {
-  font-size: 0.75rem;
+.quick-sub {
+  font-size: 0.7rem;
   color: var(--text-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* Settings Modal */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: rgba(0, 0, 0, 0.34);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  display: none;
-  place-items: center;
-  padding: 1rem;
-}
-
-.modal-backdrop.open {
-  display: grid;
-  animation: fadeIn 0.2s ease;
-}
-
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-.modal-glass {
-  width: min(100%, 400px);
-  border-radius: 28px;
-  padding: 1.3rem;
-  background: var(--glass-modal);
-  backdrop-filter: blur(16px) saturate(145%);
-  -webkit-backdrop-filter: blur(16px) saturate(145%);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shine), 0 30px 70px -20px rgba(0, 0, 0, 0.6);
-  display: grid;
-  gap: 1rem;
-  animation: glassRise 0.28s var(--bounce);
-}
-
-.modal-head {
+/* Section Headers */
+.section-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.2rem;
 }
 
-.modal-head h3 {
+.section-title {
   font-size: 1.08rem;
   font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
-.setting-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  font-size: 0.88rem;
-  font-weight: 600;
-}
-
-.setting-desc {
-  font-size: 0.75rem;
-  font-weight: 400;
-  color: var(--text-soft);
-}
-
-.switch {
-  width: 48px;
-  height: 28px;
-  border-radius: 999px;
-  background: rgba(128, 128, 128, 0.34);
-  border: 1px solid var(--glass-border-soft);
-  padding: 2px;
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-}
-
-.switch.on {
-  background: #10b981;
-}
-
-.switch-knob {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-  transition: transform 0.22s var(--bounce);
-}
-
-.switch.on .switch-knob {
-  transform: translateX(20px);
-}
-
-.danger-pill {
-  height: 38px;
-  border-radius: 999px;
-  background: rgba(225, 29, 72, 0.16);
-  border: 1px solid rgba(225, 29, 72, 0.36);
-  color: var(--danger);
-  font-weight: 700;
-  font-size: 0.84rem;
-}
-
-.window-foot {
-  text-align: center;
-  font-size: 0.74rem;
-  color: var(--text-faint);
-  padding-top: 0.25rem;
-}
-
-/* Interactive iOS 26 Draggable Liquid Glass Thumb */
-.nav-pills, .seg, .hero-seg {
+/* Genre Liquid Glass Sliding Capsule Bar */
+.genre-strip {
   position: relative;
-  touch-action: pan-y;
-  overflow: hidden;
-}
-
-.dock {
-  position: fixed;
-  left: 50%;
-  bottom: 0.9rem;
-  transform: translateX(-50%);
-  touch-action: pan-y;
-  overflow: hidden;
-}
-
-@media (min-width: 900px) {
-  .dock {
-    position: sticky;
-    top: 2rem;
-    left: auto;
-    bottom: auto;
-    transform: none;
-  }
-}
-
-.dock .dock-btn,
-.nav-pills .nav-pill,
-.seg button,
-.hero-seg button {
-  position: relative;
-  z-index: 2;
-  background: transparent !important;
-  box-shadow: none !important;
-}
-
-.glass-thumb {
-  position: absolute;
-  z-index: 1;
-  top: 0;
-  left: 0;
-  height: 100%;
-  border-radius: 999px;
-  background: var(--glass-pill-active);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow:
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
-    inset 0 -1px 1px rgba(0, 0, 0, 0.06),
-    0 8px 20px -6px rgba(0, 0, 0, 0.28);
-  pointer-events: none;
-  transform: translate3d(0, 0, 0);
-  transition:
-    transform 0.38s cubic-bezier(0.32, 1.32, 0.5, 1),
-    width 0.34s cubic-bezier(0.32, 1.32, 0.5, 1),
-    height 0.34s cubic-bezier(0.32, 1.32, 0.5, 1),
-    background-color 0.2s ease,
-    box-shadow 0.22s ease,
-    border-color 0.22s ease;
-  will-change: transform, width;
-}
-
-.glass-thumb.dragging {
-  transition:
-    background-color 0.16s ease,
-    box-shadow 0.16s ease,
-    border-color 0.16s ease;
-  background: rgba(255, 255, 255, 0.42);
-  backdrop-filter: blur(10px) saturate(165%) brightness(1.1);
-  -webkit-backdrop-filter: blur(10px) saturate(165%) brightness(1.1);
-  border-color: rgba(255, 255, 255, 0.95);
-  box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.95),
-    inset 0 -2px 4px rgba(255, 255, 255, 0.35),
-    0 14px 28px -8px rgba(0, 0, 0, 0.36);
-}
-
-.hero-seg .glass-thumb {
-  background: rgba(255, 255, 255, 0.94);
-}
-
-.hero-seg .glass-thumb.dragging {
-  background: rgba(255, 255, 255, 0.45);
-}
-
-.dock .glass-thumb {
-  top: 0;
-  left: 0;
-}
-
-.dock .glass-thumb.dragging {
-  box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.95),
-    0 14px 30px -8px rgba(0, 0, 0, 0.42);
-}
-
-/* Tactile button press tilt/lift */
-.btn-dl:active:not(:disabled),
-.hero-btn-white:active:not(:disabled),
-.search-submit:active:not(:disabled) {
-  transform: scale(0.95);
-}
-
-.hero-seg button.active,
-.seg button.active,
-.nav-pills .nav-pill.active,
-.dock .dock-btn.active {
-  color: var(--text-on-active);
-}
-
-.hero-seg button.active {
-  color: #111827;
-}
-
-
-/* Alignment & Clear Glass Button Polish */
-.window-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.65rem;
-}
-
-.search-form {
-  flex: 1 1 100%;
   display: flex;
   align-items: center;
-  gap: 0.45rem;
-}
-
-@media (min-width: 760px) {
-  .search-form {
-    flex: 1 1 320px;
-  }
-}
-
-.nav-pills {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px;
   gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  padding: 4px;
   border-radius: 999px;
   background: var(--glass-pill);
+  backdrop-filter: blur(16px) saturate(155%) brightness(1.04);
+  -webkit-backdrop-filter: blur(16px) saturate(155%) brightness(1.04);
   border: 1px solid var(--glass-border-soft);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 8px 20px -10px rgba(0, 0, 0, 0.22);
+  box-shadow: var(--glass-shine), 0 8px 20px -12px rgba(0, 0, 0, 0.28);
+  touch-action: pan-x pan-y;
 }
 
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin-left: auto;
-}
+.genre-strip::-webkit-scrollbar { display: none; }
 
-.search-submit,
-.btn-dl,
-.hero-btn-white {
-  background: rgba(255, 255, 255, 0.24);
-  backdrop-filter: blur(12px) saturate(150%);
-  -webkit-backdrop-filter: blur(12px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.62);
-  color: var(--text);
-  box-shadow:
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.78),
-    inset 0 -1px 1px rgba(255, 255, 255, 0.18),
-    0 10px 22px -10px rgba(0, 0, 0, 0.28);
-}
-
-.hero-btn-white {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.22);
-  border-color: rgba(255, 255, 255, 0.58);
-}
-
-.search-submit:hover:not(:disabled),
-.btn-dl:hover:not(:disabled),
-.hero-btn-white:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.34);
-  box-shadow:
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.9),
-    0 14px 26px -10px rgba(0, 0, 0, 0.34);
-}
-
-[data-theme="glass-dark"] .search-submit,
-[data-theme="glass-dark"] .btn-dl {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.36);
-  color: #f8fafc;
-}
-
-[data-theme="glass-dark"] .search-submit:hover:not(:disabled),
-[data-theme="glass-dark"] .btn-dl:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.20);
-}
-
-.btn-copy,
-.circle-btn,
-.filter-pill,
-.hero-btn-icon {
-  background: rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(12px) saturate(145%);
-  -webkit-backdrop-filter: blur(12px) saturate(145%);
-  border: 1px solid rgba(255, 255, 255, 0.48);
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.65),
-    0 8px 18px -10px rgba(0, 0, 0, 0.26);
-}
-
-[data-theme="glass-dark"] .btn-copy,
-[data-theme="glass-dark"] .circle-btn,
-[data-theme="glass-dark"] .filter-pill {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.26);
-}
-
-.filter-pill.active {
-  background: rgba(255, 255, 255, 0.38);
-  border-color: rgba(255, 255, 255, 0.72);
-  color: var(--text);
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.85),
-    0 6px 16px -8px rgba(0, 0, 0, 0.25);
-}
-
-[data-theme="glass-dark"] .filter-pill.active {
-  background: rgba(255, 255, 255, 0.22);
-  color: #f8fafc;
-}
-
-.glass-thumb {
-  background: rgba(255, 255, 255, 0.36);
-  backdrop-filter: blur(12px) saturate(155%);
-  -webkit-backdrop-filter: blur(12px) saturate(155%);
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  box-shadow:
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.88),
-    inset 0 -1px 1px rgba(255, 255, 255, 0.20),
-    0 8px 18px -6px rgba(0, 0, 0, 0.26);
-}
-
-[data-theme="glass-dark"] .glass-thumb {
-  background: rgba(255, 255, 255, 0.20);
-  border-color: rgba(255, 255, 255, 0.44);
-}
-
-.hero-seg .glass-thumb {
-  background: rgba(255, 255, 255, 0.32);
-  border-color: rgba(255, 255, 255, 0.72);
-}
-
-.dock .dock-btn.active,
-.nav-pills .nav-pill.active,
-.seg button.active {
-  color: var(--text);
-}
-
-.hero-seg button.active {
-  color: #ffffff;
-}
-
-.seg-pair {
-  align-items: center;
-  justify-content: space-between;
-}
-
-.action-row,
-.btn-row {
-  align-items: center;
-}
-
-.btn-dl.done {
-  background: rgba(16, 185, 129, 0.72);
-  border-color: rgba(167, 243, 208, 0.75);
-  color: #ffffff;
-}
-
-.btn-dl.error {
-  background: rgba(225, 29, 72, 0.72);
-  border-color: rgba(254, 205, 211, 0.75);
-  color: #ffffff;
-}
-
-.pill-mini {
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  box-shadow: 0 4px 10px -6px rgba(0, 0, 0, 0.22);
-}
-
-
-/* Perfect Vertical & Horizontal Centering for Segmented Pills & Settings */
-.setting-row .seg {
+.genre-pill {
+  position: relative;
+  z-index: 2;
+  height: 32px;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-soft);
   flex-shrink: 0;
-  align-items: center;
-}
-
-.seg,
-.hero-seg {
-  align-items: center;
-}
-
-.seg button,
-.hero-seg button,
-.nav-pills .nav-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   line-height: 1;
-  padding-top: 0;
-  padding-bottom: 0;
+  transition: color 0.26s cubic-bezier(0.22, 1, 0.36, 1), transform 0.16s var(--bounce);
 }
 
-.setting-row .seg button {
-  min-width: 62px;
-  height: 30px;
+.genre-pill:hover:not(.active) { color: var(--text); }
+
+.genre-pill {
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-.modal-glass .setting-row {
-  align-items: center;
+.genre-pill.active {
+  color: var(--text);
+  touch-action: none;
+  cursor: grab;
 }
 
+.genre-pill.active:active {
+  cursor: grabbing;
+}
 
-/* Enhanced Liquid Glass Drag Shadow & Trailing Motion Ghost */
-.glass-ghost {
+.genre-thumb {
   position: absolute;
-  z-index: 0;
+  z-index: 1;
   top: 0;
   left: 0;
+  height: 32px;
   border-radius: 999px;
+  background: rgba(255, 255, 255, 0.34);
+  backdrop-filter: blur(14px) saturate(165%) brightness(1.08);
+  -webkit-backdrop-filter: blur(14px) saturate(165%) brightness(1.08);
+  border: 1px solid rgba(255, 255, 255, 0.80);
+  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.28);
   pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
+  will-change: transform, width;
+}
+
+[data-theme="glass-dark"] .genre-thumb {
+  background: rgba(255, 255, 255, 0.20);
+  border-color: rgba(255, 255, 255, 0.46);
+  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.56);
+}
+
+/* Trending Track List Panel */
+.trending-panel {
+  border-radius: 22px;
+  padding: 0.55rem;
+  background: linear-gradient(145deg, rgba(168, 56, 98, 0.16), var(--glass-card));
+  border: 1px solid var(--glass-border-soft);
+  box-shadow: var(--glass-shine);
+  display: grid;
+  gap: 0.35rem;
+}
+
+.track-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.48rem 0.55rem;
+  border-radius: 14px;
+  transition: background-color 0.18s ease;
+  min-width: 0;
+}
+
+.track-row:hover { background: var(--glass-card-hover); }
+.track-row.is-playing { background: rgba(232, 107, 58, 0.16); border: 1px solid rgba(255, 168, 128, 0.32); }
+
+.track-thumb-wrap {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+  cursor: pointer;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.track-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.track-play-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.38);
+  display: grid;
+  place-items: center;
+  color: #fff;
   opacity: 0;
-  background: rgba(255, 255, 255, 0.24);
-  filter: blur(6px);
-  box-shadow: 0 8px 20px -2px rgba(0, 0, 0, 0.28);
-  transition: transform 0.22s ease-out, opacity 0.26s ease;
-  will-change: transform, opacity;
+  transition: opacity 0.18s ease;
 }
 
-.glass-ghost.visible {
-  opacity: 0.72;
+.track-thumb-wrap:hover .track-play-overlay,
+.track-row.is-playing .track-play-overlay {
+  opacity: 1;
 }
 
-[data-theme="glass-dark"] .glass-ghost {
-  background: rgba(255, 255, 255, 0.14);
-  box-shadow: 0 8px 22px -2px rgba(0, 0, 0, 0.55);
+.track-info {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
 }
 
-.glass-thumb.dragging {
-  background: rgba(255, 255, 255, 0.48);
-  border-color: rgba(255, 255, 255, 0.96);
-  box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.98),
-    inset 0 -2px 4px rgba(0, 0, 0, 0.10),
-    0 10px 22px -4px rgba(0, 0, 0, 0.38),
-    0 4px 10px -2px rgba(0, 0, 0, 0.24),
-    0 0 16px rgba(255, 255, 255, 0.42);
-}
-
-[data-theme="glass-dark"] .glass-thumb.dragging {
-  background: rgba(255, 255, 255, 0.28);
-  border-color: rgba(255, 255, 255, 0.78);
-  box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.75),
-    inset 0 -2px 4px rgba(0, 0, 0, 0.25),
-    0 12px 26px -4px rgba(0, 0, 0, 0.72),
-    0 4px 12px -2px rgba(0, 0, 0, 0.5),
-    0 0 18px rgba(255, 255, 255, 0.22);
-}
-
-.drag-active {
-  box-shadow:
-    inset 0 2px 6px rgba(0, 0, 0, 0.16),
-    inset 0 1px 1px rgba(255, 255, 255, 0.35),
-    0 10px 24px -10px rgba(0, 0, 0, 0.30) !important;
-}
-
-
-/* Mode toggle sizing */
-.mode-seg button {
-  height: 30px;
-  padding: 0 0.85rem;
-  font-size: 0.78rem;
+.track-title {
+  font-size: 0.88rem;
+  font-weight: 700;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* Single subtle drag shadow (no stacked ghost trail) */
-.glass-ghost {
+.track-sub {
+  font-size: 0.74rem;
+  color: var(--text-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.28rem;
+  flex-shrink: 0;
+}
+
+.row-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: var(--text-soft);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.row-icon-btn:hover { background: var(--glass-card-hover); color: var(--text); }
+.row-icon-btn.fav-on { color: #fb7185; border-color: rgba(251, 113, 133, 0.45); background: rgba(244, 63, 94, 0.16); }
+
+/* Horizontal Square Carousel (More of what you like) */
+.carousel {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+
+.carousel::-webkit-scrollbar { display: none; }
+
+.square-card {
+  width: 148px;
+  flex-shrink: 0;
+  display: grid;
+  gap: 0.45rem;
+  cursor: pointer;
+}
+
+.square-cover {
+  position: relative;
+  width: 148px;
+  height: 148px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--glass-border-soft);
+  box-shadow: var(--glass-shine), 0 12px 24px -14px rgba(0, 0, 0, 0.45);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.square-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s var(--spring);
+}
+
+.square-card:hover .square-cover img { transform: scale(1.05); }
+
+.square-play {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  color: #111827;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 14px -4px rgba(0, 0, 0, 0.4);
+}
+
+.square-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.28;
+}
+
+.square-sub {
+  font-size: 0.7rem;
+  color: var(--text-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Search Result Hero & Cards */
+.hero-card {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  min-height: 245px;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shine), 0 20px 42px -18px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  animation: glassRise 0.38s var(--spring) both;
+}
+
+.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,12,0.12) 0%, rgba(10,10,12,0.42) 48%, rgba(10,10,12,0.90) 100%); }
+.hero-content { position: relative; z-index: 2; padding: 1.15rem; color: #fff; display: grid; gap: 0.6rem; }
+.hero-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.tag-glass { font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.58rem; border-radius: 999px; background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.3); color: #fff; }
+.tag-glass.warm { background: rgba(232,107,58,0.68); border-color: rgba(255,214,190,0.45); }
+.hero-title { font-size: clamp(1.15rem, 3vw, 1.65rem); font-weight: 800; line-height: 1.2; }
+.hero-sub { font-size: 0.84rem; color: rgba(255,255,255,0.82); }
+.hero-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+
+.hero-btn-white {
+  height: 40px;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.22);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.58);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.84rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  box-shadow: 0 8px 18px -10px rgba(0,0,0,0.35);
+}
+
+.hero-btn-play {
+  height: 40px;
+  padding: 0 1rem;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.92);
+  color: #111827;
+  font-weight: 800;
+  font-size: 0.84rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.hero-btn-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.34);
+  color: #fff;
+  display: grid;
+  place-items: center;
+}
+
+.hero-btn-icon.fav-on { background: rgba(244,63,94,0.88); border-color: rgba(255,200,210,0.75); }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+@media (min-width: 620px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.card {
+  border-radius: 22px;
+  background: var(--glass-card);
+  border: 1px solid var(--glass-border-soft);
+  box-shadow: var(--glass-shine), 0 12px 26px -16px rgba(0,0,0,0.32);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  animation: glassRise 0.34s var(--spring) both;
+}
+
+@keyframes glassRise {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.thumb-box { position: relative; aspect-ratio: 16/9; overflow: hidden; background: rgba(0,0,0,0.2); cursor: pointer; }
+.thumb-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.dur-pill { position: absolute; right: 0.55rem; bottom: 0.55rem; padding: 0.16rem 0.5rem; border-radius: 999px; background: rgba(12,12,16,0.74); border: 1px solid rgba(255,255,255,0.22); color: #fff; font-size: 0.7rem; font-weight: 700; }
+.fav-float { position: absolute; top: 0.55rem; right: 0.55rem; width: 34px; height: 34px; border-radius: 999px; background: rgba(12,12,16,0.52); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.28); color: #fff; display: grid; place-items: center; }
+.fav-float.fav-on { background: rgba(244,63,94,0.9); }
+.play-float { position: absolute; left: 0.55rem; bottom: 0.55rem; width: 34px; height: 34px; border-radius: 999px; background: rgba(255,255,255,0.9); color: #111827; display: grid; place-items: center; box-shadow: 0 6px 14px -4px rgba(0,0,0,0.45); }
+
+.card-body { padding: 0.85rem; display: flex; flex-direction: column; gap: 0.65rem; flex: 1; }
+.card-title { font-size: 0.94rem; font-weight: 700; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.card-uploader { font-size: 0.76rem; color: var(--text-soft); margin-top: -0.35rem; }
+.card-controls { margin-top: auto; display: grid; gap: 0.45rem; }
+.seg-pair { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.35rem; }
+.btn-row { display: flex; gap: 0.42rem; align-items: center; }
+
+.btn-dl {
+  flex: 1;
+  height: 38px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  box-shadow: var(--glass-shine), 0 8px 18px -10px rgba(0,0,0,0.28);
+}
+
+[data-theme="glass-dark"] .btn-dl { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.34); color: #f8fafc; }
+.btn-dl.done { background: rgba(16,185,129,0.75); border-color: rgba(167,243,208,0.8); color: #fff; }
+.btn-dl.error { background: rgba(225,29,72,0.75); border-color: rgba(254,205,211,0.8); color: #fff; animation: shake 0.34s ease; }
+
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-4px)} 75%{transform:translateX(4px)} }
+
+.btn-copy { width: 38px; height: 38px; border-radius: 999px; background: var(--glass-pill); border: 1px solid var(--glass-border-soft); color: var(--text); display: grid; place-items: center; flex-shrink: 0; }
+.btn-copy.copied { background: #10b981; color: #fff; border-color: transparent; }
+
+.dl-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; overflow: hidden; pointer-events: none; }
+.downloading .dl-bar::after { content: ""; position: absolute; inset: 0; width: 45%; background: linear-gradient(90deg, transparent, #fff, #f3a683, transparent); animation: slideBar 1s ease-in-out infinite; }
+@keyframes slideBar { from{transform:translateX(-110%)} to{transform:translateX(250%)} }
+
+.spinner { width: 15px; height: 15px; border: 2px solid rgba(128,128,128,0.35); border-top-color: currentColor; border-radius: 50%; animation: spin 0.7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Floating Liquid Glass Mini-Player (like SoundCloud bottom player) */
+.mini-player {
+  position: fixed;
+  left: 50%;
+  bottom: 4.55rem;
+  transform: translateX(-50%) translateY(16px);
+  width: min(calc(100% - 1.4rem), 680px);
+  z-index: 85;
+  padding: 0.55rem 0.75rem;
+  border-radius: 999px;
+  background: var(--player-bg);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shine), 0 16px 34px -12px rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.26s ease, transform 0.34s var(--bounce);
+  overflow: hidden;
+}
+
+.mini-player.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (min-width: 900px) {
+  .mini-player {
+    bottom: 1rem;
+    width: min(calc(100% - 8rem), 720px);
+  }
+}
+
+.player-play-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #111827;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 14px -4px rgba(0, 0, 0, 0.35);
+}
+
+.player-meta {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.player-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.player-artist {
+  font-size: 0.72rem;
+  color: var(--text-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.player-progress {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 0;
+  height: 2.5px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.player-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ff7b4a, #f43f5e);
+  transition: width 0.3s linear;
+}
+
+/* Hidden YouTube Audio Player Host */
+#ytPlayerWrap {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  left: -9999px;
+  top: 0;
+}
+
+/* Empty & Skeleton */
+.empty-glass {
+  border-radius: 22px;
+  padding: 2.2rem 1.2rem;
+  text-align: center;
+  background: var(--glass-card);
+  border: 1px dashed var(--glass-border-soft);
+  display: grid;
+  gap: 0.35rem;
+  justify-items: center;
+}
+
+.empty-glass h2 { font-size: 1rem; font-weight: 700; }
+.empty-glass p { font-size: 0.82rem; color: var(--text-soft); }
+
+.sk-row {
+  height: 62px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, var(--glass-card) 25%, rgba(255,255,255,0.16) 50%, var(--glass-card) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite linear;
+}
+
+@keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+/* History Rows */
+.list-stack { display: grid; gap: 0.55rem; }
+.history-row { display: flex; align-items: center; gap: 0.7rem; padding: 0.6rem 0.75rem; border-radius: 16px; background: var(--glass-card); border: 1px solid var(--glass-border-soft); }
+.history-thumb { width: 58px; aspect-ratio: 16/9; border-radius: 9px; object-fit: cover; flex-shrink: 0; }
+.history-info { flex: 1; min-width: 0; }
+.history-title { font-size: 0.84rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.history-meta { font-size: 0.72rem; color: var(--text-soft); }
+
+/* Settings Modal */
+.modal-backdrop { position: fixed; inset: 0; z-index: 130; background: rgba(0,0,0,0.42); backdrop-filter: blur(10px); display: none; place-items: center; padding: 1rem; }
+.modal-backdrop.open { display: grid; }
+.modal-glass { width: min(100%, 400px); border-radius: 26px; padding: 1.25rem; background: var(--glass-modal); backdrop-filter: blur(22px) saturate(160%); border: 1px solid var(--glass-border); box-shadow: var(--glass-shine), 0 28px 60px -20px rgba(0,0,0,0.65); display: grid; gap: 0.95rem; }
+.modal-head { display: flex; align-items: center; justify-content: space-between; }
+.setting-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 0.86rem; font-weight: 600; }
+.setting-desc { font-size: 0.73rem; font-weight: 400; color: var(--text-soft); }
+.setting-row .seg { flex-shrink: 0; }
+.setting-row .seg button { min-width: 62px; height: 30px; }
+.switch { width: 48px; height: 28px; border-radius: 999px; background: rgba(128,128,128,0.34); border: 1px solid var(--glass-border-soft); padding: 2px; display: flex; align-items: center; flex-shrink: 0; }
+.switch.on { background: #10b981; }
+.switch-knob { width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.25); transition: transform 0.22s var(--bounce); }
+.switch.on .switch-knob { transform: translateX(20px); }
+.danger-pill { height: 38px; border-radius: 999px; background: rgba(225,29,72,0.18); border: 1px solid rgba(225,29,72,0.38); color: #fb7185; font-weight: 700; font-size: 0.84rem; }
+
+.window-foot { text-align: center; font-size: 0.72rem; color: var(--text-faint); }
+
+/* Separate Home vs Search layout & balanced proportions */
+.window[data-active-view="home"] .search-form,
+.window[data-active-view="home"] .status-strip,
+.window[data-active-view="favorites"] .search-form,
+.window[data-active-view="favorites"] .status-strip,
+.window[data-active-view="history"] .search-form,
+.window[data-active-view="history"] .status-strip {
+  display: none;
+}
+
+.window[data-active-view="search"] .window-header {
+  gap: 0.7rem;
+}
+
+.window[data-active-view="home"] .window-header,
+.window[data-active-view="favorites"] .window-header,
+.window[data-active-view="history"] .window-header {
+  padding-bottom: 0.1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  padding-bottom: 0.65rem;
+}
+
+.window {
+  gap: 0.95rem;
+  padding: 0.9rem;
+}
+
+@media (min-width: 900px) {
+  .window {
+    padding: 1.2rem;
+    gap: 1.05rem;
+  }
+}
+
+.likes-banner {
+  padding: 0.8rem 0.9rem;
+}
+
+.quick-grid {
+  gap: 0.5rem;
+}
+
+.quick-tile {
+  padding: 0.36rem 0.52rem 0.36rem 0.36rem;
+}
+
+.quick-tile img {
+  width: 40px;
+  height: 40px;
+}
+
+.section-title {
+  font-size: 1rem;
+}
+
+.track-row {
+  padding: 0.42rem 0.48rem;
+  gap: 0.6rem;
+}
+
+.track-thumb-wrap {
+  width: 46px;
+  height: 46px;
+}
+
+.square-card {
+  width: 136px;
+}
+
+.square-cover {
+  width: 136px;
+  height: 136px;
+}
+
+.home-section-gap {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.search-cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.quick-search-trigger {
+  height: 36px;
+  padding: 0 0.85rem;
+  border-radius: 999px;
+  background: var(--glass-pill);
+  border: 1px solid var(--glass-border-soft);
+  color: var(--text-soft);
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.quick-search-trigger:hover {
+  background: var(--glass-card-hover);
+  color: var(--text);
+}
+
+/* Search empty hero state */
+.search-intro {
+  border-radius: 22px;
+  padding: 2rem 1.2rem;
+  text-align: center;
+  background: var(--glass-card);
+  border: 1px dashed var(--glass-border-soft);
+  display: grid;
+  gap: 0.4rem;
+  justify-items: center;
+}
+
+.search-intro-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--glass-pill);
+  border: 1px solid var(--glass-border-soft);
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.2rem;
+}
+
+.search-intro h2 {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.search-intro p {
+  font-size: 0.82rem;
+  color: var(--text-soft);
+  max-width: 340px;
+}
+
+/* Clean spacing inside contentArea */
+#contentArea {
+  display: grid;
+  gap: 0.85rem;
+}
+
+
+/* Show Hanya Musik / Hanya Video toggle ONLY in Search view */
+.window:not([data-active-view="search"]) #mediaModeSeg {
   display: none !important;
 }
 
-.glass-thumb.dragging {
-  box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.30) !important;
+/* Crystal-clear transparent glass details in light mode */
+[data-theme="glass-light"] .trending-panel {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.56);
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.82), 0 12px 26px -16px rgba(42, 28, 16, 0.24);
 }
 
-[data-theme="glass-dark"] .glass-thumb.dragging {
-  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.55) !important;
+[data-theme="glass-light"] .likes-banner {
+  border-color: rgba(255, 255, 255, 0.62);
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.85), 0 12px 26px -16px rgba(42, 28, 16, 0.24);
 }
 
-.drag-active {
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 8px 20px -10px rgba(0, 0, 0, 0.22) !important;
+[data-theme="glass-light"] .glass-thumb {
+  background: rgba(255, 255, 255, 0.30);
+  border-color: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 6px 16px -6px rgba(42, 28, 16, 0.26);
+}
+
+[data-theme="glass-light"] .dock {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.68);
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.85), 0 14px 32px -14px rgba(42, 28, 16, 0.30);
+}
+
+[data-theme="glass-light"] .search-submit,
+[data-theme="glass-light"] .btn-dl {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.68);
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.82), 0 8px 18px -10px rgba(42, 28, 16, 0.26);
 }
 
 </style>
@@ -1693,25 +1458,24 @@ button:disabled {
 <div id="islandWrap" class="island-wrap" aria-live="polite"></div>
 
 <div class="spatial-stage">
-  <div class="spatial-browser-bar" aria-hidden="true">
+  <div class="desktop-top-bar" aria-hidden="true">
     <span>Converter Lagu</span>
-    <span class="bar-center">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-      MP3 &amp; MP4 Liquid Glass
-    </span>
-    <span>iOS 26 UI</span>
+    <span>MP3 &amp; MP4</span>
   </div>
 
-  <!-- Floating Glass Dock -->
+  <!-- Floating Liquid Glass Dock -->
   <nav class="dock" aria-label="Navigasi utama">
-    <button class="dock-btn active" type="button" data-view="search" aria-label="Telusuri" title="Telusuri">
+    <button class="dock-btn active" type="button" data-view="home" aria-label="Beranda" title="Beranda">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+    </button>
+    <button class="dock-btn" type="button" data-view="search" aria-label="Cari" title="Cari">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     </button>
     <button class="dock-btn" type="button" data-view="favorites" aria-label="Favorit" title="Favorit">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.3l7.8-7.8 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
       <span id="favBadge" class="dock-badge" data-count="0">0</span>
     </button>
-    <button class="dock-btn" type="button" data-view="history" aria-label="Riwayat Unduhan" title="Riwayat Unduhan">
+    <button class="dock-btn" type="button" data-view="history" aria-label="Unduhan" title="Unduhan">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
       <span id="histBadge" class="dock-badge" data-count="0">0</span>
     </button>
@@ -1721,117 +1485,94 @@ button:disabled {
   </nav>
 
   <!-- Main Liquid Glass Window -->
-  <main class="window glass">
+  <main class="window glass" id="mainWindow" data-active-view="home">
     <header class="window-header">
+      <div class="brand-inline">
+        <div class="brand-avatar" aria-hidden="true">♪</div>
+        <span class="brand-title">Converter Lagu</span>
+      </div>
+      <div class="header-actions">
+        <div class="seg mode-seg" id="mediaModeSeg" role="group" aria-label="Pilih mode unduhan">
+          <button type="button" data-mode="music" class="active">Hanya Musik</button>
+          <button type="button" data-mode="video">Hanya Video</button>
+        </div>
+        <button id="themeBtn" class="circle-btn" type="button" aria-label="Ganti tema kaca" title="Ganti tema">
+          <svg id="themeIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"></svg>
+        </button>
+      </div>
+
       <form id="form" class="search-form" autocomplete="off">
         <div class="search-pill">
           <span class="search-icon" aria-hidden="true">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           </span>
-          <input
-            id="query"
-            class="search-input"
-            type="text"
-            placeholder="Tempel link atau cari judul..."
-            aria-label="Link YouTube atau judul lagu"
-            required
-          >
+          <input id="query" class="search-input" type="text" placeholder="Tempel link atau cari judul lagu..." aria-label="Link YouTube atau judul lagu" required>
           <div class="input-actions">
-            <button id="clearBtn" class="pill-mini hidden" type="button" aria-label="Hapus">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-            </button>
+            <button id="clearBtn" class="pill-mini hidden" type="button" aria-label="Hapus">×</button>
             <button id="pasteBtn" class="pill-mini" type="button" aria-label="Tempel link">Tempel</button>
           </div>
         </div>
-        <button id="searchBtn" class="search-submit" type="submit">
-          <span>Cari</span>
-        </button>
+        <button id="searchBtn" class="search-submit" type="submit"><span>Cari</span></button>
       </form>
-
-      <div class="nav-pills" role="tablist" aria-label="Filter tampilan">
-        <button class="nav-pill active" type="button" data-view="search">Telusuri</button>
-        <button class="nav-pill" type="button" data-view="favorites">Favorit</button>
-        <button class="nav-pill" type="button" data-view="history">Unduhan</button>
-      </div>
-
-      <div class="header-right">
-        <button id="themeBtn" class="circle-btn" type="button" aria-label="Ganti tema kaca" title="Ganti tema terang/gelap">
-          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"></svg>
-        </button>
-      </div>
     </header>
 
     <div class="status-strip">
-      <span id="modeChip" class="mode-chip">
-        <span class="mode-dot"></span>
-        <span id="modeText">Siap mencari video atau lagu</span>
-      </span>
-      <div class="seg mode-seg" id="mediaModeSeg" role="group" aria-label="Pilih mode unduhan">
-        <button type="button" data-mode="music" class="active">Hanya Musik</button>
-        <button type="button" data-mode="video">Hanya Video</button>
-      </div>
+      <span id="modeChip" class="mode-chip"><span class="mode-dot"></span><span id="modeText">Siap memutar atau mengunduh</span></span>
     </div>
 
     <div id="contentArea"></div>
 
-    <div class="window-foot">
-      Gunakan untuk konten milik sendiri atau yang diizinkan untuk diunduh.
-    </div>
+    <div class="window-foot">Gunakan untuk konten milik sendiri atau yang diizinkan untuk diunduh.</div>
   </main>
 </div>
 
-<!-- Settings Liquid Glass Modal -->
+<!-- Floating Mini-Player (Play / Pause / Next / Favorite) -->
+<div id="miniPlayer" class="mini-player" aria-label="Pemutar musik">
+  <button id="playerPlayBtn" class="player-play-btn" type="button" aria-label="Putar atau jeda"></button>
+  <div id="playerMeta" class="player-meta">
+    <div id="playerTitle" class="player-title">Belum ada lagu diputar</div>
+    <div id="playerArtist" class="player-artist">Pilih lagu untuk mulai memutar</div>
+  </div>
+  <button id="playerNextBtn" class="row-icon-btn" type="button" aria-label="Lagu berikutnya" title="Berikutnya">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M5 4l10 8-10 8V4zm12 0h2v16h-2V4z"/></svg>
+  </button>
+  <button id="playerFavBtn" class="row-icon-btn" type="button" aria-label="Sukai lagu" title="Favorit"></button>
+  <button id="playerDlBtn" class="row-icon-btn" type="button" aria-label="Unduh lagu" title="Unduh"></button>
+  <div class="player-progress"><div id="playerProgressFill" class="player-progress-fill"></div></div>
+</div>
+
+<!-- Hidden YouTube IFrame Player -->
+<div id="ytPlayerWrap"><div id="ytPlayer"></div></div>
+
+<!-- Settings Modal -->
 <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
   <div class="modal-glass">
     <div class="modal-head">
       <h3 id="settingsTitle">Pengaturan</h3>
-      <button id="closeSettingsBtn" class="circle-btn" type="button" aria-label="Tutup">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
+      <button id="closeSettingsBtn" class="circle-btn" type="button" aria-label="Tutup">×</button>
     </div>
-
     <div class="setting-row">
-      <div>
-        <div>Mode Kaca Gelap</div>
-        <div class="setting-desc">Beralih antara kaca terang dan gelap</div>
-      </div>
-      <button id="themeSwitch" class="switch" type="button" aria-label="Toggle tema gelap">
-        <span class="switch-knob"></span>
-      </button>
+      <div><div>Mode Kaca Gelap</div><div class="setting-desc">Beralih kaca terang dan gelap</div></div>
+      <button id="themeSwitch" class="switch" type="button" aria-label="Toggle tema gelap"><span class="switch-knob"></span></button>
     </div>
-
     <div class="setting-row">
-      <div>
-        <div>Format Bawaan</div>
-        <div class="setting-desc">Pilihan awal saat hasil muncul</div>
-      </div>
+      <div><div>Format Bawaan</div><div class="setting-desc">MP3 (musik) atau MP4 (video)</div></div>
       <div class="seg" id="defaultFmtSeg">
         <button type="button" data-fmt="mp3" class="active">MP3</button>
         <button type="button" data-fmt="mp4">MP4</button>
       </div>
     </div>
-
     <div class="setting-row">
-      <div>
-        <div>Kualitas Bawaan</div>
-        <div class="setting-desc">Hemat atau tinggi</div>
-      </div>
+      <div><div>Kualitas Bawaan</div><div class="setting-desc">Rendah (hemat) atau Tinggi</div></div>
       <div class="seg" id="defaultQSeg">
         <button type="button" data-q="low">Rendah</button>
         <button type="button" data-q="high" class="active">Tinggi</button>
       </div>
     </div>
-
     <div class="setting-row">
-      <div>
-        <div>Sembunyikan Channel</div>
-        <div class="setting-desc">Hanya tampilkan video berdurasi</div>
-      </div>
-      <button id="onlyVideoSwitch" class="switch on" type="button" aria-label="Toggle hanya video">
-        <span class="switch-knob"></span>
-      </button>
+      <div><div>Sembunyikan Channel</div><div class="setting-desc">Hanya tampilkan video berdurasi</div></div>
+      <button id="onlyVideoSwitch" class="switch on" type="button" aria-label="Toggle hanya video"><span class="switch-knob"></span></button>
     </div>
-
     <button id="clearAllBtn" class="danger-pill" type="button">Bersihkan Riwayat &amp; Favorit</button>
   </div>
 </div>
@@ -1839,75 +1580,78 @@ button:disabled {
 <script>
 const $ = id => document.getElementById(id);
 const YT_RE = /^https?:\/\/(www\.|m\.|music\.)?(youtube\.com|youtu\.be)\/.+/i;
-const KEYS = {
-  theme: "lg_theme_v1",
-  favs: "lg_favs_v1",
-  history: "lg_history_v1",
-  prefs: "lg_prefs_v1"
-};
+const KEYS = { theme: "lg_theme_v2", favs: "lg_favs_v1", history: "lg_history_v1", prefs: "lg_prefs_v1" };
+const GENRES = [
+  { id: "all", label: "ALL GENRES", query: "lagu trending indonesia terbaru 2026" },
+  { id: "electronic", label: "ELECTRONIC", query: "electronic music dj remix trending 2026" },
+  { id: "pop", label: "POP", query: "lagu pop indonesia terbaru hits" },
+  { id: "breakbeat", label: "BREAKBEAT", query: "breakbeat dj viral tiktok terbaru" },
+  { id: "dangdut", label: "DANGDUT", query: "dangdut koplo viral terbaru" },
+  { id: "indie", label: "INDIE", query: "lagu indie indonesia populer" },
+  { id: "rock", label: "ROCK", query: "lagu rock indonesia populer" },
+  { id: "hiphop", label: "HIP-HOP", query: "hip hop rap indonesia terbaru" },
+  { id: "lofi", label: "LO-FI", query: "lofi chill beats relax music" }
+];
 const FALLBACK_THUMB = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
-    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3f342c"/><stop offset="100%" stop-color="#1e1b18"/></linearGradient></defs>
-    <rect width="640" height="360" fill="url(#g)"/>
-    <circle cx="320" cy="180" r="46" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.55)" stroke-width="3"/>
-    <path d="M306 158l36 22-36 22z" fill="#fff"/>
-  </svg>`
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3f2b24"/><stop offset="100%" stop-color="#17141a"/></linearGradient></defs><rect width="640" height="360" fill="url(#g)"/><circle cx="320" cy="180" r="44" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.55)" stroke-width="3"/><path d="M306 158l36 22-36 22z" fill="#fff"/></svg>`
 );
-
 const ICON = {
-  dl: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>`,
-  check: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`,
+  play: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5l13 7.5-13 7.5z"/></svg>`,
+  pause: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4.5" height="15" rx="1.5"/><rect x="13.5" y="4.5" width="4.5" height="15" rx="1.5"/></svg>`,
+  dl: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>`,
+  check: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`,
   heart: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.3l7.8-7.8 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>`,
-  heartFill: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.3l7.8-7.8 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>`,
-  copy: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
-  sun: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
-  moon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`
+  heartFill: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.3l7.8-7.8 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>`,
+  copy: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
+  shuffle: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 4 3 3-3 3"/><path d="m18 14 3 3-3 3"/><path d="M3 7h4l10 10h4"/><path d="M3 17h4l2-2"/><path d="m14 9 3-2h4"/></svg>`,
+  sun: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
+  moon: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`
 };
 
-function readJSON(key, fallback) {
-  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
-  catch { return fallback; }
+function readJSON(k, fb) { try { return JSON.parse(localStorage.getItem(k)) ?? fb; } catch { return fb; } }
+function extractVideoId(url) {
+  if (!url) return "";
+  const m = String(url).match(/(?:v=|youtu\.be\/|shorts\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : "";
 }
+function isChannelLike(item) { return !item.duration || /tidak diketahui/i.test(item.duration); }
 
 let state = {
-  view: "search",
+  view: "home",
   results: [],
+  genre: "all",
+  lastGenreThumb: null,
+  genreCache: {},
+  genreLoading: false,
   favs: readJSON(KEYS.favs, []),
   history: readJSON(KEYS.history, []),
   prefs: readJSON(KEYS.prefs, { format: "mp3", quality: "high", onlyVideo: true }),
-  theme: localStorage.getItem(KEYS.theme) || "glass-light"
+  theme: localStorage.getItem(KEYS.theme) || "glass-dark",
+  queue: [],
+  currentTrack: null,
+  isPlaying: false
 };
 
-
-/* ===== Interactive iOS 26 Finger-Tracking Liquid Glass Sliders ===== */
+/* ===== Draggable Liquid Glass Slider (Strictly Bounded + Single Subtle Shadow) ===== */
 function attachGlassSlider(container, itemSelector, options = {}) {
-  if (!container || container.dataset.glassSliderBound === "1") return;
-  container.dataset.glassSliderBound = "1";
-
+  if (!container || container.dataset.gs === "1") return;
+  container.dataset.gs = "1";
   const thumb = document.createElement("span");
   thumb.className = "glass-thumb";
   thumb.setAttribute("aria-hidden", "true");
   container.prepend(thumb);
 
   const getItems = () => Array.from(container.querySelectorAll(itemSelector));
-  const isVertical = () => {
-    if (!options.allowVertical) return false;
-    return getComputedStyle(container).flexDirection === "column";
-  };
+  const isVertical = () => !!options.allowVertical && getComputedStyle(container).flexDirection === "column";
 
   function placeThumb(target, immediate = false) {
-    if (!target) {
-      thumb.style.opacity = "0";
-      return;
-    }
+    if (!target) { thumb.style.opacity = "0"; return; }
     const cRect = container.getBoundingClientRect();
     const tRect = target.getBoundingClientRect();
     if (!cRect.width || !cRect.height) return;
-
     const x = tRect.left - cRect.left + container.scrollLeft;
     const y = tRect.top - cRect.top + container.scrollTop;
     thumb.style.opacity = "1";
-
     if (immediate) {
       const prev = thumb.style.transition;
       thumb.style.transition = "none";
@@ -1923,43 +1667,23 @@ function attachGlassSlider(container, itemSelector, options = {}) {
     }
   }
 
-  function syncActive(immediate = false) {
+  function syncActive(imm = false) {
     const items = getItems();
-    const active = items.find(el => el.classList.contains("active")) || items[0];
-    placeThumb(active, immediate);
+    placeThumb(items.find(el => el.classList.contains("active")) || items[0], imm);
   }
-
   container._syncGlassThumb = syncActive;
   requestAnimationFrame(() => syncActive(true));
   window.addEventListener("resize", () => syncActive(true));
 
-  let dragging = false;
-  let moved = false;
-  let pointerId = null;
-  let startX = 0;
-  let startY = 0;
-  let thumbStartX = 0;
-  let thumbStartY = 0;
-  let thumbW = 0;
-  let thumbH = 0;
-  let lastHovered = null;
-
-  function findClosest(pos) {
-    const items = getItems();
-    const vertical = isVertical();
-    const cRect = container.getBoundingClientRect();
-    let best = items[0];
-    let bestDist = Infinity;
-    items.forEach(item => {
-      const r = item.getBoundingClientRect();
-      const center = vertical
-        ? (r.top - cRect.top + container.scrollTop + r.height / 2)
-        : (r.left - cRect.left + container.scrollLeft + r.width / 2);
-      const dist = Math.abs(pos - center);
-      if (dist < bestDist) {
-        bestDist = dist;
-        best = item;
-      }
+  let drag = false, moved = false, pid = null, sx = 0, sy = 0, tx = 0, ty = 0, tw = 0, th = 0, last = null;
+  function closest(pos) {
+    const items = getItems(), vert = isVertical(), cRect = container.getBoundingClientRect();
+    let best = items[0], bd = Infinity;
+    items.forEach(it => {
+      const r = it.getBoundingClientRect();
+      const c = vert ? (r.top - cRect.top + container.scrollTop + r.height / 2) : (r.left - cRect.left + container.scrollLeft + r.width / 2);
+      const d = Math.abs(pos - c);
+      if (d < bd) { bd = d; best = it; }
     });
     return best;
   }
@@ -1968,171 +1692,232 @@ function attachGlassSlider(container, itemSelector, options = {}) {
     const items = getItems();
     if (items.length < 2) return;
     if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
-
-    dragging = true;
-    moved = false;
-    pointerId = e.pointerId;
-    startX = e.clientX;
-    startY = e.clientY;
-
     const active = items.find(el => el.classList.contains("active")) || items[0];
-    const cRect = container.getBoundingClientRect();
-    const aRect = active.getBoundingClientRect();
-    thumbStartX = aRect.left - cRect.left + container.scrollLeft;
-    thumbStartY = aRect.top - cRect.top + container.scrollTop;
-    thumbW = aRect.width;
-    thumbH = aRect.height;
-    lastHovered = active;
+    const cRect = container.getBoundingClientRect(), aRect = active.getBoundingClientRect();
+    drag = true; moved = false; pid = e.pointerId; sx = e.clientX; sy = e.clientY;
+    tx = aRect.left - cRect.left + container.scrollLeft;
+    ty = aRect.top - cRect.top + container.scrollTop;
+    tw = aRect.width; th = aRect.height; last = active;
   });
 
   window.addEventListener("pointermove", e => {
-    if (!dragging || e.pointerId !== pointerId) return;
-
-    const dx = e.clientX - startX;
-    const dy = e.clientY - startY;
-    const vertical = isVertical();
-    const delta = vertical ? dy : dx;
-
-    if (!moved && Math.abs(delta) > 5) {
+    if (!drag || e.pointerId !== pid) return;
+    const vert = isVertical(), d = vert ? (e.clientY - sy) : (e.clientX - sx);
+    if (!moved && Math.abs(d) > 5) {
       moved = true;
       thumb.classList.add("dragging");
-      container.classList.add("drag-active");
-      try { container.setPointerCapture(pointerId); } catch {}
+      try { container.setPointerCapture(pid); } catch {}
     }
     if (!moved) return;
-
-    const items = getItems();
-    const firstRect = items[0].getBoundingClientRect();
-    const lastRect = items[items.length - 1].getBoundingClientRect();
-    const cRect = container.getBoundingClientRect();
-
-    if (vertical) {
-      const minY = firstRect.top - cRect.top + container.scrollTop;
-      const maxY = Math.max(minY, lastRect.bottom - cRect.top + container.scrollTop - thumbH);
-      const rawY = thumbStartY + dy;
-      const clampedY = Math.max(minY, Math.min(maxY, rawY));
-      thumb.style.width = `${thumbW}px`;
-      thumb.style.height = `${thumbH}px`;
-      thumb.style.transform = `translate3d(${thumbStartX}px, ${clampedY}px, 0)`;
-
-      const target = findClosest(clampedY + thumbH / 2);
-      if (target && target !== lastHovered) {
-        lastHovered = target;
-        if (navigator.vibrate) try { navigator.vibrate(6); } catch {}
-      }
+    const items = getItems(), fr = items[0].getBoundingClientRect(), lr = items[items.length - 1].getBoundingClientRect(), cr = container.getBoundingClientRect();
+    if (vert) {
+      const minY = fr.top - cr.top + container.scrollTop;
+      const maxY = Math.max(minY, lr.bottom - cr.top + container.scrollTop - th);
+      const cy = Math.max(minY, Math.min(maxY, ty + (e.clientY - sy)));
+      thumb.style.transform = `translate3d(${tx}px, ${cy}px, 0)`;
+      last = closest(cy + th / 2);
     } else {
-      const minX = firstRect.left - cRect.left + container.scrollLeft;
-      const maxX = Math.max(minX, lastRect.right - cRect.left + container.scrollLeft - thumbW);
-      const rawX = thumbStartX + dx;
-      const clampedX = Math.max(minX, Math.min(maxX, rawX));
-      thumb.style.width = `${thumbW}px`;
-      thumb.style.height = `${thumbH}px`;
-      thumb.style.transform = `translate3d(${clampedX}px, ${thumbStartY}px, 0)`;
-
-      const target = findClosest(clampedX + thumbW / 2);
-      if (target && target !== lastHovered) {
-        lastHovered = target;
-        if (navigator.vibrate) try { navigator.vibrate(6); } catch {}
-      }
+      const minX = fr.left - cr.left + container.scrollLeft;
+      const maxX = Math.max(minX, lr.right - cr.left + container.scrollLeft - tw);
+      const cx = Math.max(minX, Math.min(maxX, tx + (e.clientX - sx)));
+      thumb.style.transform = `translate3d(${cx}px, ${ty}px, 0)`;
+      last = closest(cx + tw / 2);
     }
   }, { passive: true });
 
-  function finishDrag(e) {
-    if (!dragging || (e && e.pointerId !== pointerId)) return;
-    const wasMoved = moved;
-    const target = lastHovered;
-    dragging = false;
-    moved = false;
-    pointerId = null;
-
+  function end(e) {
+    if (!drag || (e && e.pointerId !== pid)) return;
+    const wasMoved = moved, target = last;
+    drag = false; moved = false; pid = null;
     thumb.classList.remove("dragging");
-    container.classList.remove("drag-active");
-
-    if (wasMoved && target) {
-      // Suppress synthetic click after drag and activate snapped item directly
-      target.click();
-      requestAnimationFrame(() => syncActive(false));
-    } else {
-      requestAnimationFrame(() => syncActive(false));
-    }
-  }
-
-  window.addEventListener("pointerup", finishDrag);
-  window.addEventListener("pointercancel", finishDrag);
-
-  // Also sync whenever any child button is clicked normally
-  container.addEventListener("click", () => {
+    if (wasMoved && target) target.click();
     requestAnimationFrame(() => syncActive(false));
-  });
+  }
+  window.addEventListener("pointerup", end);
+  window.addEventListener("pointercancel", end);
+  container.addEventListener("click", () => requestAnimationFrame(() => syncActive(false)));
 }
 
-function initAllGlassSliders(root = document) {
+function initSliders(root = document) {
   root.querySelectorAll(".dock").forEach(el => attachGlassSlider(el, ".dock-btn", { allowVertical: true }));
-  root.querySelectorAll(".nav-pills").forEach(el => attachGlassSlider(el, ".nav-pill"));
   root.querySelectorAll(".seg").forEach(el => attachGlassSlider(el, "button"));
   root.querySelectorAll(".hero-seg").forEach(el => attachGlassSlider(el, "button"));
 }
-
-function syncAllGlassSliders() {
-  document.querySelectorAll(".dock, .nav-pills, .seg, .hero-seg").forEach(el => {
-    if (typeof el._syncGlassThumb === "function") el._syncGlassThumb(false);
-  });
+function syncSliders() {
+  document.querySelectorAll(".dock, .seg, .hero-seg").forEach(el => el._syncGlassThumb?.(false));
 }
 
-/* Theme */
-function applyTheme(theme) {
-  state.theme = theme;
-  document.documentElement.setAttribute("data-theme", theme);
-  localStorage.setItem(KEYS.theme, theme);
-  const isDark = theme === "glass-dark";
-  $("themeIcon").innerHTML = isDark ? ICON.sun : ICON.moon;
-  $("themeSwitch").classList.toggle("on", isDark);
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = isDark ? "#121114" : "#c8b9a8";
+/* ===== Theme ===== */
+function applyTheme(t) {
+  state.theme = t;
+  document.documentElement.setAttribute("data-theme", t);
+  localStorage.setItem(KEYS.theme, t);
+  const dark = t === "glass-dark";
+  $("themeIcon").innerHTML = dark ? ICON.sun : ICON.moon;
+  $("themeSwitch").classList.toggle("on", dark);
+  const m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.content = dark ? "#121114" : "#b8a898";
 }
 applyTheme(state.theme);
-
 $("themeBtn").onclick = () => applyTheme(state.theme === "glass-dark" ? "glass-light" : "glass-dark");
 $("themeSwitch").onclick = () => applyTheme(state.theme === "glass-dark" ? "glass-light" : "glass-dark");
 
-/* Ripple on tap */
+/* Ripple */
 document.addEventListener("pointerdown", e => {
-  const btn = e.target.closest("button");
-  if (!btn || btn.disabled) return;
-  const r = btn.getBoundingClientRect();
-  const size = Math.max(r.width, r.height);
-  const dot = document.createElement("span");
-  dot.className = "ripple";
-  dot.style.width = dot.style.height = `${size}px`;
-  dot.style.left = `${e.clientX - r.left - size / 2}px`;
-  dot.style.top = `${e.clientY - r.top - size / 2}px`;
-  btn.appendChild(dot);
-  setTimeout(() => dot.remove(), 600);
+  const b = e.target.closest("button");
+  if (!b || b.disabled) return;
+  const r = b.getBoundingClientRect(), sz = Math.max(r.width, r.height);
+  const s = document.createElement("span");
+  s.className = "ripple";
+  s.style.width = s.style.height = `${sz}px`;
+  s.style.left = `${e.clientX - r.left - sz / 2}px`;
+  s.style.top = `${e.clientY - r.top - sz / 2}px`;
+  b.appendChild(s);
+  setTimeout(() => s.remove(), 550);
 });
 
-/* Dynamic sheen follow mouse on cards */
-document.addEventListener("pointermove", e => {
-  const card = e.target.closest(".card");
-  if (!card) return;
-  const r = card.getBoundingClientRect();
-  card.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
-  card.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
-});
+/* Friendly Error & Dynamic Island Toast */
+function friendlyError(raw) {
+  const msg = String(raw || "Terjadi kesalahan.").trim();
+  if (/confirm you.?re not a bot|sign in to confirm/i.test(msg)) {
+    return "YouTube memblokir unduhan dari server cloud ini (deteksi bot). Jalankan lewat Termux di HP untuk unduh tanpa blokir.";
+  }
+  if (/video unavailable|private video|not available/i.test(msg)) return "Video tidak tersedia atau bersifat privat.";
+  if (/ffmpeg/i.test(msg)) return "FFmpeg belum terpasang di server.";
+  return msg.length > 150 ? msg.slice(0, 147) + "..." : msg;
+}
 
-/* Dynamic Island Toast */
 function toast(message, type = "info", duration = 3200) {
   const el = document.createElement("div");
   el.className = `island-toast ${type}`;
-  el.innerHTML = `<span class="island-dot"></span><span></span>`;
-  el.lastElementChild.textContent = message;
+  el.innerHTML = `<span class="island-dot"></span><span class="island-msg"></span><button type="button" class="island-close" aria-label="Tutup">×</button>`;
+  el.querySelector(".island-msg").textContent = type === "error" ? friendlyError(message) : message;
+  const close = () => { if (!el.classList.contains("out")) { el.classList.add("out"); setTimeout(() => el.remove(), 220); } };
+  el.querySelector(".island-close").onclick = close;
   $("islandWrap").appendChild(el);
-  setTimeout(() => {
-    el.classList.add("out");
-    setTimeout(() => el.remove(), 260);
-  }, duration);
+  setTimeout(close, duration);
 }
 
-/* Badges & Preferences */
+/* ===== YouTube Music Player (IFrame API) ===== */
+let ytPlayer = null, ytReady = false, pendingVideoId = null, progressTimer = null;
+
+window.onYouTubeIframeAPIReady = () => {
+  ytPlayer = new YT.Player("ytPlayer", {
+    height: "1",
+    width: "1",
+    playerVars: { autoplay: 1, playsinline: 1, controls: 0, rel: 0 },
+    events: {
+      onReady: () => {
+        ytReady = true;
+        if (pendingVideoId) { ytPlayer.loadVideoById(pendingVideoId); pendingVideoId = null; }
+      },
+      onStateChange: e => {
+        if (e.data === YT.PlayerState.PLAYING) {
+          state.isPlaying = true;
+          syncMiniPlayer();
+          startProgress();
+        } else if (e.data === YT.PlayerState.PAUSED) {
+          state.isPlaying = false;
+          syncMiniPlayer();
+          stopProgress();
+        } else if (e.data === YT.PlayerState.ENDED) {
+          playNext();
+        }
+      },
+      onError: () => {
+        toast("Lagu ini tidak bisa diputar di embed. Coba lagu lain.", "error");
+        state.isPlaying = false;
+        syncMiniPlayer();
+      }
+    }
+  });
+};
+
+(function loadYTAPI() {
+  const tag = document.createElement("script");
+  tag.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(tag);
+})();
+
+function startProgress() {
+  stopProgress();
+  progressTimer = setInterval(() => {
+    if (!ytPlayer || !ytReady || typeof ytPlayer.getCurrentTime !== "function") return;
+    const cur = ytPlayer.getCurrentTime() || 0;
+    const dur = ytPlayer.getDuration() || 1;
+    $("playerProgressFill").style.width = `${Math.min(100, (cur / dur) * 100)}%`;
+  }, 400);
+}
+function stopProgress() { clearInterval(progressTimer); progressTimer = null; }
+
+function playTrack(track, queueList = null) {
+  const vid = extractVideoId(track.url);
+  if (!vid) return toast("Link video tidak mendukung pemutaran langsung.", "error");
+  if (Array.isArray(queueList) && queueList.length) state.queue = queueList.filter(x => extractVideoId(x.url));
+  state.currentTrack = track;
+  state.isPlaying = true;
+  $("playerProgressFill").style.width = "0%";
+  if (ytReady && ytPlayer && typeof ytPlayer.loadVideoById === "function") {
+    ytPlayer.loadVideoById(vid);
+  } else {
+    pendingVideoId = vid;
+  }
+  syncMiniPlayer();
+  toast(`Memutar: ${track.title}`, "info", 2200);
+}
+
+function togglePlayPause() {
+  if (!state.currentTrack) return;
+  if (!ytReady || !ytPlayer) return;
+  if (state.isPlaying) ytPlayer.pauseVideo();
+  else ytPlayer.playVideo();
+}
+
+function playNext() {
+  if (!state.queue.length || !state.currentTrack) return;
+  const idx = state.queue.findIndex(t => t.url === state.currentTrack.url);
+  const next = state.queue[(idx + 1) % state.queue.length];
+  if (next) playTrack(next);
+}
+
+function syncMiniPlayer() {
+  const mp = $("miniPlayer");
+  if (!state.currentTrack) { mp.classList.remove("visible"); return; }
+  mp.classList.add("visible");
+  $("playerTitle").textContent = state.currentTrack.title;
+  $("playerArtist").textContent = state.currentTrack.uploader || "YouTube";
+  $("playerPlayBtn").innerHTML = state.isPlaying ? ICON.pause : ICON.play;
+  const liked = isFav(state.currentTrack.url);
+  $("playerFavBtn").classList.toggle("fav-on", liked);
+  $("playerFavBtn").innerHTML = liked ? ICON.heartFill : ICON.heart;
+  $("playerDlBtn").innerHTML = ICON.dl;
+  document.querySelectorAll(".track-row").forEach(r => r.classList.toggle("is-playing", r.dataset.url === state.currentTrack.url));
+}
+
+$("playerPlayBtn").onclick = togglePlayPause;
+$("playerNextBtn").onclick = playNext;
+$("playerFavBtn").onclick = () => { if (state.currentTrack) { toggleFav(state.currentTrack); syncMiniPlayer(); } };
+$("playerDlBtn").onclick = () => { if (state.currentTrack) triggerDownload(state.currentTrack, state.prefs.format, state.prefs.quality, $("miniPlayer"), $("playerDlBtn"), () => { $("playerDlBtn").innerHTML = ICON.dl; }); };
+
+/* ===== Favorites, History & Prefs ===== */
+function isFav(url) { return state.favs.some(f => f.url === url); }
+function toggleFav(item) {
+  if (isFav(item.url)) {
+    state.favs = state.favs.filter(f => f.url !== item.url);
+    toast("Dihapus dari favorit.", "info", 1800);
+  } else {
+    state.favs = [item, ...state.favs].slice(0, 40);
+    toast("Disimpan ke favorit.", "success", 1800);
+  }
+  localStorage.setItem(KEYS.favs, JSON.stringify(state.favs));
+  syncBadges();
+}
+function addHistory(item, format, qLabel) {
+  state.history = [{ title: item.title, url: item.url, thumbnail: item.thumbnail, uploader: item.uploader, duration: item.duration, format, qLabel, ts: Date.now() },
+    ...state.history.filter(h => !(h.url === item.url && h.format === format))].slice(0, 30);
+  localStorage.setItem(KEYS.history, JSON.stringify(state.history));
+  syncBadges();
+}
 function syncBadges() {
   $("favBadge").textContent = state.favs.length;
   $("favBadge").dataset.count = state.favs.length;
@@ -2143,12 +1928,10 @@ syncBadges();
 
 function syncMediaModeSeg() {
   const seg = $("mediaModeSeg");
-  if (!seg) return;
   const mode = state.prefs.format === "mp4" ? "video" : "music";
   seg.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
-  if (typeof seg._syncGlassThumb === "function") requestAnimationFrame(() => seg._syncGlassThumb(false));
+  requestAnimationFrame(() => seg._syncGlassThumb?.(false));
 }
-
 function savePrefs() {
   localStorage.setItem(KEYS.prefs, JSON.stringify(state.prefs));
   $("onlyVideoSwitch").classList.toggle("on", state.prefs.onlyVideo);
@@ -2163,25 +1946,21 @@ $("mediaModeSeg").querySelectorAll("button").forEach(b => {
     state.prefs.format = b.dataset.mode === "video" ? "mp4" : "mp3";
     savePrefs();
     renderView();
-    requestAnimationFrame(syncAllGlassSliders);
-    toast(state.prefs.format === "mp3" ? "Mode: Hanya Musik (MP3)" : "Mode: Hanya Video (MP4)", "info", 1800);
+    requestAnimationFrame(syncSliders);
+    toast(state.prefs.format === "mp3" ? "Mode: Hanya Musik (MP3)" : "Mode: Hanya Video (MP4)", "info", 1600);
   };
 });
 $("onlyVideoSwitch").onclick = () => { state.prefs.onlyVideo = !state.prefs.onlyVideo; savePrefs(); renderView(); };
-$("defaultFmtSeg").querySelectorAll("button").forEach(b => b.onclick = () => { state.prefs.format = b.dataset.fmt; savePrefs(); renderView(); requestAnimationFrame(syncAllGlassSliders); });
+$("defaultFmtSeg").querySelectorAll("button").forEach(b => b.onclick = () => { state.prefs.format = b.dataset.fmt; savePrefs(); renderView(); requestAnimationFrame(syncSliders); });
 $("defaultQSeg").querySelectorAll("button").forEach(b => b.onclick = () => { state.prefs.quality = b.dataset.q; savePrefs(); });
 
-/* Settings Modal */
-$("openSettingsBtn").onclick = () => { $("settingsModal").classList.add("open"); requestAnimationFrame(syncAllGlassSliders); };
+$("openSettingsBtn").onclick = () => { $("settingsModal").classList.add("open"); requestAnimationFrame(syncSliders); };
 $("closeSettingsBtn").onclick = () => $("settingsModal").classList.remove("open");
 $("settingsModal").onclick = e => { if (e.target === $("settingsModal")) $("settingsModal").classList.remove("open"); };
 $("clearAllBtn").onclick = () => {
-  state.favs = [];
-  state.history = [];
-  localStorage.removeItem(KEYS.favs);
-  localStorage.removeItem(KEYS.history);
-  syncBadges();
-  renderView();
+  state.favs = []; state.history = [];
+  localStorage.removeItem(KEYS.favs); localStorage.removeItem(KEYS.history);
+  syncBadges(); renderView(); syncMiniPlayer();
   $("settingsModal").classList.remove("open");
   toast("Riwayat dan favorit dibersihkan.", "success");
 };
@@ -2189,9 +1968,13 @@ $("clearAllBtn").onclick = () => {
 /* View Switching */
 function setView(view) {
   state.view = view;
+  $("mainWindow").setAttribute("data-active-view", view);
   document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === view));
   renderView();
-  requestAnimationFrame(syncAllGlassSliders);
+  requestAnimationFrame(syncSliders);
+  if (view === "search") {
+    setTimeout(() => $("query")?.focus(), 120);
+  }
 }
 document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => setView(b.dataset.view));
 
@@ -2199,438 +1982,542 @@ document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => setView(
 function updateInputUI() {
   const val = $("query").value.trim();
   $("clearBtn").classList.toggle("hidden", !val);
-  const chip = $("modeChip");
-  const text = $("modeText");
-  if (!val) {
-    chip.classList.remove("is-url");
-    text.textContent = "Siap mencari video atau lagu";
-  } else if (YT_RE.test(val)) {
-    chip.classList.add("is-url");
-    text.textContent = "Link YouTube terdeteksi";
-  } else {
-    chip.classList.remove("is-url");
-    text.textContent = "Pencarian judul";
-  }
+  const chip = $("modeChip"), txt = $("modeText");
+  if (!val) { chip.classList.remove("is-url"); txt.textContent = "Siap memutar atau mengunduh"; }
+  else if (YT_RE.test(val)) { chip.classList.add("is-url"); txt.textContent = "Link YouTube terdeteksi"; }
+  else { chip.classList.remove("is-url"); txt.textContent = "Pencarian judul"; }
 }
 $("query").addEventListener("input", updateInputUI);
-
-$("clearBtn").onclick = () => {
-  $("query").value = "";
-  $("query").focus();
-  updateInputUI();
-};
-
+$("clearBtn").onclick = () => { $("query").value = ""; $("query").focus(); updateInputUI(); };
 $("pasteBtn").onclick = async () => {
   try {
     const t = (await navigator.clipboard.readText()).trim();
     if (!t) return toast("Clipboard masih kosong.", "info");
-    $("query").value = t;
-    updateInputUI();
-    toast("Berhasil ditempel.", "success", 2000);
+    $("query").value = t; updateInputUI();
+    toast("Berhasil ditempel.", "success", 1800);
     if (YT_RE.test(t)) $("form").requestSubmit();
-  } catch {
-    toast("Tekan tahan kolom lalu pilih Tempel.", "info");
-    $("query").focus();
-  }
+  } catch { toast("Tekan tahan kolom lalu pilih Tempel.", "info"); $("query").focus(); }
 };
 
-/* Helpers */
-function isChannelLike(item) {
-  return !item.duration || /tidak diketahui/i.test(item.duration);
-}
-function isFav(url) {
-  return state.favs.some(f => f.url === url);
-}
-function toggleFav(item) {
-  if (isFav(item.url)) {
-    state.favs = state.favs.filter(f => f.url !== item.url);
-    toast("Dihapus dari favorit.", "info", 2200);
-  } else {
-    state.favs = [item, ...state.favs].slice(0, 40);
-    toast("Disimpan ke favorit.", "success", 2200);
-  }
-  localStorage.setItem(KEYS.favs, JSON.stringify(state.favs));
-  syncBadges();
-}
-function addHistory(item, format, qLabel) {
-  state.history = [{ title: item.title, url: item.url, thumbnail: item.thumbnail, format, qLabel, ts: Date.now() },
-    ...state.history.filter(h => !(h.url === item.url && h.format === format))].slice(0, 30);
-  localStorage.setItem(KEYS.history, JSON.stringify(state.history));
-  syncBadges();
-}
-function qualityLabel(fmt, q) {
-  return fmt === "mp3" ? (q === "low" ? "128 kbps" : "320 kbps") : (q === "low" ? "480p" : "1080p");
-}
-
-/* Download Action */
+/* Download */
+function qLabel(fmt, q) { return fmt === "mp3" ? (q === "low" ? "128 kbps" : "320 kbps") : (q === "low" ? "480p" : "1080p"); }
 async function triggerDownload(item, format, quality, hostCard, btn, resetFn) {
-  const qLbl = qualityLabel(format, quality);
   btn.disabled = true;
   btn.classList.remove("done", "error");
-  hostCard.classList.add("downloading");
-  btn.innerHTML = `<span class="spinner"></span><span>Menyiapkan ${format.toUpperCase()}...</span>`;
-  toast(`Memproses ${item.title}`, "info", 3200);
-
+  hostCard?.classList.add("downloading");
+  btn.innerHTML = `<span class="spinner"></span>`;
+  toast(`Memproses ${item.title}`, "info", 2800);
   try {
     const res = await fetch("/api/download?" + new URLSearchParams({ url: item.url, format, quality }));
     if (!res.ok) {
-      let msg = "Gagal mengunduh media.";
+      let msg = "Gagal mengunduh.";
       try { msg = (await res.json()).error || msg; } catch {}
       throw new Error(msg);
     }
     const blob = await res.blob();
     const fname = `${(item.title || "media").replace(/[\\/*?:"<>|]/g, "").trim() || "media"}.${format}`;
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = fname;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
+    a.href = URL.createObjectURL(blob); a.download = fname;
+    document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 15000);
-
-    addHistory(item, format, qLbl);
-    btn.classList.add("done");
-    btn.innerHTML = `${ICON.check}<span>Selesai</span>`;
-    toast(`Terunduh: ${fname}`, "success", 3600);
-    setTimeout(() => { btn.classList.remove("done"); btn.disabled = false; resetFn(); }, 2400);
+    addHistory(item, format, qLabel(format, quality));
+    btn.classList.add("done"); btn.innerHTML = ICON.check;
+    toast(`Terunduh: ${fname}`, "success", 3200);
+    setTimeout(() => { btn.classList.remove("done"); btn.disabled = false; resetFn(); }, 2200);
   } catch (err) {
     btn.classList.add("error");
-    btn.innerHTML = `<span>Gagal</span>`;
-    toast(err.message || "Gagal mengunduh.", "error", 4500);
-    setTimeout(() => { btn.classList.remove("error"); btn.disabled = false; resetFn(); }, 2200);
+    toast(err.message, "error", 4800);
+    setTimeout(() => { btn.classList.remove("error"); btn.disabled = false; resetFn(); }, 2000);
   } finally {
-    hostCard.classList.remove("downloading");
+    hostCard?.classList.remove("downloading");
   }
 }
 
-/* Build Featured Hero Card */
-function buildHero(item) {
-  let fmt = state.prefs.format;
-  let q = state.prefs.quality;
+/* ===== Fetch Trending by Genre ===== */
+async function loadGenre(genreId) {
+  state.genre = genreId;
+  if (state.genreCache[genreId]) { renderView(); return; }
+  state.genreLoading = true;
+  renderView();
+  const g = GENRES.find(x => x.id === genreId) || GENRES[0];
+  try {
+    const res = await fetch("/api/search", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query: g.query })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Gagal memuat trending.");
+    const items = (data.results || []).filter(x => !isChannelLike(x) && extractVideoId(x.url));
+    state.genreCache[genreId] = items;
+  } catch (err) {
+    state.genreCache[genreId] = [];
+    toast(err.message, "error", 3600);
+  } finally {
+    state.genreLoading = false;
+    renderView();
+  }
+}
 
+/* ===== Card Builders ===== */
+function buildHero(item, list) {
+  let fmt = state.prefs.format, q = state.prefs.quality;
   const hero = document.createElement("section");
   hero.className = "hero-card";
+  const bg = document.createElement("img"); bg.className = "hero-bg"; bg.src = item.thumbnail || FALLBACK_THUMB; bg.onerror = () => { bg.onerror = null; bg.src = FALLBACK_THUMB; };
+  const scrim = document.createElement("div"); scrim.className = "hero-scrim";
+  const content = document.createElement("div"); content.className = "hero-content";
+  content.innerHTML = `<div class="hero-tags"><span class="tag-glass warm">Hasil Utama</span><span class="tag-glass">${isChannelLike(item) ? "Channel / Live" : item.duration}</span></div>`;
+  const title = document.createElement("h1"); title.className = "hero-title"; title.textContent = item.title;
+  const sub = document.createElement("div"); sub.className = "hero-sub"; sub.textContent = item.uploader || "YouTube";
+  const ctrls = document.createElement("div"); ctrls.className = "hero-controls";
 
-  const bg = document.createElement("img");
-  bg.className = "hero-bg";
-  bg.src = item.thumbnail || FALLBACK_THUMB;
-  bg.alt = item.title;
-  bg.onerror = () => { bg.onerror = null; bg.src = FALLBACK_THUMB; };
+  const playBtn = document.createElement("button"); playBtn.type = "button"; playBtn.className = "hero-btn-play";
+  playBtn.innerHTML = `${ICON.play}<span>Putar</span>`;
+  playBtn.onclick = () => playTrack(item, list);
 
-  const scrim = document.createElement("div");
-  scrim.className = "hero-scrim";
-
-  const content = document.createElement("div");
-  content.className = "hero-content";
-
-  const tags = document.createElement("div");
-  tags.className = "hero-tags";
-  tags.innerHTML = `<span class="tag-glass warm">Hasil Utama</span><span class="tag-glass">${isChannelLike(item) ? "Channel / Live" : item.duration}</span>`;
-
-  const title = document.createElement("h1");
-  title.className = "hero-title";
-  title.textContent = item.title;
-
-  const sub = document.createElement("div");
-  sub.className = "hero-sub";
-  sub.textContent = item.uploader || "YouTube";
-
-  const ctrls = document.createElement("div");
-  ctrls.className = "hero-controls";
-
-  const fmtSeg = document.createElement("div");
-  fmtSeg.className = "hero-seg";
-  const bMp3 = document.createElement("button"); bMp3.type = "button"; bMp3.textContent = "MP3";
-  const bMp4 = document.createElement("button"); bMp4.type = "button"; bMp4.textContent = "MP4";
-  fmtSeg.append(bMp3, bMp4);
-
-  const qSeg = document.createElement("div");
-  qSeg.className = "hero-seg";
-  const bLow = document.createElement("button"); bLow.type = "button";
-  const bHigh = document.createElement("button"); bHigh.type = "button";
-  qSeg.append(bLow, bHigh);
-
-  const dlBtn = document.createElement("button");
-  dlBtn.type = "button";
-  dlBtn.className = "hero-btn-white";
-
-  const favBtn = document.createElement("button");
-  favBtn.type = "button";
-  favBtn.className = `hero-btn-icon${isFav(item.url) ? " fav-on" : ""}`;
-  favBtn.title = "Simpan ke favorit";
-  favBtn.innerHTML = isFav(item.url) ? ICON.heartFill : ICON.heart;
-
-  const copyBtn = document.createElement("button");
-  copyBtn.type = "button";
-  copyBtn.className = "hero-btn-icon";
-  copyBtn.title = "Salin link";
-  copyBtn.innerHTML = ICON.copy;
-
-  function sync() {
-    bMp3.classList.toggle("active", fmt === "mp3");
-    bMp4.classList.toggle("active", fmt === "mp4");
-    bLow.textContent = fmt === "mp3" ? "128k" : "480p";
-    bHigh.textContent = fmt === "mp3" ? "320k" : "1080p";
-    bLow.classList.toggle("active", q === "low");
-    bHigh.classList.toggle("active", q === "high");
-    if (!dlBtn.disabled && !dlBtn.classList.contains("done")) {
-      dlBtn.innerHTML = `${ICON.dl}<span>Unduh ${fmt.toUpperCase()}</span>`;
-    }
-  }
-  sync();
-
-  bMp3.onclick = () => { fmt = "mp3"; sync(); };
-  bMp4.onclick = () => { fmt = "mp4"; sync(); };
-  bLow.onclick = () => { q = "low"; sync(); };
-  bHigh.onclick = () => { q = "high"; sync(); };
-  favBtn.onclick = () => {
-    toggleFav(item);
-    const on = isFav(item.url);
-    favBtn.classList.toggle("fav-on", on);
-    favBtn.innerHTML = on ? ICON.heartFill : ICON.heart;
-  };
-  copyBtn.onclick = async () => {
-    try {
-      await navigator.clipboard.writeText(item.url);
-      copyBtn.innerHTML = ICON.check;
-      toast("Link YouTube disalin.", "success", 2000);
-      setTimeout(() => { copyBtn.innerHTML = ICON.copy; }, 1600);
-    } catch { toast("Gagal menyalin link.", "error"); }
-  };
-  dlBtn.onclick = () => triggerDownload(item, fmt, q, hero, dlBtn, sync);
-
-  const bar = document.createElement("div");
-  bar.className = "dl-bar";
-
-  ctrls.append(dlBtn, fmtSeg, qSeg, favBtn, copyBtn);
-  content.append(tags, title, sub, ctrls);
-  hero.append(bg, scrim, content, bar);
-  requestAnimationFrame(() => initAllGlassSliders(hero));
-  return hero;
-}
-
-/* Build Glass Card */
-function buildCard(item, idx) {
-  let fmt = state.prefs.format;
-  let q = state.prefs.quality;
-
-  const card = document.createElement("article");
-  card.className = "card";
-  card.style.animationDelay = `${Math.min(idx * 45, 360)}ms`;
-
-  const thumbBox = document.createElement("div");
-  thumbBox.className = "thumb-box";
-  const img = document.createElement("img");
-  img.loading = "lazy";
-  img.src = item.thumbnail || FALLBACK_THUMB;
-  img.alt = item.title;
-  img.onerror = () => { img.onerror = null; img.src = FALLBACK_THUMB; };
-
-  const dur = document.createElement("span");
-  const unk = isChannelLike(item);
-  dur.className = `dur-pill${unk ? " unknown" : ""}`;
-  dur.textContent = unk ? "Channel / Live" : item.duration;
-
-  const favBtn = document.createElement("button");
-  favBtn.type = "button";
-  favBtn.className = `fav-float${isFav(item.url) ? " fav-on" : ""}`;
-  favBtn.setAttribute("aria-label", "Favorit");
-  favBtn.innerHTML = isFav(item.url) ? ICON.heartFill : ICON.heart;
-  favBtn.onclick = () => {
-    toggleFav(item);
-    if (state.view === "favorites") return renderView();
-    const on = isFav(item.url);
-    favBtn.classList.toggle("fav-on", on);
-    favBtn.innerHTML = on ? ICON.heartFill : ICON.heart;
-  };
-
-  thumbBox.append(img, dur, favBtn);
-
-  const body = document.createElement("div");
-  body.className = "card-body";
-
-  const title = document.createElement("h2");
-  title.className = "card-title";
-  title.textContent = item.title;
-
-  const uploader = document.createElement("div");
-  uploader.className = "card-uploader";
-  uploader.textContent = item.uploader || "YouTube";
-
-  const ctrls = document.createElement("div");
-  ctrls.className = "card-controls";
-
-  const pair = document.createElement("div");
-  pair.className = "seg-pair";
-
-  const fSeg = document.createElement("div");
-  fSeg.className = "seg";
+  const fSeg = document.createElement("div"); fSeg.className = "hero-seg";
   const bMp3 = document.createElement("button"); bMp3.type = "button"; bMp3.textContent = "MP3";
   const bMp4 = document.createElement("button"); bMp4.type = "button"; bMp4.textContent = "MP4";
   fSeg.append(bMp3, bMp4);
 
-  const qSeg = document.createElement("div");
-  qSeg.className = "seg";
+  const qSeg = document.createElement("div"); qSeg.className = "hero-seg";
+  const bLow = document.createElement("button"); bLow.type = "button";
+  const bHigh = document.createElement("button"); bHigh.type = "button";
+  qSeg.append(bLow, bHigh);
+
+  const dlBtn = document.createElement("button"); dlBtn.type = "button"; dlBtn.className = "hero-btn-white";
+  const favBtn = document.createElement("button"); favBtn.type = "button"; favBtn.className = `hero-btn-icon${isFav(item.url) ? " fav-on" : ""}`;
+  favBtn.innerHTML = isFav(item.url) ? ICON.heartFill : ICON.heart;
+  favBtn.onclick = () => { toggleFav(item); const on = isFav(item.url); favBtn.classList.toggle("fav-on", on); favBtn.innerHTML = on ? ICON.heartFill : ICON.heart; };
+
+  function sync() {
+    bMp3.classList.toggle("active", fmt === "mp3"); bMp4.classList.toggle("active", fmt === "mp4");
+    bLow.textContent = fmt === "mp3" ? "128k" : "480p"; bHigh.textContent = fmt === "mp3" ? "320k" : "1080p";
+    bLow.classList.toggle("active", q === "low"); bHigh.classList.toggle("active", q === "high");
+    if (!dlBtn.disabled && !dlBtn.classList.contains("done")) dlBtn.innerHTML = `${ICON.dl}<span>Unduh ${fmt.toUpperCase()}</span>`;
+  }
+  sync();
+  bMp3.onclick = () => { fmt = "mp3"; sync(); };
+  bMp4.onclick = () => { fmt = "mp4"; sync(); };
+  bLow.onclick = () => { q = "low"; sync(); };
+  bHigh.onclick = () => { q = "high"; sync(); };
+  dlBtn.onclick = () => triggerDownload(item, fmt, q, hero, dlBtn, sync);
+
+  const bar = document.createElement("div"); bar.className = "dl-bar";
+  ctrls.append(playBtn, dlBtn, fSeg, qSeg, favBtn);
+  content.append(title, sub, ctrls);
+  hero.append(bg, scrim, content, bar);
+  requestAnimationFrame(() => initSliders(hero));
+  return hero;
+}
+
+function buildCard(item, idx, list) {
+  let fmt = state.prefs.format, q = state.prefs.quality;
+  const card = document.createElement("article");
+  card.className = "card";
+  card.style.animationDelay = `${Math.min(idx * 40, 320)}ms`;
+
+  const tb = document.createElement("div"); tb.className = "thumb-box";
+  tb.onclick = () => playTrack(item, list);
+  const img = document.createElement("img"); img.loading = "lazy"; img.src = item.thumbnail || FALLBACK_THUMB; img.onerror = () => { img.onerror = null; img.src = FALLBACK_THUMB; };
+  const dur = document.createElement("span"); dur.className = "dur-pill"; dur.textContent = isChannelLike(item) ? "Live" : item.duration;
+  const pBtn = document.createElement("button"); pBtn.type = "button"; pBtn.className = "play-float"; pBtn.innerHTML = ICON.play;
+  const fBtn = document.createElement("button"); fBtn.type = "button"; fBtn.className = `fav-float${isFav(item.url) ? " fav-on" : ""}`; fBtn.innerHTML = isFav(item.url) ? ICON.heartFill : ICON.heart;
+  fBtn.onclick = e => {
+    e.stopPropagation();
+    toggleFav(item);
+    if (state.view === "favorites") return renderView();
+    const on = isFav(item.url); fBtn.classList.toggle("fav-on", on); fBtn.innerHTML = on ? ICON.heartFill : ICON.heart;
+  };
+  tb.append(img, pBtn, dur, fBtn);
+
+  const body = document.createElement("div"); body.className = "card-body";
+  const title = document.createElement("h2"); title.className = "card-title"; title.textContent = item.title;
+  const up = document.createElement("div"); up.className = "card-uploader"; up.textContent = item.uploader || "YouTube";
+  const ctrls = document.createElement("div"); ctrls.className = "card-controls";
+  const pair = document.createElement("div"); pair.className = "seg-pair";
+
+  const fSeg = document.createElement("div"); fSeg.className = "seg";
+  const bMp3 = document.createElement("button"); bMp3.type = "button"; bMp3.textContent = "MP3";
+  const bMp4 = document.createElement("button"); bMp4.type = "button"; bMp4.textContent = "MP4";
+  fSeg.append(bMp3, bMp4);
+  const qSeg = document.createElement("div"); qSeg.className = "seg";
   const bLow = document.createElement("button"); bLow.type = "button";
   const bHigh = document.createElement("button"); bHigh.type = "button";
   qSeg.append(bLow, bHigh);
   pair.append(fSeg, qSeg);
 
-  const row = document.createElement("div");
-  row.className = "btn-row";
-  const dlBtn = document.createElement("button");
-  dlBtn.type = "button";
-  dlBtn.className = "btn-dl";
-
-  const copyBtn = document.createElement("button");
-  copyBtn.type = "button";
-  copyBtn.className = "btn-copy";
-  copyBtn.title = "Salin link";
-  copyBtn.innerHTML = ICON.copy;
+  const row = document.createElement("div"); row.className = "btn-row";
+  const dlBtn = document.createElement("button"); dlBtn.type = "button"; dlBtn.className = "btn-dl";
+  const cBtn = document.createElement("button"); cBtn.type = "button"; cBtn.className = "btn-copy"; cBtn.innerHTML = ICON.copy;
+  cBtn.onclick = async () => {
+    try { await navigator.clipboard.writeText(item.url); cBtn.classList.add("copied"); cBtn.innerHTML = ICON.check; toast("Link disalin.", "success", 1800); setTimeout(() => { cBtn.classList.remove("copied"); cBtn.innerHTML = ICON.copy; }, 1600); } catch { toast("Gagal menyalin.", "error"); }
+  };
 
   function sync() {
-    bMp3.classList.toggle("active", fmt === "mp3");
-    bMp4.classList.toggle("active", fmt === "mp4");
-    bLow.textContent = fmt === "mp3" ? "128k" : "480p";
-    bHigh.textContent = fmt === "mp3" ? "320k" : "1080p";
-    bLow.classList.toggle("active", q === "low");
-    bHigh.classList.toggle("active", q === "high");
-    if (!dlBtn.disabled && !dlBtn.classList.contains("done")) {
-      dlBtn.innerHTML = `${ICON.dl}<span>Unduh ${fmt.toUpperCase()}</span>`;
-    }
+    bMp3.classList.toggle("active", fmt === "mp3"); bMp4.classList.toggle("active", fmt === "mp4");
+    bLow.textContent = fmt === "mp3" ? "128k" : "480p"; bHigh.textContent = fmt === "mp3" ? "320k" : "1080p";
+    bLow.classList.toggle("active", q === "low"); bHigh.classList.toggle("active", q === "high");
+    if (!dlBtn.disabled && !dlBtn.classList.contains("done")) dlBtn.innerHTML = `${ICON.dl}<span>Unduh ${fmt.toUpperCase()}</span>`;
   }
   sync();
-
   bMp3.onclick = () => { fmt = "mp3"; sync(); };
   bMp4.onclick = () => { fmt = "mp4"; sync(); };
   bLow.onclick = () => { q = "low"; sync(); };
   bHigh.onclick = () => { q = "high"; sync(); };
-  copyBtn.onclick = async () => {
-    try {
-      await navigator.clipboard.writeText(item.url);
-      copyBtn.classList.add("copied");
-      copyBtn.innerHTML = ICON.check;
-      toast("Link YouTube disalin.", "success", 2000);
-      setTimeout(() => { copyBtn.classList.remove("copied"); copyBtn.innerHTML = ICON.copy; }, 1600);
-    } catch { toast("Gagal menyalin link.", "error"); }
-  };
   dlBtn.onclick = () => triggerDownload(item, fmt, q, card, dlBtn, sync);
 
-  row.append(dlBtn, copyBtn);
+  row.append(dlBtn, cBtn);
   ctrls.append(pair, row);
-  body.append(title, uploader, ctrls);
-
-  const bar = document.createElement("div");
-  bar.className = "dl-bar";
-
-  card.append(thumbBox, body, bar);
-  requestAnimationFrame(() => initAllGlassSliders(card));
+  body.append(title, up, ctrls);
+  const bar = document.createElement("div"); bar.className = "dl-bar";
+  card.append(tb, body, bar);
+  requestAnimationFrame(() => initSliders(card));
   return card;
 }
 
-/* Render Current View */
+/* ===== Render Home (SoundCloud-inspired) ===== */
+function renderHome(area) {
+  // 1. Your Likes Banner + Shuffle
+  const banner = document.createElement("div");
+  banner.className = "likes-banner";
+  banner.onclick = () => setView("favorites");
+  banner.innerHTML = `
+    <div class="likes-banner-left">
+      <div class="heart-stack">${ICON.heartFill}</div>
+      <div>
+        <h2>Lagu yang Anda Sukai</h2>
+        <p>${state.favs.length} tersimpan • ketuk untuk membuka</p>
+      </div>
+    </div>`;
+  const shuf = document.createElement("button");
+  shuf.type = "button";
+  shuf.className = "circle-btn";
+  shuf.title = "Putar acak";
+  shuf.innerHTML = ICON.shuffle;
+  shuf.onclick = e => {
+    e.stopPropagation();
+    const pool = state.favs.length ? state.favs : (state.genreCache[state.genre] || []);
+    if (!pool.length) return toast("Belum ada lagu untuk diputar acak.", "info");
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    playTrack(pick, pool);
+  };
+  banner.appendChild(shuf);
+  area.appendChild(banner);
+
+  // 2. Quick 2x2 Grid (Favorites or History or Trending preview)
+  const quickPool = [...state.favs, ...state.history, ...(state.genreCache[state.genre] || [])]
+    .filter((v, i, a) => v && v.url && a.findIndex(x => x.url === v.url) === i)
+    .slice(0, 4);
+  if (quickPool.length) {
+    const qg = document.createElement("div");
+    qg.className = "quick-grid";
+    quickPool.forEach(item => {
+      const tile = document.createElement("button");
+      tile.type = "button";
+      tile.className = "quick-tile";
+      tile.onclick = () => playTrack(item, quickPool);
+      const img = document.createElement("img"); img.src = item.thumbnail || FALLBACK_THUMB; img.onerror = () => { img.onerror = null; img.src = FALLBACK_THUMB; };
+      const meta = document.createElement("div"); meta.className = "quick-meta";
+      meta.innerHTML = `<div class="quick-title"></div><div class="quick-sub"></div>`;
+      meta.children[0].textContent = item.title;
+      meta.children[1].textContent = item.uploader || "YouTube";
+      tile.append(img, meta);
+      qg.appendChild(tile);
+    });
+    area.appendChild(qg);
+  }
+
+  // 3. Trending Hari Ini by Genre
+  const tHead = document.createElement("div");
+  tHead.className = "section-head";
+  tHead.innerHTML = `<span class="section-title">Trending Hari Ini</span>`;
+  const goSearch = document.createElement("button");
+  goSearch.type = "button";
+  goSearch.className = "quick-search-trigger";
+  goSearch.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Cari</span>`;
+  goSearch.onclick = () => setView("search");
+  tHead.appendChild(goSearch);
+  area.appendChild(tHead);
+
+  const gStrip = document.createElement("div");
+  gStrip.className = "genre-strip";
+  const gThumb = document.createElement("span");
+  gThumb.className = "genre-thumb";
+  gThumb.setAttribute("aria-hidden", "true");
+  gStrip.appendChild(gThumb);
+
+  function moveGenreThumb(btn, immediate = false) {
+    if (!btn) return;
+    const x = btn.offsetLeft;
+    const y = btn.offsetTop;
+    const w = btn.offsetWidth;
+    const h = btn.offsetHeight;
+    if (immediate) {
+      const prev = gThumb.style.transition;
+      gThumb.style.transition = "none";
+      gThumb.style.width = `${w}px`;
+      gThumb.style.height = `${h}px`;
+      gThumb.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      gThumb.offsetHeight;
+      gThumb.style.transition = prev;
+    } else {
+      gThumb.style.width = `${w}px`;
+      gThumb.style.height = `${h}px`;
+      gThumb.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    }
+    state.lastGenreThumb = { x, y, w, h, scrollLeft: gStrip.scrollLeft };
+  }
+
+  let activeGenreBtn = null;
+  GENRES.forEach(g => {
+    const gp = document.createElement("button");
+    gp.type = "button";
+    gp.className = `genre-pill${state.genre === g.id ? " active" : ""}`;
+    gp.textContent = g.label;
+    gp.onclick = () => {
+      gStrip.querySelectorAll(".genre-pill").forEach(b => b.classList.remove("active"));
+      gp.classList.add("active");
+      moveGenreThumb(gp, false);
+      gp.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      loadGenre(g.id);
+    };
+    if (state.genre === g.id) activeGenreBtn = gp;
+    gStrip.appendChild(gp);
+  });
+  // Bulletproof finger-tracking drag on the active genre glass thumb
+  let gDrag = false, gMoved = false, gPid = null, gStartX = 0, gThumbStartX = 0, gThumbW = 0, gLastBtn = null;
+
+  gStrip.addEventListener("pointerdown", e => {
+    const activeBtn = gStrip.querySelector(".genre-pill.active");
+    if (!activeBtn) return;
+    if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+    if (!e.target.closest(".genre-pill.active")) return;
+    gDrag = true;
+    gMoved = false;
+    gPid = e.pointerId;
+    gStartX = e.clientX;
+    gThumbStartX = activeBtn.offsetLeft;
+    gThumbW = activeBtn.offsetWidth;
+    gLastBtn = activeBtn;
+  });
+
+  const onGenreMove = e => {
+    if (!gDrag || e.pointerId !== gPid) return;
+    if (!gStrip.isConnected) { gDrag = false; return; }
+    const dx = e.clientX - gStartX;
+    if (!gMoved && Math.abs(dx) > 4) {
+      gMoved = true;
+      gThumb.style.transition = "none";
+      gThumb.style.boxShadow = "0 8px 18px -6px rgba(0, 0, 0, 0.34)";
+    }
+    if (!gMoved) return;
+    if (e.cancelable) e.preventDefault();
+
+    const pills = Array.from(gStrip.querySelectorAll(".genre-pill"));
+    const first = pills[0], last = pills[pills.length - 1];
+    const minX = first.offsetLeft;
+    const maxX = Math.max(minX, last.offsetLeft + last.offsetWidth - gThumbW);
+    const cx = Math.max(minX, Math.min(maxX, gThumbStartX + dx));
+
+    // Smooth auto-scroll strip when dragging near visible edges
+    const stripRect = gStrip.getBoundingClientRect();
+    if (e.clientX > stripRect.right - 36) gStrip.scrollLeft += 6;
+    else if (e.clientX < stripRect.left + 36) gStrip.scrollLeft -= 6;
+
+    const center = cx + gThumbW / 2;
+    let best = pills[0], bestDist = Infinity;
+    pills.forEach(p => {
+      const dist = Math.abs(center - (p.offsetLeft + p.offsetWidth / 2));
+      if (dist < bestDist) { bestDist = dist; best = p; }
+    });
+    gLastBtn = best;
+    gThumb.style.width = `${best.offsetWidth}px`;
+    const drawX = Math.max(minX, Math.min(last.offsetLeft + last.offsetWidth - best.offsetWidth, cx));
+    gThumb.style.transform = `translate3d(${drawX}px, ${first.offsetTop}px, 0)`;
+  };
+
+  const onGenreEnd = e => {
+    if (!gDrag || (e && e.pointerId !== gPid)) return;
+    const wasMoved = gMoved;
+    const target = gLastBtn;
+    gDrag = false; gMoved = false; gPid = null;
+    gThumb.style.transition = "";
+    gThumb.style.boxShadow = "";
+    if (!gStrip.isConnected) return;
+    if (wasMoved && target) {
+      gStrip.querySelectorAll(".genre-pill").forEach(b => b.classList.remove("active"));
+      target.classList.add("active");
+      moveGenreThumb(target, false);
+      target.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      const found = GENRES.find(x => x.label === target.textContent);
+      if (found && found.id !== state.genre) loadGenre(found.id);
+    }
+  };
+
+  // Replace previous window listeners cleanly if Home re-renders
+  if (window._genreMoveHandler) window.removeEventListener("pointermove", window._genreMoveHandler);
+  if (window._genreEndHandler) {
+    window.removeEventListener("pointerup", window._genreEndHandler);
+    window.removeEventListener("pointercancel", window._genreEndHandler);
+  }
+  window._genreMoveHandler = onGenreMove;
+  window._genreEndHandler = onGenreEnd;
+  window.addEventListener("pointermove", onGenreMove, { passive: false });
+  window.addEventListener("pointerup", onGenreEnd);
+  window.addEventListener("pointercancel", onGenreEnd);
+
+  area.appendChild(gStrip);
+
+  requestAnimationFrame(() => {
+    if (state.lastGenreThumb && activeGenreBtn) {
+      // Restore previous scroll & thumb pos instantly, then glide smoothly to the newly active genre
+      gStrip.scrollLeft = state.lastGenreThumb.scrollLeft;
+      const prevT = gThumb.style.transition;
+      gThumb.style.transition = "none";
+      gThumb.style.width = `${state.lastGenreThumb.w}px`;
+      gThumb.style.height = `${state.lastGenreThumb.h}px`;
+      gThumb.style.transform = `translate3d(${state.lastGenreThumb.x}px, ${state.lastGenreThumb.y}px, 0)`;
+      gThumb.offsetHeight;
+      gThumb.style.transition = prevT;
+      requestAnimationFrame(() => {
+        moveGenreThumb(activeGenreBtn, false);
+        activeGenreBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      });
+    } else if (activeGenreBtn) {
+      moveGenreThumb(activeGenreBtn, true);
+    }
+  });
+
+  const panel = document.createElement("div");
+  panel.className = "trending-panel";
+  const items = state.genreCache[state.genre] || [];
+  if (state.genreLoading) {
+    panel.innerHTML = `<div class="sk-row"></div><div class="sk-row"></div><div class="sk-row"></div><div class="sk-row"></div>`;
+  } else if (!items.length) {
+    panel.innerHTML = `<div class="empty-glass"><h2>Belum bisa memuat trending</h2><p>Pastikan server aktif lalu ketuk salah satu genre di atas.</p></div>`;
+  } else {
+    items.slice(0, 6).forEach(item => {
+      const row = document.createElement("div");
+      row.className = `track-row${state.currentTrack?.url === item.url ? " is-playing" : ""}`;
+      row.dataset.url = item.url;
+
+      const tw = document.createElement("div"); tw.className = "track-thumb-wrap";
+      tw.onclick = () => playTrack(item, items);
+      const im = document.createElement("img"); im.loading = "lazy"; im.src = item.thumbnail || FALLBACK_THUMB; im.onerror = () => { im.onerror = null; im.src = FALLBACK_THUMB; };
+      const po = document.createElement("div"); po.className = "track-play-overlay";
+      po.innerHTML = state.currentTrack?.url === item.url && state.isPlaying ? ICON.pause : ICON.play;
+      tw.append(im, po);
+
+      const info = document.createElement("div"); info.className = "track-info";
+      info.onclick = () => playTrack(item, items);
+      info.innerHTML = `<div class="track-title"></div><div class="track-sub"></div>`;
+      info.children[0].textContent = item.title;
+      info.children[1].textContent = `${item.uploader || "YouTube"} • ${item.duration || ""}`;
+
+      const acts = document.createElement("div"); acts.className = "track-actions";
+      const favB = document.createElement("button"); favB.type = "button"; favB.className = `row-icon-btn${isFav(item.url) ? " fav-on" : ""}`;
+      favB.innerHTML = isFav(item.url) ? ICON.heartFill : ICON.heart;
+      favB.onclick = () => { toggleFav(item); const on = isFav(item.url); favB.classList.toggle("fav-on", on); favB.innerHTML = on ? ICON.heartFill : ICON.heart; };
+
+      const dlB = document.createElement("button"); dlB.type = "button"; dlB.className = "row-icon-btn";
+      dlB.title = `Unduh ${state.prefs.format.toUpperCase()}`;
+      dlB.innerHTML = ICON.dl;
+      dlB.onclick = () => triggerDownload(item, state.prefs.format, state.prefs.quality, row, dlB, () => { dlB.innerHTML = ICON.dl; });
+
+      acts.append(favB, dlB);
+      row.append(tw, info, acts);
+      panel.appendChild(row);
+    });
+  }
+  area.appendChild(panel);
+
+  // 4. More of what you like (Square Carousel)
+  if (items.length > 3) {
+    const mHead = document.createElement("div");
+    mHead.className = "section-head";
+    mHead.innerHTML = `<span class="section-title">Rekomendasi Untuk Anda</span>`;
+    area.appendChild(mHead);
+
+    const car = document.createElement("div");
+    car.className = "carousel";
+    items.slice(3, 10).forEach(item => {
+      const sc = document.createElement("div"); sc.className = "square-card";
+      sc.onclick = () => playTrack(item, items);
+      const cov = document.createElement("div"); cov.className = "square-cover";
+      const im = document.createElement("img"); im.loading = "lazy"; im.src = item.thumbnail || FALLBACK_THUMB; im.onerror = () => { im.onerror = null; im.src = FALLBACK_THUMB; };
+      const sp = document.createElement("div"); sp.className = "square-play"; sp.innerHTML = ICON.play;
+      cov.append(im, sp);
+      const st = document.createElement("div"); st.className = "square-title"; st.textContent = item.title;
+      const ss = document.createElement("div"); ss.className = "square-sub"; ss.textContent = item.uploader || "YouTube";
+      sc.append(cov, st, ss);
+      car.appendChild(sc);
+    });
+    area.appendChild(car);
+  }
+}
+
+/* ===== Master Render ===== */
 function renderView() {
   const area = $("contentArea");
   area.replaceChildren();
 
+  if (state.view === "home") return renderHome(area);
+
   if (state.view === "favorites") {
-    const head = document.createElement("div");
-    head.className = "section-head";
-    head.innerHTML = `<span class="section-title">Favorit (${state.favs.length})</span>`;
-    area.appendChild(head);
+    const h = document.createElement("div"); h.className = "section-head";
+    h.innerHTML = `<span class="section-title">Lagu yang Disukai (${state.favs.length})</span>`;
+    area.appendChild(h);
     if (!state.favs.length) {
-      area.innerHTML += `<div class="empty-glass"><div class="empty-icon">${ICON.heart}</div><h2>Belum ada favorit</h2><p>Ketuk ikon hati pada lagu atau video untuk menyimpannya di sini.</p></div>`;
+      area.innerHTML += `<div class="empty-glass"><h2>Belum ada favorit</h2><p>Ketuk ikon hati pada lagu atau video untuk menyimpannya di sini.</p></div>`;
       return;
     }
-    const grid = document.createElement("div");
-    grid.className = "grid";
-    state.favs.forEach((it, i) => grid.appendChild(buildCard(it, i)));
+    const grid = document.createElement("div"); grid.className = "grid";
+    state.favs.forEach((it, i) => grid.appendChild(buildCard(it, i, state.favs)));
     area.appendChild(grid);
     return;
   }
 
   if (state.view === "history") {
-    const head = document.createElement("div");
-    head.className = "section-head";
-    head.innerHTML = `<span class="section-title">Riwayat Unduhan (${state.history.length})</span>`;
-    area.appendChild(head);
+    const h = document.createElement("div"); h.className = "section-head";
+    h.innerHTML = `<span class="section-title">Riwayat Unduhan (${state.history.length})</span>`;
+    area.appendChild(h);
     if (!state.history.length) {
-      area.innerHTML += `<div class="empty-glass"><div class="empty-icon">${ICON.dl}</div><h2>Belum ada unduhan</h2><p>Semua file MP3 atau MP4 yang selesai diunduh akan tercatat otomatis di sini.</p></div>`;
+      area.innerHTML += `<div class="empty-glass"><h2>Belum ada unduhan</h2><p>Semua file MP3 atau MP4 yang selesai diunduh akan tercatat di sini.</p></div>`;
       return;
     }
-    const stack = document.createElement("div");
-    stack.className = "list-stack";
-    state.history.forEach(h => {
-      const row = document.createElement("div");
-      row.className = "history-row";
-      const img = document.createElement("img");
-      img.className = "history-thumb";
-      img.src = h.thumbnail || FALLBACK_THUMB;
-      img.onerror = () => { img.onerror = null; img.src = FALLBACK_THUMB; };
-      const info = document.createElement("div");
-      info.className = "history-info";
-      info.innerHTML = `<div class="history-title"></div><div class="history-meta">${h.format.toUpperCase()} • ${h.qLabel}</div>`;
-      info.firstChild.textContent = h.title;
-      const reBtn = document.createElement("button");
-      reBtn.type = "button";
-      reBtn.className = "circle-btn";
-      reBtn.title = "Cari ulang";
-      reBtn.innerHTML = ICON.dl;
-      reBtn.onclick = () => {
-        $("query").value = h.url;
-        updateInputUI();
-        setView("search");
-        $("form").requestSubmit();
-      };
-      row.append(img, info, reBtn);
+    const stack = document.createElement("div"); stack.className = "list-stack";
+    state.history.forEach(item => {
+      const row = document.createElement("div"); row.className = "history-row";
+      const im = document.createElement("img"); im.className = "history-thumb"; im.src = item.thumbnail || FALLBACK_THUMB; im.onerror = () => { im.onerror = null; im.src = FALLBACK_THUMB; };
+      const info = document.createElement("div"); info.className = "history-info";
+      info.innerHTML = `<div class="history-title"></div><div class="history-meta">${item.format.toUpperCase()} • ${item.qLabel}</div>`;
+      info.firstChild.textContent = item.title;
+      const pb = document.createElement("button"); pb.type = "button"; pb.className = "row-icon-btn"; pb.innerHTML = ICON.play; pb.onclick = () => playTrack(item, state.history);
+      const db = document.createElement("button"); db.type = "button"; db.className = "row-icon-btn"; db.innerHTML = ICON.dl; db.onclick = () => triggerDownload(item, state.prefs.format, state.prefs.quality, row, db, () => { db.innerHTML = ICON.dl; });
+      row.append(im, info, pb, db);
       stack.appendChild(row);
     });
     area.appendChild(stack);
     return;
   }
 
-  /* Search view */
-  if (!state.results.length) {
-    area.innerHTML = `
-      <div class="empty-glass">
-        <div class="empty-icon">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-        </div>
-        <h2>Unduh MP3 &amp; MP4</h2>
-        <p>Tempel link YouTube atau ketik judul yang ingin dicari di kolom atas.</p>
-      </div>`;
-    return;
-  }
-
+  /* Search View */
   const list = state.prefs.onlyVideo ? state.results.filter(x => !isChannelLike(x)) : state.results;
   if (!list.length) {
-    area.innerHTML = `<div class="empty-glass"><h2>Hasil berupa channel</h2><p>Matikan "Sembunyikan Channel" di Pengaturan untuk tetap menampilkannya.</p></div>`;
+    area.innerHTML = `<div class="search-intro"><div class="search-intro-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div><h2>Cari lagu atau tempel link</h2><p>Ketik judul lagu atau tempel link YouTube di kolom atas untuk memutar atau mengunduh MP3 &amp; MP4.</p></div>`;
     return;
   }
-
-  area.appendChild(buildHero(list[0]));
-
+  area.appendChild(buildHero(list[0], list));
   if (list.length > 1) {
-    const head = document.createElement("div");
-    head.className = "section-head";
-    head.innerHTML = `<span class="section-title">Hasil Lainnya (${list.length - 1})</span>`;
-    area.appendChild(head);
-
-    const grid = document.createElement("div");
-    grid.className = "grid";
-    list.slice(1).forEach((item, i) => grid.appendChild(buildCard(item, i)));
+    const h = document.createElement("div"); h.className = "section-head";
+    h.innerHTML = `<span class="section-title">Hasil Lainnya (${list.length - 1})</span>`;
+    area.appendChild(h);
+    const grid = document.createElement("div"); grid.className = "grid";
+    list.slice(1).forEach((it, i) => grid.appendChild(buildCard(it, i, list)));
     area.appendChild(grid);
   }
-}
-initAllGlassSliders();
-renderView();
-requestAnimationFrame(() => initAllGlassSliders());
-if (document.fonts && document.fonts.ready) { document.fonts.ready.then(() => syncAllGlassSliders()); }
-
-/* Skeleton */
-function showSkeleton() {
-  const area = $("contentArea");
-  area.innerHTML = `<div class="sk-hero"></div><div class="grid"><div class="sk-card"></div><div class="sk-card"></div></div>`;
 }
 
 /* Search Submit */
@@ -2638,21 +2525,14 @@ $("form").addEventListener("submit", async e => {
   e.preventDefault();
   const query = $("query").value.trim();
   if (!query) return;
-
   state.view = "search";
+  $("mainWindow").setAttribute("data-active-view", "search");
   document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === "search"));
-
   const btn = $("searchBtn");
-  btn.disabled = true;
-  btn.innerHTML = `<span class="spinner"></span><span>Mencari</span>`;
-  showSkeleton();
-
+  btn.disabled = true; btn.innerHTML = `<span class="spinner"></span>`;
+  $("contentArea").innerHTML = `<div class="sk-row"></div><div class="sk-row"></div><div class="sk-row"></div>`;
   try {
-    const res = await fetch("/api/search", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ query })
-    });
+    const res = await fetch("/api/search", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ query }) });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || "Gagal mencari.");
     state.results = Array.isArray(data.results) ? data.results : [];
@@ -2661,13 +2541,17 @@ $("form").addEventListener("submit", async e => {
   } catch (err) {
     state.results = [];
     $("contentArea").innerHTML = `<div class="empty-glass"><h2>Gagal memuat hasil</h2><p></p></div>`;
-    $("contentArea").querySelector("p").textContent = err.message;
+    $("contentArea").querySelector("p").textContent = friendlyError(err.message);
     toast(err.message, "error", 4500);
   } finally {
-    btn.disabled = false;
-    btn.innerHTML = `<span>Cari</span>`;
+    btn.disabled = false; btn.innerHTML = `<span>Cari</span>`;
   }
 });
+
+/* Boot */
+initSliders();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncSliders);
+loadGenre("all");
 </script>
 </body>
 </html>
