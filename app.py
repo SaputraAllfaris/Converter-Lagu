@@ -4,6 +4,7 @@ import os
 import re
 import shutil
 import tempfile
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -17,6 +18,7 @@ BASE_OPTS = {"quiet": True, "no_warnings": True, "noplaylist": True}
 
 # Cache URL stream audio selama 30 menit agar geser detik (Range request) instan
 STREAM_CACHE = {}
+STREAM_CACHE_LOCK = threading.Lock()
 STREAM_CACHE_TTL = 1800
 COOKIE_FILE_PATH = None
 
@@ -76,9 +78,10 @@ def normalize(entry):
 
 def _extract_audio_stream(url, force_refresh=False):
     now = time.time()
-    cached = STREAM_CACHE.get(url)
-    if not force_refresh and cached and cached["expires_at"] > now:
-        return cached
+    with STREAM_CACHE_LOCK:
+        cached = STREAM_CACHE.get(url)
+        if not force_refresh and cached and cached["expires_at"] > now:
+            return cached
 
     opts = get_ytdl_opts(format="bestaudio[ext=m4a]/bestaudio[ext=webm]/bestaudio/best")
     with yt_dlp.YoutubeDL(opts) as ydl:
@@ -104,10 +107,11 @@ def _extract_audio_stream(url, force_refresh=False):
         "expires_at": now + STREAM_CACHE_TTL,
     }
     # Batasi ukuran cache agar memori tetap ringan
-    if len(STREAM_CACHE) > 40:
-        oldest_key = min(STREAM_CACHE, key=lambda k: STREAM_CACHE[k]["expires_at"])
-        STREAM_CACHE.pop(oldest_key, None)
-    STREAM_CACHE[url] = entry
+    with STREAM_CACHE_LOCK:
+        if len(STREAM_CACHE) > 40:
+            oldest_key = min(STREAM_CACHE, key=lambda k: STREAM_CACHE[k]["expires_at"])
+            STREAM_CACHE.pop(oldest_key, None)
+        STREAM_CACHE[url] = entry
     return entry
 
 
@@ -164,12 +168,14 @@ def stream_audio():
             content_type = upstream.headers.get("Content-Type") or entry["content_type"]
             break
         except urllib.error.HTTPError as exc:
-            STREAM_CACHE.pop(url, None)
+            with STREAM_CACHE_LOCK:
+                STREAM_CACHE.pop(url, None)
             if attempt == 0 and exc.code in (403, 410):
                 continue
             return error(f"Gagal memuat stream audio ({exc.code}).", 502)
         except Exception as exc:
-            STREAM_CACHE.pop(url, None)
+            with STREAM_CACHE_LOCK:
+                STREAM_CACHE.pop(url, None)
             if attempt == 1:
                 return error(f"Gagal memutar stream: {exc}", 500)
 
@@ -194,6 +200,8 @@ def stream_audio():
                 if not chunk:
                     break
                 yield chunk
+        except (GeneratorExit, BrokenPipeError, ConnectionResetError):
+            pass
         finally:
             try:
                 upstream.close()
@@ -253,4 +261,4 @@ def download():
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
-    app.run(host="0.0.0.0", port=port)
+    app.run(host="0.0.0.0", port=port, threaded=True)
