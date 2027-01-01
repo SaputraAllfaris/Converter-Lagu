@@ -1,5 +1,6 @@
 import base64
 import io
+import json
 import os
 import re
 import shutil
@@ -7,10 +8,11 @@ import tempfile
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 import yt_dlp
-from flask import Flask, Response, jsonify, render_template, request, send_file, stream_with_context
+from flask import Flask, Response, jsonify, render_template, request, send_file, send_from_directory, stream_with_context
 
 app = Flask(__name__)
 YOUTUBE_URL = re.compile(r"^https?://(www\.|m\.|music\.)?(youtube\.com|youtu\.be)/.+", re.I)
@@ -20,6 +22,9 @@ BASE_OPTS = {"quiet": True, "no_warnings": True, "noplaylist": True}
 STREAM_CACHE = {}
 STREAM_CACHE_LOCK = threading.Lock()
 STREAM_CACHE_TTL = 1800
+LYRICS_CACHE = {}
+LYRICS_CACHE_LOCK = threading.Lock()
+LYRICS_CACHE_TTL = 86400
 COOKIE_FILE_PATH = None
 
 
@@ -120,6 +125,21 @@ def index():
     return render_template("index.html")
 
 
+
+
+@app.get("/manifest.json")
+def manifest():
+    return send_from_directory("static", "manifest.json", mimetype="application/manifest+json")
+
+
+@app.get("/sw.js")
+def service_worker():
+    resp = send_from_directory("static", "sw.js", mimetype="application/javascript")
+    resp.headers["Service-Worker-Allowed"] = "/"
+    resp.headers["Cache-Control"] = "no-cache"
+    return resp
+
+
 @app.get("/health")
 def health():
     return jsonify({"status": "ok"})
@@ -209,6 +229,166 @@ def stream_audio():
                 pass
 
     return Response(stream_with_context(generate()), status=status_code, headers=resp_headers)
+
+
+
+
+def _clean_lyrics_query(title, artist):
+    t = (title or "").strip()
+    t = re.sub(r"\[[^\]]*\]|\([^)]*\)", " ", t)
+    t = t.split("|")[0]
+    t = re.sub(
+        r"\b(official|music|video|lyric|lyrics|lirik|audio|visualizer|mv|hd|4k|"
+        r"full\s*album|remix|breakbeat|slow|reverb|bass|jedag\s*jedug|viral|tiktok|"
+        r"terbaru|feat\.?|ft\.?|x)\b",
+        " ",
+        t,
+        flags=re.I,
+    )
+    t = re.sub(r"\s{2,}", " ", t).strip(" -–—")
+    a = re.sub(r"\b(official|music|channel|vevo|records|topic)\b", "", artist or "", flags=re.I).strip()
+    song = t
+    for sep in (" - ", " – ", " — "):
+        if sep in t:
+            left, right = t.split(sep, 1)
+            a, song = left.strip(), right.strip()
+            break
+    return a, song, t
+
+
+def _score_lyric_candidate(item, artist, song, target_dur):
+    score = 0.0
+    if item.get("syncedLyrics"):
+        score += 35.0
+    elif item.get("plainLyrics"):
+        score += 10.0
+    else:
+        return -1.0
+
+    t_low = (item.get("trackName") or "").lower()
+    a_low = (item.get("artistName") or "").lower()
+    s_low = (song or "").lower()
+    ar_low = (artist or "").lower()
+
+    if s_low:
+        if t_low == s_low:
+            score += 45.0
+        elif s_low in t_low or t_low in s_low:
+            score += 25.0
+        else:
+            s_words = set(re.findall(r"\w+", s_low))
+            t_words = set(re.findall(r"\w+", t_low))
+            if s_words and t_words:
+                score += 20.0 * (len(s_words & t_words) / len(s_words))
+
+    if ar_low:
+        if ar_low in a_low or a_low in ar_low:
+            score += 25.0
+        else:
+            ar_words = set(re.findall(r"\w+", ar_low))
+            a_words = set(re.findall(r"\w+", a_low))
+            if ar_words and a_words:
+                score += 15.0 * (len(ar_words & a_words) / len(ar_words))
+
+    cand_dur = item.get("duration") or 0
+    if target_dur > 0 and cand_dur > 0:
+        diff = abs(float(cand_dur) - float(target_dur))
+        if diff <= 3:
+            score += 25.0
+        elif diff <= 8:
+            score += 15.0
+        elif diff <= 20:
+            score += 5.0
+        else:
+            score -= min(25.0, diff * 0.4)
+    return score
+
+
+def _fetch_lrclib_json(url):
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "ConverterLagu/1.0 (+https://github.com/SaputraAllfaris/Converter-Lagu)"},
+    )
+    with urllib.request.urlopen(req, timeout=8) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+@app.get("/api/lyrics")
+def get_lyrics():
+    title = request.args.get("title", "").strip()
+    artist = request.args.get("artist", "").strip()
+    try:
+        dur = float(request.args.get("duration", 0) or 0)
+    except ValueError:
+        dur = 0.0
+
+    if not title:
+        return error("Judul lagu diperlukan.", 400)
+
+    cache_key = f"{artist.lower()}|{title.lower()}|{int(round(dur))}"
+    now = time.time()
+    with LYRICS_CACHE_LOCK:
+        cached = LYRICS_CACHE.get(cache_key)
+        if cached and cached["expires_at"] > now:
+            return jsonify(cached["payload"])
+
+    clean_artist, clean_song, clean_raw = _clean_lyrics_query(title, artist)
+    candidates = []
+
+    try:
+        if clean_artist and clean_song:
+            q_get = urllib.parse.urlencode({"artist_name": clean_artist, "track_name": clean_song})
+            try:
+                exact = _fetch_lrclib_json(f"https://lrclib.net/api/get?{q_get}")
+                if isinstance(exact, dict) and (exact.get("syncedLyrics") or exact.get("plainLyrics")):
+                    candidates.append(exact)
+            except Exception:
+                pass
+
+        for q_text in (f"{clean_artist} {clean_song}".strip(), clean_song, clean_raw):
+            if not q_text:
+                continue
+            q_srch = urllib.parse.urlencode({"q": q_text})
+            try:
+                res = _fetch_lrclib_json(f"https://lrclib.net/api/search?{q_srch}")
+                if isinstance(res, list):
+                    candidates.extend(res)
+                if len(candidates) >= 6:
+                    break
+            except Exception:
+                pass
+    except Exception:
+        pass
+
+    best = None
+    best_score = 18.0  # ambang batas minimal agar tidak menampilkan lirik salah lagu
+    seen_ids = set()
+    for c in candidates:
+        cid = c.get("id")
+        if cid in seen_ids:
+            continue
+        seen_ids.add(cid)
+        sc = _score_lyric_candidate(c, clean_artist, clean_song, dur)
+        if sc > best_score:
+            best_score = sc
+            best = c
+
+    payload = {
+        "found": bool(best),
+        "syncedLyrics": best.get("syncedLyrics") if best else None,
+        "plainLyrics": best.get("plainLyrics") if best else None,
+        "trackName": best.get("trackName") if best else None,
+        "artistName": best.get("artistName") if best else None,
+        "score": round(best_score, 1) if best else 0,
+    }
+
+    with LYRICS_CACHE_LOCK:
+        if len(LYRICS_CACHE) > 120:
+            oldest = min(LYRICS_CACHE, key=lambda k: LYRICS_CACHE[k]["expires_at"])
+            LYRICS_CACHE.pop(oldest, None)
+        LYRICS_CACHE[cache_key] = {"payload": payload, "expires_at": now + LYRICS_CACHE_TTL}
+
+    return jsonify(payload)
 
 
 @app.get("/api/download")
