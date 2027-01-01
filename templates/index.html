@@ -2269,6 +2269,199 @@ body { padding-bottom: calc(9.8rem + env(safe-area-inset-bottom, 0px)); }
 
 .hidden-panel { display: none !important; }
 
+
+/* ========== REPEAT / SHUFFLE / QUEUE CONTROLS & DRAWER ========== */
+.np-mode-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 100%;
+}
+
+.np-mode-btn {
+  height: 30px;
+  padding: 0 0.72rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.np-mode-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.np-mode-btn.active {
+  background: rgba(232, 107, 58, 0.28);
+  border-color: rgba(255, 178, 142, 0.65);
+  color: #fff;
+}
+
+.np-repeat-badge {
+  font-size: 0.6rem;
+  font-weight: 900;
+  line-height: 1;
+  padding: 1px 4px;
+  border-radius: 999px;
+  background: #ff7b4a;
+  color: #fff;
+}
+
+/* Queue Drawer inside Now Playing */
+.np-queue-drawer {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%) translateY(105%);
+  width: min(100%, 560px);
+  max-height: 62vh;
+  z-index: 20;
+  border-radius: 26px 26px 0 0;
+  background: rgba(18, 16, 24, 0.90);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-bottom: none;
+  box-shadow: 0 -18px 48px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  display: flex;
+  flex-direction: column;
+  padding: 0.85rem 0.9rem max(1rem, env(safe-area-inset-bottom));
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+  opacity: 0;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.np-queue-drawer.open {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.np-queue-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  margin-bottom: 0.55rem;
+}
+
+.np-queue-title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.np-queue-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.np-queue-list {
+  flex: 1;
+  overflow-y: auto;
+  display: grid;
+  gap: 0.4rem;
+  scrollbar-width: thin;
+  padding-right: 2px;
+}
+
+.np-q-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.42rem 0.5rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  cursor: pointer;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.np-q-item:hover { background: rgba(255, 255, 255, 0.11); }
+.np-q-item.active {
+  background: rgba(232, 107, 58, 0.22);
+  border-color: rgba(255, 168, 128, 0.48);
+}
+
+.np-q-item img {
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #222;
+}
+
+.np-q-meta {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.np-q-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.np-q-sub {
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.66);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.np-q-del {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.62);
+  flex-shrink: 0;
+  font-size: 1.05rem;
+}
+
+.np-q-del:hover {
+  background: rgba(244, 63, 94, 0.25);
+  color: #fff;
+}
+
+.np-queue-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  background: rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+
+.np-queue-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
 </style>
 </head>
 <body>
@@ -2413,6 +2606,21 @@ body { padding-bottom: calc(9.8rem + env(safe-area-inset-bottom, 0px)); }
       <span id="npTimeDur" class="np-time right">0:00</span>
     </div>
 
+    <div class="np-mode-row">
+      <button id="npShuffleBtn" class="np-mode-btn" type="button" aria-label="Putar acak" title="Acak">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m18 4 3 3-3 3"/><path d="m18 14 3 3-3 3"/><path d="M3 7h4l10 10h4"/><path d="M3 17h4l2-2"/><path d="m14 9 3-2h4"/></svg>
+        <span>Acak</span>
+      </button>
+      <button id="npRepeatBtn" class="np-mode-btn" type="button" aria-label="Mode ulangi" title="Ulangi">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        <span id="npRepeatLabel">Ulangi</span>
+      </button>
+      <button id="npQueueBtn" class="np-mode-btn" type="button" aria-label="Buka antrean putar" title="Antrean">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h14M3 12h14M3 18h10"/><circle cx="19" cy="18" r="2.2"/></svg>
+        <span id="npQueueLabel">Antrean (0)</span>
+      </button>
+    </div>
+
     <div class="np-dock">
       <div class="np-ctrl-group">
         <button id="npPrevBtn" class="np-ctrl-btn" type="button" aria-label="Lagu sebelumnya" title="Sebelumnya">
@@ -2442,6 +2650,18 @@ body { padding-bottom: calc(9.8rem + env(safe-area-inset-bottom, 0px)); }
   </div>
 
   <div class="np-foot">MP3 &amp; MP4 • Converter Lagu</div>
+
+  <div id="npQueueBackdrop" class="np-queue-backdrop"></div>
+  <div id="npQueueDrawer" class="np-queue-drawer" role="dialog" aria-label="Antrean Putar">
+    <div class="np-queue-head">
+      <span id="npQueueHeadTitle" class="np-queue-title">Antrean Putar (0)</span>
+      <div class="np-queue-actions">
+        <button id="npQueueShuffleBtn" class="np-mode-btn" type="button">Acak Ulang</button>
+        <button id="npQueueCloseBtn" class="np-icon-btn" type="button" style="width:32px;height:32px" aria-label="Tutup antrean">×</button>
+      </div>
+    </div>
+    <div id="npQueueList" class="np-queue-list"></div>
+  </div>
 </div>
 
 <!-- HTML5 Audio Player (pemutaran latar belakang + kontrol layar kunci) -->
@@ -2493,16 +2713,118 @@ const store = {
 const YT_RE = /^https?:\/\/(www\.|m\.|music\.)?(youtube\.com|youtu\.be)\/.+/i;
 const KEYS = { theme: "lg_theme_v2", favs: "lg_favs_v1", history: "lg_history_v1", prefs: "lg_prefs_v1" };
 const GENRES = [
-  { id: "all", label: "ALL GENRES", query: "lagu trending indonesia terbaru 2026" },
-  { id: "electronic", label: "ELECTRONIC", query: "electronic music dj remix trending 2026" },
-  { id: "pop", label: "POP", query: "lagu pop indonesia terbaru hits" },
-  { id: "breakbeat", label: "BREAKBEAT", query: "breakbeat dj viral tiktok terbaru" },
-  { id: "dangdut", label: "DANGDUT", query: "dangdut koplo viral terbaru" },
-  { id: "indie", label: "INDIE", query: "lagu indie indonesia populer" },
-  { id: "rock", label: "ROCK", query: "lagu rock indonesia populer" },
-  { id: "hiphop", label: "HIP-HOP", query: "hip hop rap indonesia terbaru" },
-  { id: "lofi", label: "LO-FI", query: "lofi chill beats relax music" }
+  {
+    id: "all", label: "ALL GENRES",
+    queries: [
+      "lagu trending indonesia terbaru",
+      "top hits indonesia viral hari ini",
+      "lagu indonesia paling enak didengar sekarang",
+      "playlist musik santai populer indonesia",
+      "lagu barat & indonesia viral tiktok"
+    ]
+  },
+  {
+    id: "electronic", label: "ELECTRONIC",
+    queries: [
+      "electronic music dj remix trending",
+      "edm festival hits terbaru",
+      "future bass melodic electronic music",
+      "tropical house chill electronic playlist",
+      "club dance remix hits populer"
+    ]
+  },
+  {
+    id: "pop", label: "POP",
+    queries: [
+      "lagu pop indonesia terbaru hits",
+      "pop indonesia galau romantis terbaik",
+      "top lagu pop indonesia minggu ini",
+      "lagu pop barat hits populer",
+      "acoustic pop indonesia santai"
+    ]
+  },
+  {
+    id: "breakbeat", label: "BREAKBEAT",
+    queries: [
+      "breakbeat dj viral tiktok terbaru",
+      "dj breakbeat stadium full bass",
+      "breakbeat slow bass santai malam",
+      "mixtape breakbeat indonesia terbaru",
+      "dj jedag jedug breakbeat populer"
+    ]
+  },
+  {
+    id: "dangdut", label: "DANGDUT",
+    queries: [
+      "dangdut koplo viral terbaru",
+      "lagu dangdut koplo jawa hits",
+      "dangdut remix santai populer",
+      "dangdut koplo akustik terbaik",
+      "top dangdut indonesia terbaru"
+    ]
+  },
+  {
+    id: "indie", label: "INDIE",
+    queries: [
+      "lagu indie indonesia populer",
+      "indie folk indonesia senja santai",
+      "musik indie lokal terbaru enak",
+      "bedroom pop indie indonesia",
+      "playlist indie kopi sore indonesia"
+    ]
+  },
+  {
+    id: "rock", label: "ROCK",
+    queries: [
+      "lagu rock indonesia populer",
+      "pop rock alternatif indonesia terbaik",
+      "band rock indonesia legendaris hits",
+      "modern rock energy playlist",
+      "slow rock nostalgia indonesia"
+    ]
+  },
+  {
+    id: "hiphop", label: "HIP-HOP",
+    queries: [
+      "hip hop rap indonesia terbaru",
+      "rap lokal indonesia viral",
+      "chill hip hop rnb vibes",
+      "trap hip hop hits populer",
+      "lo-fi hip hop boom bap beats"
+    ]
+  },
+  {
+    id: "lofi", label: "LO-FI",
+    queries: [
+      "lofi chill beats relax music",
+      "lofi study focus malam hari",
+      "jazz lofi cafe ambience",
+      "rainy night lofi chillhop",
+      "anime lofi relaxing beats"
+    ]
+  }
 ];
+
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function pickNextGenreQuery(genreId) {
+  const g = GENRES.find(x => x.id === genreId) || GENRES[0];
+  const qList = g.queries || [g.label];
+  const k = `lg_gq_${genreId}`;
+  const lastIdx = parseInt(store.get(k) || "-1", 10);
+  let nextIdx = (isNaN(lastIdx) ? -1 : lastIdx + 1) % qList.length;
+  // On first fresh load without stored index, randomize starting point
+  if (isNaN(lastIdx) || lastIdx < 0) nextIdx = Math.floor(Math.random() * qList.length);
+  store.set(k, String(nextIdx));
+  return qList[nextIdx];
+}
 const FALLBACK_THUMB = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3f2b24"/><stop offset="100%" stop-color="#17141a"/></linearGradient></defs><rect width="640" height="360" fill="url(#g)"/><circle cx="320" cy="180" r="44" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.55)" stroke-width="3"/><path d="M306 158l36 22-36 22z" fill="#fff"/></svg>`
 );
@@ -2535,14 +2857,19 @@ let state = {
   genre: "all",
   lastGenreThumb: null,
   genreCache: {},
+  genreQueryUsed: {},
   genreLoading: false,
+  recCache: {},
+  recLoading: false,
   favs: readJSON(KEYS.favs, []),
   history: readJSON(KEYS.history, []),
   prefs: readJSON(KEYS.prefs, { format: "mp3", quality: "high", onlyVideo: true }),
   theme: store.get(KEYS.theme) || "glass-dark",
   queue: [],
   currentTrack: null,
-  isPlaying: false
+  isPlaying: false,
+  shuffle: false,
+  repeat: "off" // "off" | "all" | "one"
 };
 
 /* ===== Draggable Liquid Glass Slider (Strictly Bounded + Single Subtle Shadow) ===== */
@@ -2748,7 +3075,7 @@ window.onYouTubeIframeAPIReady = () => {
           stopProgress();
           updateMediaSessionState();
         } else if (e.data === YT.PlayerState.ENDED) {
-          playNext(false);
+          playNext(false, true);
         }
       },
       onError: () => {
@@ -2903,7 +3230,7 @@ audioEl.addEventListener("pause", () => {
 
 audioEl.addEventListener("ended", () => {
   if (playerMode !== "audio") return;
-  playNext(false);
+  playNext(false, true);
 });
 
 audioEl.addEventListener("loadedmetadata", () => {
@@ -3068,6 +3395,7 @@ function openNowPlaying() {
 }
 
 function closeNowPlaying() {
+  closeQueueDrawer();
   npOpen = false;
   $("nowPlayingOverlay").classList.remove("open");
   document.body.style.overflow = "";
@@ -3093,6 +3421,8 @@ function syncNowPlaying() {
   $("npTopFavBtn").innerHTML = liked ? ICON.heartFill : ICON.heart;
   $("npMuteBtn").innerHTML = isMuted ? ICON.volOff : ICON.volOn;
   if (!$("npDlBtn").disabled) $("npDlBtn").innerHTML = ICON.dl;
+  syncModeControls();
+  if ($("npQueueDrawer")?.classList.contains("open")) renderQueueDrawer();
   renderCoverFlow(0);
 }
 
@@ -3166,15 +3496,40 @@ function togglePlayPause() {
   }
 }
 
-function playNext(autoOpen = false) {
+function playNext(autoOpen = false, isAutoEnded = false) {
   if (!state.queue.length || !state.currentTrack) return;
+  if (isAutoEnded && state.repeat === "one") {
+    seekToSeconds(0);
+    if (playerMode === "audio") audioEl.play().catch(() => {});
+    else if (ytReady && ytPlayer) ytPlayer.playVideo();
+    return;
+  }
   const idx = getCurrentIndex();
+  if (state.shuffle && state.queue.length > 1) {
+    let pickIdx = idx;
+    let tries = 0;
+    while (pickIdx === idx && tries < 8) {
+      pickIdx = Math.floor(Math.random() * state.queue.length);
+      tries++;
+    }
+    playTrack(state.queue[pickIdx], state.queue, autoOpen || npOpen);
+    return;
+  }
+  if (isAutoEnded && state.repeat === "off" && idx >= state.queue.length - 1) {
+    state.isPlaying = false;
+    syncMiniPlayer();
+    return;
+  }
   const next = state.queue[(idx + 1) % state.queue.length];
   if (next) playTrack(next, state.queue, autoOpen || npOpen);
 }
 
 function playPrev(autoOpen = false) {
   if (!state.queue.length || !state.currentTrack) return;
+  if (getActiveTime() > 4) {
+    seekToSeconds(0);
+    return;
+  }
   const idx = getCurrentIndex();
   const prev = state.queue[(idx - 1 + state.queue.length) % state.queue.length];
   if (prev) playTrack(prev, state.queue, autoOpen || npOpen);
@@ -3447,12 +3802,16 @@ async function triggerDownload(item, format, quality, hostCard, btn, resetFn) {
 
 /* ===== Fetch Trending by Genre ===== */
 let genreAbort = null;
-async function loadGenre(genreId) {
-  if (state.genre === genreId && state.genreLoading) return;
+let recAbort = null;
+
+async function loadGenre(genreId, forceRefresh = false) {
+  if (!forceRefresh && state.genre === genreId && state.genreLoading) return;
   state.genre = genreId;
-  if (state.genreCache[genreId]?.length) {
+  if (!forceRefresh && state.genreCache[genreId]?.length) {
     if (genreAbort) { try { genreAbort.abort(); } catch {} genreAbort = null; }
     state.genreLoading = false;
+    // Pastikan saran rekomendasi ikut terisi dan bervariasi sesuai genre
+    if (!state.recCache[genreId]?.length) loadRecommendations(genreId, false);
     if (state.view === "home") renderView();
     return;
   }
@@ -3461,19 +3820,23 @@ async function loadGenre(genreId) {
   genreAbort = ctrl;
   state.genreLoading = true;
   if (state.view === "home") renderView();
-  const g = GENRES.find(x => x.id === genreId) || GENRES[0];
+  const query = pickNextGenreQuery(genreId);
+  state.genreQueryUsed[genreId] = query;
   try {
     const res = await fetch("/api/search", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ query: g.query }),
+      body: JSON.stringify({ query }),
       signal: ctrl.signal
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.error || "Gagal memuat trending.");
     if (ctrl !== genreAbort) return;
-    const items = (data.results || []).filter(x => !isChannelLike(x) && extractVideoId(x.url));
-    state.genreCache[genreId] = items;
+    const rawItems = (data.results || []).filter(x => !isChannelLike(x) && extractVideoId(x.url));
+    const shuffled = shuffleArray(rawItems);
+    state.genreCache[genreId] = shuffled;
+    // Muat saran musik berbeda untuk bagian Rekomendasi Untuk Anda
+    loadRecommendations(genreId, forceRefresh);
   } catch (err) {
     if (err && err.name === "AbortError") return;
     if (ctrl !== genreAbort) return;
@@ -3483,6 +3846,48 @@ async function loadGenre(genreId) {
     if (ctrl === genreAbort) {
       genreAbort = null;
       state.genreLoading = false;
+      if (state.view === "home") renderView();
+    }
+  }
+}
+
+async function loadRecommendations(genreId, forceRefresh = false) {
+  if (!forceRefresh && state.recCache[genreId]?.length) return;
+  if (recAbort) { try { recAbort.abort(); } catch {} }
+  const ctrl = new AbortController();
+  recAbort = ctrl;
+  state.recLoading = true;
+  if (state.view === "home") renderView();
+
+  const g = GENRES.find(x => x.id === genreId) || GENRES[0];
+  const qList = g.queries || [g.label];
+  const used = state.genreQueryUsed[genreId];
+  const others = qList.filter(q => q !== used);
+  const recQuery = others.length ? others[Math.floor(Math.random() * others.length)] : pickNextGenreQuery(genreId);
+
+  try {
+    const res = await fetch("/api/search", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query: recQuery }),
+      signal: ctrl.signal
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || "Gagal memuat rekomendasi.");
+    if (ctrl !== recAbort) return;
+    const trendingUrls = new Set((state.genreCache[genreId] || []).slice(0, 6).map(x => x.url));
+    const items = (data.results || []).filter(x => !isChannelLike(x) && extractVideoId(x.url));
+    const distinct = items.filter(x => !trendingUrls.has(x.url));
+    state.recCache[genreId] = shuffleArray(distinct.length >= 3 ? distinct : items).slice(0, 10);
+  } catch (err) {
+    if (err && err.name === "AbortError") return;
+    // Fallback acak dari sisa trending jika fetch kedua gagal
+    const fallback = (state.genreCache[genreId] || []).slice(4);
+    if (fallback.length) state.recCache[genreId] = shuffleArray(fallback).slice(0, 10);
+  } finally {
+    if (ctrl === recAbort) {
+      recAbort = null;
+      state.recLoading = false;
       if (state.view === "home") renderView();
     }
   }
@@ -3862,27 +4267,50 @@ function renderHome(area) {
   }
   area.appendChild(panel);
 
-  // 4. More of what you like (Square Carousel)
-  if (items.length > 6) {
+  // 4. Rekomendasi Untuk Anda (Dinamis & berbeda tiap waktu sesuai genre)
+  const recItems = state.recCache[state.genre] || [];
+  if (state.recLoading || recItems.length || items.length > 5) {
+    const gLabel = (GENRES.find(x => x.id === state.genre) || GENRES[0]).label;
     const mHead = document.createElement("div");
     mHead.className = "section-head";
-    mHead.innerHTML = `<span class="section-title">Rekomendasi Untuk Anda</span>`;
+    mHead.innerHTML = `<span class="section-title">Rekomendasi • ${gLabel}</span>`;
+
+    const refBtn = document.createElement("button");
+    refBtn.type = "button";
+    refBtn.className = "quick-search-trigger";
+    refBtn.title = "Muat saran musik baru";
+    refBtn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16"/><path d="M8 16H3v5"/></svg><span>Acak Saran</span>`;
+    refBtn.onclick = () => {
+      toast(`Memperbarui saran ${gLabel}...`, "info", 1800);
+      loadRecommendations(state.genre, true);
+    };
+    mHead.appendChild(refBtn);
     area.appendChild(mHead);
 
     const car = document.createElement("div");
     car.className = "carousel";
-    items.slice(6, 13).forEach(item => {
-      const sc = document.createElement("div"); sc.className = "square-card";
-      sc.onclick = () => playTrack(item, items);
-      const cov = document.createElement("div"); cov.className = "square-cover";
-      const im = document.createElement("img"); im.loading = "lazy"; im.src = item.thumbnail || FALLBACK_THUMB; im.onerror = () => { im.onerror = null; im.src = FALLBACK_THUMB; };
-      const sp = document.createElement("div"); sp.className = "square-play"; sp.innerHTML = ICON.play;
-      cov.append(im, sp);
-      const st = document.createElement("div"); st.className = "square-title"; st.textContent = item.title;
-      const ss = document.createElement("div"); ss.className = "square-sub"; ss.textContent = item.uploader || "YouTube";
-      sc.append(cov, st, ss);
-      car.appendChild(sc);
-    });
+    const listToShow = recItems.length ? recItems : shuffleArray(items.slice(4));
+    if (state.recLoading && !listToShow.length) {
+      for (let k = 0; k < 4; k++) {
+        const sk = document.createElement("div");
+        sk.className = "square-card";
+        sk.innerHTML = `<div class="square-cover sk-row" style="height:136px"></div>`;
+        car.appendChild(sk);
+      }
+    } else {
+      listToShow.forEach(item => {
+        const sc = document.createElement("div"); sc.className = "square-card";
+        sc.onclick = () => playTrack(item, listToShow);
+        const cov = document.createElement("div"); cov.className = "square-cover";
+        const im = document.createElement("img"); im.loading = "lazy"; im.src = item.thumbnail || FALLBACK_THUMB; im.onerror = () => { im.onerror = null; im.src = FALLBACK_THUMB; };
+        const sp = document.createElement("div"); sp.className = "square-play"; sp.innerHTML = ICON.play;
+        cov.append(im, sp);
+        const st = document.createElement("div"); st.className = "square-title"; st.textContent = item.title;
+        const ss = document.createElement("div"); ss.className = "square-sub"; ss.textContent = item.uploader || "YouTube";
+        sc.append(cov, st, ss);
+        car.appendChild(sc);
+      });
+    }
     area.appendChild(car);
   }
 }
@@ -4253,14 +4681,21 @@ async function fetchLyricsForTrack(track) {
 
   try {
     let found = null;
-    if (artist && song) {
-      const u1 = "https://lrclib.net/api/get?" + new URLSearchParams({ artist_name: artist, track_name: song });
-      const r1 = await fetch(u1).catch(() => null);
-      if (r1 && r1.ok) {
-        const d1 = await r1.json().catch(() => null);
-        if (d1 && (d1.syncedLyrics || d1.plainLyrics)) found = d1;
+    const durSec = Math.round(getActiveDuration() || parseDurationStr(track.duration) || 0);
+    // 1. Coba endpoint backend /api/lyrics terlebih dahulu (lebih akurat + ter-cache)
+    const apiUrl = "/api/lyrics?" + new URLSearchParams({
+      title: track.title || "",
+      artist: track.uploader || "",
+      duration: String(durSec)
+    });
+    const rApi = await fetch(apiUrl).catch(() => null);
+    if (rApi && rApi.ok) {
+      const dApi = await rApi.json().catch(() => null);
+      if (dApi && dApi.found && (dApi.syncedLyrics || dApi.plainLyrics)) {
+        found = dApi;
       }
     }
+    // 2. Fallback langsung ke LRCLIB dari browser dengan skor kecocokan durasi
     if (!found) {
       const q = artist ? `${artist} ${song}` : raw;
       const u2 = "https://lrclib.net/api/search?" + new URLSearchParams({ q });
@@ -4268,7 +4703,18 @@ async function fetchLyricsForTrack(track) {
       if (r2 && r2.ok) {
         const list = await r2.json().catch(() => []);
         if (Array.isArray(list) && list.length) {
-          found = list.find(x => x.syncedLyrics) || list.find(x => x.plainLyrics) || null;
+          let best = null, bestScore = -1;
+          list.forEach(item => {
+            let sc = item.syncedLyrics ? 35 : (item.plainLyrics ? 10 : -1);
+            if (sc < 0) return;
+            if (durSec > 0 && item.duration > 0) {
+              const diff = Math.abs(item.duration - durSec);
+              sc += diff <= 4 ? 25 : diff <= 12 ? 12 : -Math.min(20, diff * 0.35);
+            }
+            if (song && (item.trackName || "").toLowerCase().includes(song.toLowerCase())) sc += 20;
+            if (sc > bestScore) { bestScore = sc; best = item; }
+          });
+          found = best;
         }
       }
     }
@@ -4302,6 +4748,113 @@ async function fetchLyricsForTrack(track) {
 
 $("npTabLyrics").onclick = () => setNpExtraView("lyrics");
 $("npTabWave").onclick = () => setNpExtraView("wave");
+
+
+/* ===== Repeat, Shuffle & Queue Drawer ===== */
+function syncModeControls() {
+  const sBtn = $("npShuffleBtn");
+  const rBtn = $("npRepeatBtn");
+  const rLbl = $("npRepeatLabel");
+  const qLbl = $("npQueueLabel");
+  if (sBtn) sBtn.classList.toggle("active", state.shuffle);
+  if (rBtn) {
+    rBtn.classList.toggle("active", state.repeat !== "off");
+    if (rLbl) {
+      rLbl.innerHTML = state.repeat === "one"
+        ? `Ulangi <span class="np-repeat-badge">1</span>`
+        : state.repeat === "all" ? "Ulangi Semua" : "Ulangi";
+    }
+  }
+  if (qLbl) qLbl.textContent = `Antrean (${state.queue.length})`;
+}
+
+function openQueueDrawer() {
+  renderQueueDrawer();
+  $("npQueueDrawer")?.classList.add("open");
+  $("npQueueBackdrop")?.classList.add("open");
+}
+
+function closeQueueDrawer() {
+  $("npQueueDrawer")?.classList.remove("open");
+  $("npQueueBackdrop")?.classList.remove("open");
+}
+
+function renderQueueDrawer() {
+  const list = $("npQueueList");
+  const title = $("npQueueHeadTitle");
+  if (!list) return;
+  if (title) title.textContent = `Antrean Putar (${state.queue.length})`;
+  list.innerHTML = "";
+  if (!state.queue.length) {
+    list.innerHTML = `<div style="text-align:center;color:rgba(255,255,255,.6);padding:1.4rem 0;font-size:.82rem;">Antrean putar masih kosong.</div>`;
+    return;
+  }
+  state.queue.forEach((item, idx) => {
+    const row = document.createElement("div");
+    const isCur = state.currentTrack && state.currentTrack.url === item.url;
+    row.className = `np-q-item${isCur ? " active" : ""}`;
+    row.onclick = () => {
+      playTrack(item, state.queue, true);
+      renderQueueDrawer();
+    };
+    const img = document.createElement("img");
+    img.src = item.thumbnail || FALLBACK_THUMB;
+    img.onerror = () => { img.onerror = null; img.src = FALLBACK_THUMB; };
+    const meta = document.createElement("div");
+    meta.className = "np-q-meta";
+    const t = document.createElement("div");
+    t.className = "np-q-title";
+    t.textContent = item.title || "Lagu";
+    const s = document.createElement("div");
+    s.className = "np-q-sub";
+    s.textContent = `${item.uploader || "YouTube"}${item.duration ? " • " + item.duration : ""}`;
+    meta.append(t, s);
+
+    const del = document.createElement("button");
+    del.type = "button";
+    del.className = "np-q-del";
+    del.textContent = "×";
+    del.title = "Hapus dari antrean";
+    del.onclick = e => {
+      e.stopPropagation();
+      state.queue.splice(idx, 1);
+      syncModeControls();
+      renderQueueDrawer();
+      renderCoverFlow(0);
+    };
+    row.append(img, meta, del);
+    list.appendChild(row);
+  });
+}
+
+$("npShuffleBtn").onclick = () => {
+  state.shuffle = !state.shuffle;
+  syncModeControls();
+  toast(state.shuffle ? "Mode acak aktif." : "Mode acak dimatikan.", "info", 1600);
+};
+$("npRepeatBtn").onclick = () => {
+  const order = ["off", "all", "one"];
+  state.repeat = order[(order.indexOf(state.repeat) + 1) % order.length];
+  syncModeControls();
+  const msg = state.repeat === "one" ? "Ulangi 1 lagu." : state.repeat === "all" ? "Ulangi semua antrean." : "Ulangi dimatikan.";
+  toast(msg, "info", 1600);
+};
+$("npQueueBtn").onclick = openQueueDrawer;
+$("npQueueCloseBtn").onclick = closeQueueDrawer;
+$("npQueueBackdrop").onclick = closeQueueDrawer;
+$("npQueueShuffleBtn").onclick = () => {
+  if (state.queue.length < 2) return;
+  const cur = state.currentTrack;
+  const rest = state.queue.filter(x => !cur || x.url !== cur.url);
+  for (let i = rest.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [rest[i], rest[j]] = [rest[j], rest[i]];
+  }
+  state.queue = cur ? [cur, ...rest] : rest;
+  renderQueueDrawer();
+  renderCoverFlow(0);
+  toast("Urutan antrean diacak ulang.", "success", 1600);
+};
 
 /* Boot */
 initSliders();
