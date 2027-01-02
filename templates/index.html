@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#121114">
-<title>Converter Lagu — MP3 &amp; MP4</title>
+<title>Velora — MP3 &amp; MP4</title>
 <style>
 :root {
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
@@ -233,7 +233,7 @@ button:disabled { opacity: 0.65; cursor: not-allowed; }
   }
 }
 
-/* Clean Desktop Top Bar (Only Converter Lagu + MP3 & MP4) */
+/* Clean Desktop Top Bar (Only Velora + MP3 & MP4) */
 .desktop-top-bar { display: none; }
 
 @media (min-width: 900px) {
@@ -412,17 +412,34 @@ button:disabled { opacity: 0.65; cursor: not-allowed; }
 }
 
 .brand-avatar {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #e86b3a, #c84b86);
+  overflow: hidden;
   display: grid;
   place-items: center;
-  color: #fff;
-  font-weight: 800;
-  font-size: 0.85rem;
+  flex-shrink: 0;
+  background: #14161c;
   border: 1px solid rgba(255, 255, 255, 0.45);
-  box-shadow: 0 6px 14px -6px rgba(232, 107, 58, 0.5);
+  box-shadow: 0 6px 16px -6px rgba(244, 63, 94, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.brand-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.top-bar-logo {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  object-fit: cover;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 0.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
 }
 
 .brand-title {
@@ -2462,6 +2479,318 @@ body { padding-bottom: calc(9.8rem + env(safe-area-inset-bottom, 0px)); }
   pointer-events: auto;
 }
 
+
+/* ========== CUSTOM PLAYLISTS, LYRIC CARD & LISTENING STATS ========== */
+.pl-section {
+  display: grid;
+  gap: 0.65rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.pl-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+@media (min-width: 620px) {
+  .pl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.pl-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.65rem;
+  border-radius: 18px;
+  background: var(--glass-card);
+  border: 1px solid var(--glass-border-soft);
+  box-shadow: var(--glass-shine);
+  cursor: pointer;
+  min-width: 0;
+  transition: background-color 0.2s ease, transform 0.16s var(--bounce);
+}
+
+.pl-card:hover { background: var(--glass-card-hover); transform: translateY(-1px); }
+
+.pl-cover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/10;
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(232, 107, 58, 0.35), rgba(200, 75, 134, 0.30));
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.pl-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pl-name {
+  font-size: 0.84rem;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pl-count {
+  font-size: 0.7rem;
+  color: var(--text-soft);
+}
+
+.pl-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+/* Stats Summary Card */
+.stats-card {
+  border-radius: 22px;
+  padding: 0.9rem;
+  background: linear-gradient(135deg, rgba(232, 107, 58, 0.16), rgba(92, 30, 58, 0.16));
+  border: 1px solid var(--glass-border-soft);
+  box-shadow: var(--glass-shine);
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.stats-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.stats-kpi {
+  border-radius: 14px;
+  padding: 0.6rem 0.5rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  text-align: center;
+  min-width: 0;
+}
+
+.stats-val {
+  font-size: 0.96rem;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stats-lbl {
+  font-size: 0.66rem;
+  color: var(--text-soft);
+  margin-top: 0.1rem;
+}
+
+.stats-top-list {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.stats-top-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.4rem 0.5rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  cursor: pointer;
+  min-width: 0;
+}
+
+.stats-top-row:hover { background: var(--glass-card-hover); }
+
+.stats-rank {
+  width: 20px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #ff9c73;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.stats-top-info {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.stats-top-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stats-top-sub {
+  font-size: 0.66rem;
+  color: var(--text-soft);
+}
+
+.stats-play-cnt {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-soft);
+  padding: 0.14rem 0.48rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.10);
+  flex-shrink: 0;
+}
+
+/* Playlist Modal Inputs & Lists */
+.pl-input-row {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.pl-input {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--glass-border-soft);
+  padding: 0 0.9rem;
+  font-size: 0.84rem;
+  color: var(--text);
+  outline: none;
+}
+
+.pl-input::placeholder { color: var(--text-faint); }
+
+.pl-btn-primary {
+  height: 38px;
+  padding: 0 0.95rem;
+  border-radius: 999px;
+  background: rgba(232, 107, 58, 0.82);
+  border: 1px solid rgba(255, 200, 170, 0.55);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.pl-modal-list {
+  display: grid;
+  gap: 0.4rem;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.pl-modal-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pl-modal-item:hover { background: rgba(255, 255, 255, 0.16); }
+
+/* Lyric Card Modal */
+.lc-modal {
+  width: min(100%, 420px);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.lc-preview-wrap {
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.lc-canvas {
+  width: min(100%, 270px);
+  aspect-ratio: 4/5;
+  border-radius: 18px;
+  box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.65);
+  display: block;
+}
+
+.lc-lines-pick {
+  display: grid;
+  gap: 0.28rem;
+  max-height: 150px;
+  overflow-y: auto;
+  padding: 0.25rem;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.lc-pick-btn {
+  text-align: left;
+  padding: 0.38rem 0.6rem;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.76);
+  background: transparent;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.lc-pick-btn.selected {
+  background: rgba(232, 107, 58, 0.28);
+  border-color: rgba(255, 178, 142, 0.6);
+  color: #fff;
+  font-weight: 700;
+}
+
+.lc-theme-row {
+  display: flex;
+  gap: 0.4rem;
+  justify-content: center;
+}
+
+.lc-theme-chip {
+  height: 30px;
+  padding: 0 0.78rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--text-soft);
+}
+
+.lc-theme-chip.active {
+  background: rgba(255, 255, 255, 0.28);
+  border-color: rgba(255, 255, 255, 0.7);
+  color: var(--text);
+}
+
+.np-extra-tabs-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
 </style>
 </head>
 <body>
@@ -2474,7 +2803,7 @@ body { padding-bottom: calc(9.8rem + env(safe-area-inset-bottom, 0px)); }
 
 <div class="spatial-stage">
   <div class="desktop-top-bar" aria-hidden="true">
-    <span>Converter Lagu</span>
+    <span style="display:inline-flex;align-items:center;"><img class="top-bar-logo" src="data:image/jpeg;base64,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" alt="Logo Velora" />Velora</span>
     <span>MP3 &amp; MP4</span>
   </div>
 
@@ -2503,8 +2832,8 @@ body { padding-bottom: calc(9.8rem + env(safe-area-inset-bottom, 0px)); }
   <main class="window glass" id="mainWindow" data-active-view="home">
     <header class="window-header">
       <div class="brand-inline">
-        <div class="brand-avatar" aria-hidden="true">♪</div>
-        <span class="brand-title">Converter Lagu</span>
+        <div class="brand-avatar"><img src="data:image/jpeg;base64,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" alt="Logo Velora" /></div>
+        <span class="brand-title">Velora</span>
       </div>
       <div class="header-actions">
         <div class="seg mode-seg" id="mediaModeSeg" role="group" aria-label="Pilih mode unduhan">
@@ -2568,7 +2897,7 @@ body { padding-bottom: calc(9.8rem + env(safe-area-inset-bottom, 0px)); }
     </button>
     <div class="np-brand">
       <span class="np-brand-dot"></span>
-      <span id="npModeLabel">Converter Lagu</span>
+      <span id="npModeLabel">Velora</span>
     </div>
     <button id="npTopFavBtn" class="np-icon-btn" type="button" aria-label="Sukai lagu" title="Favorit"></button>
   </div>
@@ -2582,9 +2911,15 @@ body { padding-bottom: calc(9.8rem + env(safe-area-inset-bottom, 0px)); }
     </div>
 
     <div class="np-media-extra" aria-live="polite">
-      <div id="npExtraTabs" class="np-extra-tabs hidden-panel">
-        <button id="npTabLyrics" type="button" class="np-extra-tab active">Lirik</button>
-        <button id="npTabWave" type="button" class="np-extra-tab">Gelombang</button>
+      <div id="npExtraTabsWrap" class="np-extra-tabs-wrap">
+        <div id="npExtraTabs" class="np-extra-tabs hidden-panel">
+          <button id="npTabLyrics" type="button" class="np-extra-tab active">Lirik</button>
+          <button id="npTabWave" type="button" class="np-extra-tab">Gelombang</button>
+        </div>
+        <button id="npLyricCardBtn" type="button" class="np-extra-tab hidden-panel" style="background:rgba(232,107,58,0.28);border:1px solid rgba(255,178,142,0.5);color:#fff;display:inline-flex;align-items:center;gap:0.28rem;" title="Buat kartu lirik untuk dibagikan">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10h8M8 14h5"/></svg>
+          <span>Kartu Lirik</span>
+        </button>
       </div>
       <div class="np-lyrics-box">
         <div id="npLyricsLoading" class="np-lyrics-loading hidden-panel">
@@ -2619,6 +2954,10 @@ body { padding-bottom: calc(9.8rem + env(safe-area-inset-bottom, 0px)); }
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h14M3 12h14M3 18h10"/><circle cx="19" cy="18" r="2.2"/></svg>
         <span id="npQueueLabel">Antrean (0)</span>
       </button>
+      <button id="npAddPlBtn" class="np-mode-btn" type="button" aria-label="Simpan ke playlist" title="Simpan ke Playlist">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        <span>Playlist</span>
+      </button>
     </div>
 
     <div class="np-dock">
@@ -2649,7 +2988,7 @@ body { padding-bottom: calc(9.8rem + env(safe-area-inset-bottom, 0px)); }
     </div>
   </div>
 
-  <div class="np-foot">MP3 &amp; MP4 • Converter Lagu</div>
+  <div class="np-foot">MP3 &amp; MP4 • Velora</div>
 
   <div id="npQueueBackdrop" class="np-queue-backdrop"></div>
   <div id="npQueueDrawer" class="np-queue-drawer" role="dialog" aria-label="Antrean Putar">
@@ -2703,6 +3042,42 @@ body { padding-bottom: calc(9.8rem + env(safe-area-inset-bottom, 0px)); }
   </div>
 </div>
 
+<!-- Playlist Picker / Creator Modal -->
+<div id="playlistModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="plModalTitle">
+  <div class="modal-glass">
+    <div class="modal-head">
+      <h3 id="plModalTitle">Simpan ke Playlist</h3>
+      <button id="closePlModalBtn" class="circle-btn" type="button" aria-label="Tutup">×</button>
+    </div>
+    <div class="pl-input-row">
+      <input id="plNameInput" class="pl-input" type="text" placeholder="Nama playlist baru..." maxlength="40">
+      <button id="plCreateBtn" class="pl-btn-primary" type="button">+ Buat</button>
+    </div>
+    <div id="plModalList" class="pl-modal-list"></div>
+  </div>
+</div>
+
+<!-- Lyric Card Share Modal -->
+<div id="lyricCardModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lcModalTitle">
+  <div class="modal-glass lc-modal">
+    <div class="modal-head">
+      <h3 id="lcModalTitle">Kartu Lirik</h3>
+      <button id="closeLcModalBtn" class="circle-btn" type="button" aria-label="Tutup">×</button>
+    </div>
+    <div class="lc-preview-wrap">
+      <canvas id="lcCanvas" class="lc-canvas" width="1080" height="1350"></canvas>
+    </div>
+    <div class="lc-theme-row">
+      <button type="button" class="lc-theme-chip active" data-lc-theme="sunset">Senja</button>
+      <button type="button" class="lc-theme-chip" data-lc-theme="night">Malam</button>
+      <button type="button" class="lc-theme-chip" data-lc-theme="glass">Kaca</button>
+    </div>
+    <div style="font-size:0.72rem;color:var(--text-soft);text-align:center;">Pilih hingga 4 baris lirik:</div>
+    <div id="lcLinesPick" class="lc-lines-pick"></div>
+    <button id="lcDownloadBtn" class="pl-btn-primary" type="button" style="width:100%;height:42px;">Unduh Kartu (PNG)</button>
+  </div>
+</div>
+
 <script>
 const $ = id => document.getElementById(id);
 const store = {
@@ -2711,7 +3086,7 @@ const store = {
   del: k => { try { localStorage.removeItem(k); } catch {} }
 };
 const YT_RE = /^https?:\/\/(www\.|m\.|music\.)?(youtube\.com|youtu\.be)\/.+/i;
-const KEYS = { theme: "lg_theme_v2", favs: "lg_favs_v1", history: "lg_history_v1", prefs: "lg_prefs_v1" };
+const KEYS = { theme: "lg_theme_v2", favs: "lg_favs_v1", history: "lg_history_v1", prefs: "lg_prefs_v1", playlists: "lg_playlists_v1", stats: "lg_stats_v1" };
 const GENRES = [
   {
     id: "all", label: "ALL GENRES",
@@ -2862,6 +3237,9 @@ let state = {
   recCache: {},
   recLoading: false,
   favs: readJSON(KEYS.favs, []),
+  playlists: readJSON(KEYS.playlists, []),
+  stats: readJSON(KEYS.stats, { totalSec: 0, totalPlays: 0, plays: {}, genres: {} }),
+  activePlaylistId: null,
   history: readJSON(KEYS.history, []),
   prefs: readJSON(KEYS.prefs, { format: "mp3", quality: "high", onlyVideo: true }),
   theme: store.get(KEYS.theme) || "glass-dark",
@@ -3147,9 +3525,9 @@ function updateMediaSessionMetadata(track) {
   try {
     const thumb = track.thumbnail || "";
     navigator.mediaSession.metadata = new MediaMetadata({
-      title: track.title || "Converter Lagu",
+      title: track.title || "Velora",
       artist: track.uploader || "YouTube",
-      album: "Converter Lagu",
+      album: "Velora",
       artwork: thumb ? [
         { src: thumb, sizes: "480x360", type: "image/jpeg" },
         { src: thumb, sizes: "512x512", type: "image/jpeg" }
@@ -3294,6 +3672,7 @@ function startProgress() {
       $("npSeek").value = String(Math.min(dur, cur));
     }
     syncActiveLyricLine(cur);
+    tickListeningSeconds();
     updateMediaSessionPosition();
   }, 250);
 }
@@ -3451,6 +3830,7 @@ function playTrack(track, queueList = null, shouldOpen = true) {
   $("npSeek").max = String(fDur > 0 ? fDur : 100);
   $("npSeek").value = "0";
 
+  trackPlayStat(track);
   updateMediaSessionMetadata(track);
   updateMediaSessionState();
 
@@ -4323,6 +4703,84 @@ function renderView() {
   if (state.view === "home") return renderHome(area);
 
   if (state.view === "favorites") {
+    // Active Playlist Detail View
+    if (state.activePlaylistId) {
+      const pl = state.playlists.find(p => p.id === state.activePlaylistId);
+      if (pl) {
+        const ph = document.createElement("div"); ph.className = "section-head";
+        const backBtn = document.createElement("button"); backBtn.type = "button"; backBtn.className = "quick-search-trigger";
+        backBtn.textContent = "← Kembali";
+        backBtn.onclick = () => { state.activePlaylistId = null; renderView(); };
+        const pTitle = document.createElement("span"); pTitle.className = "section-title";
+        pTitle.textContent = `${pl.name} (${pl.tracks.length})`;
+        const playAll = document.createElement("button"); playAll.type = "button"; playAll.className = "pl-btn-primary";
+        playAll.style.height = "32px"; playAll.style.fontSize = "0.74rem";
+        playAll.textContent = "Putar Semua";
+        playAll.onclick = () => { if (pl.tracks.length) playTrack(pl.tracks[0], pl.tracks); };
+        ph.append(backBtn, pTitle, playAll);
+        area.appendChild(ph);
+
+        if (!pl.tracks.length) {
+          area.innerHTML += `<div class="empty-glass"><h2>Playlist masih kosong</h2><p>Putar lagu lalu ketuk tombol "+ Playlist" di pemutar layar penuh untuk menambahkan.</p></div>`;
+          return;
+        }
+        const stack = document.createElement("div"); stack.className = "list-stack";
+        pl.tracks.forEach((item, idx) => {
+          const row = document.createElement("div"); row.className = "history-row";
+          const im = document.createElement("img"); im.className = "history-thumb"; im.src = item.thumbnail || FALLBACK_THUMB; im.onerror = () => { im.onerror = null; im.src = FALLBACK_THUMB; };
+          const info = document.createElement("div"); info.className = "history-info"; info.style.cursor = "pointer";
+          info.onclick = () => playTrack(item, pl.tracks);
+          info.innerHTML = `<div class="history-title"></div><div class="history-meta"></div>`;
+          info.children[0].textContent = item.title;
+          info.children[1].textContent = `${item.uploader || "YouTube"}${item.duration ? " • " + item.duration : ""}`;
+          const pb = document.createElement("button"); pb.type = "button"; pb.className = "row-icon-btn"; pb.innerHTML = ICON.play; pb.onclick = () => playTrack(item, pl.tracks);
+          const rm = document.createElement("button"); rm.type = "button"; rm.className = "row-icon-btn"; rm.textContent = "×"; rm.title = "Hapus dari playlist";
+          rm.onclick = () => { pl.tracks.splice(idx, 1); savePlaylists(); renderView(); };
+          row.append(im, info, pb, rm);
+          stack.appendChild(row);
+        });
+        area.appendChild(stack);
+        return;
+      } else {
+        state.activePlaylistId = null;
+      }
+    }
+
+    // 1. Listening Stats Card
+    area.appendChild(buildStatsCard());
+
+    // 2. Custom Playlists Section
+    const plSec = document.createElement("div"); plSec.className = "pl-section";
+    const plHead = document.createElement("div"); plHead.className = "section-head";
+    plHead.innerHTML = `<span class="section-title">Playlist Buatan Sendiri (${state.playlists.length})</span>`;
+    const newPlBtn = document.createElement("button"); newPlBtn.type = "button"; newPlBtn.className = "quick-search-trigger";
+    newPlBtn.textContent = "+ Buat Playlist";
+    newPlBtn.onclick = () => openPlaylistModal(null);
+    plHead.appendChild(newPlBtn);
+    plSec.appendChild(plHead);
+
+    if (state.playlists.length) {
+      const pGrid = document.createElement("div"); pGrid.className = "pl-grid";
+      state.playlists.forEach(pl => {
+        const pc = document.createElement("div"); pc.className = "pl-card";
+        pc.onclick = () => { state.activePlaylistId = pl.id; renderView(); };
+        const cov = document.createElement("div"); cov.className = "pl-cover";
+        if (pl.tracks[0]?.thumbnail) {
+          const im = document.createElement("img"); im.src = pl.tracks[0].thumbnail; im.onerror = () => { im.remove(); };
+          cov.appendChild(im);
+        } else {
+          cov.innerHTML = `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`;
+        }
+        const nm = document.createElement("div"); nm.className = "pl-name"; nm.textContent = pl.name;
+        const cnt = document.createElement("div"); cnt.className = "pl-count"; cnt.textContent = `${pl.tracks.length} lagu`;
+        pc.append(cov, nm, cnt);
+        pGrid.appendChild(pc);
+      });
+      plSec.appendChild(pGrid);
+    }
+    area.appendChild(plSec);
+
+    // 3. Liked Songs Grid
     const h = document.createElement("div"); h.className = "section-head";
     h.innerHTML = `<span class="section-title">Lagu yang Disukai (${state.favs.length})</span>`;
     area.appendChild(h);
@@ -4651,6 +5109,7 @@ async function fetchLyricsForTrack(track) {
   activeLyrics = null;
   lastActiveLyricIdx = -1;
   tabs?.classList.add("hidden-panel");
+  $("npLyricCardBtn")?.classList.add("hidden-panel");
 
   if (lyricsCache.has(key)) {
     const cached = lyricsCache.get(key);
@@ -4659,6 +5118,7 @@ async function fetchLyricsForTrack(track) {
     if (cached && cached.lines.length) {
       renderLyricsDOM(cached);
       tabs?.classList.remove("hidden-panel");
+      $("npLyricCardBtn")?.classList.remove("hidden-panel");
       setNpExtraView("lyrics");
       syncActiveLyricLine(getActiveTime());
     } else {
@@ -4734,6 +5194,7 @@ async function fetchLyricsForTrack(track) {
     if (parsed && parsed.lines.length) {
       renderLyricsDOM(parsed);
       tabs?.classList.remove("hidden-panel");
+      $("npLyricCardBtn")?.classList.remove("hidden-panel");
       setNpExtraView("lyrics");
       syncActiveLyricLine(getActiveTime());
     } else {
@@ -4856,10 +5317,416 @@ $("npQueueShuffleBtn").onclick = () => {
   toast("Urutan antrean diacak ulang.", "success", 1600);
 };
 
+
+/* ===== Listening Stats (Statistik Dengar) ===== */
+let _lastStatTick = 0, _unsavedSec = 0;
+function formatListenTotal(sec) {
+  sec = Math.max(0, Math.floor(sec || 0));
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  if (h > 0) return `${h}j ${m}m`;
+  if (m > 0) return `${m} menit`;
+  return `${sec} dtk`;
+}
+
+function trackPlayStat(track) {
+  if (!track || !track.url) return;
+  if (!state.stats || typeof state.stats !== "object") state.stats = { totalSec: 0, totalPlays: 0, plays: {}, genres: {} };
+  state.stats.totalPlays = (state.stats.totalPlays || 0) + 1;
+  const prev = state.stats.plays[track.url];
+  state.stats.plays[track.url] = {
+    title: track.title || "Lagu",
+    uploader: track.uploader || "YouTube",
+    thumbnail: track.thumbnail || "",
+    duration: track.duration || "",
+    url: track.url,
+    count: (prev?.count || 0) + 1,
+    lastAt: Date.now()
+  };
+  const gLabel = (GENRES.find(x => x.id === state.genre) || GENRES[0]).label;
+  state.stats.genres[gLabel] = (state.stats.genres[gLabel] || 0) + 1;
+  store.set(KEYS.stats, JSON.stringify(state.stats));
+}
+
+function tickListeningSeconds() {
+  if (!state.isPlaying || !state.currentTrack) { _lastStatTick = 0; return; }
+  const now = Date.now();
+  if (!_lastStatTick) { _lastStatTick = now; return; }
+  const delta = (now - _lastStatTick) / 1000;
+  _lastStatTick = now;
+  if (delta > 0 && delta < 3) {
+    state.stats.totalSec = (state.stats.totalSec || 0) + delta;
+    _unsavedSec += delta;
+    if (_unsavedSec >= 10) {
+      _unsavedSec = 0;
+      store.set(KEYS.stats, JSON.stringify(state.stats));
+    }
+  }
+}
+
+function getTopGenreLabel() {
+  const entries = Object.entries(state.stats?.genres || {});
+  if (!entries.length) return "—";
+  entries.sort((a, b) => b[1] - a[1]);
+  return entries[0][0];
+}
+
+function buildStatsCard() {
+  const card = document.createElement("section");
+  card.className = "stats-card";
+  const topSongs = Object.values(state.stats?.plays || {})
+    .sort((a, b) => (b.count || 0) - (a.count || 0))
+    .slice(0, 5);
+
+  const head = document.createElement("div");
+  head.className = "section-head";
+  head.style.marginTop = "0";
+  head.innerHTML = `<span class="section-title">Statistik Dengar</span>`;
+  const resetBtn = document.createElement("button");
+  resetBtn.type = "button";
+  resetBtn.className = "quick-search-trigger";
+  resetBtn.style.height = "28px";
+  resetBtn.style.fontSize = "0.7rem";
+  resetBtn.textContent = "Reset";
+  resetBtn.onclick = () => {
+    state.stats = { totalSec: 0, totalPlays: 0, plays: {}, genres: {} };
+    store.set(KEYS.stats, JSON.stringify(state.stats));
+    renderView();
+    toast("Statistik dengar direset.", "info", 1800);
+  };
+  head.appendChild(resetBtn);
+  card.appendChild(head);
+
+  const kpi = document.createElement("div");
+  kpi.className = "stats-kpi-row";
+  kpi.innerHTML = `
+    <div class="stats-kpi"><div class="stats-val">${formatListenTotal(state.stats?.totalSec)}</div><div class="stats-lbl">Waktu Dengar</div></div>
+    <div class="stats-kpi"><div class="stats-val">${state.stats?.totalPlays || 0}</div><div class="stats-lbl">Lagu Diputar</div></div>
+    <div class="stats-kpi"><div class="stats-val">${getTopGenreLabel()}</div><div class="stats-lbl">Genre Favorit</div></div>
+  `;
+  card.appendChild(kpi);
+
+  if (topSongs.length) {
+    const list = document.createElement("div");
+    list.className = "stats-top-list";
+    topSongs.forEach((s, i) => {
+      const row = document.createElement("div");
+      row.className = "stats-top-row";
+      row.onclick = () => playTrack(s, topSongs);
+      const rk = document.createElement("div"); rk.className = "stats-rank"; rk.textContent = `#${i + 1}`;
+      const info = document.createElement("div"); info.className = "stats-top-info";
+      info.innerHTML = `<div class="stats-top-title"></div><div class="stats-top-sub"></div>`;
+      info.children[0].textContent = s.title;
+      info.children[1].textContent = s.uploader || "YouTube";
+      const cnt = document.createElement("span"); cnt.className = "stats-play-cnt"; cnt.textContent = `${s.count}×`;
+      row.append(rk, info, cnt);
+      list.appendChild(row);
+    });
+    card.appendChild(list);
+  }
+  return card;
+}
+
+/* ===== Custom Playlists (Playlist Buatan Sendiri) ===== */
+let plTargetTrack = null;
+
+function savePlaylists() {
+  store.set(KEYS.playlists, JSON.stringify(state.playlists));
+}
+
+function createPlaylist(name) {
+  const clean = String(name || "").trim();
+  if (!clean) return toast("Masukkan nama playlist dulu.", "info", 1800);
+  const pl = { id: "pl_" + Date.now(), name: clean, tracks: [], createdAt: Date.now() };
+  state.playlists.unshift(pl);
+  savePlaylists();
+  return pl;
+}
+
+function addTrackToPlaylist(plId, track) {
+  const pl = state.playlists.find(p => p.id === plId);
+  if (!pl || !track) return;
+  if (pl.tracks.some(t => t.url === track.url)) {
+    toast(`Sudah ada di "${pl.name}".`, "info", 1800);
+    return;
+  }
+  pl.tracks.unshift({
+    title: track.title,
+    uploader: track.uploader,
+    thumbnail: track.thumbnail,
+    duration: track.duration,
+    url: track.url
+  });
+  savePlaylists();
+  toast(`Ditambahkan ke "${pl.name}".`, "success", 2000);
+}
+
+function openPlaylistModal(track = null) {
+  plTargetTrack = track;
+  $("plModalTitle").textContent = track ? "Simpan ke Playlist" : "Kelola Playlist";
+  $("plNameInput").value = "";
+  renderPlaylistModalList();
+  $("playlistModal").classList.add("open");
+}
+
+function closePlaylistModal() {
+  $("playlistModal").classList.remove("open");
+  plTargetTrack = null;
+}
+
+function renderPlaylistModalList() {
+  const list = $("plModalList");
+  if (!list) return;
+  list.innerHTML = "";
+  if (!state.playlists.length) {
+    list.innerHTML = `<div style="text-align:center;color:var(--text-soft);font-size:0.8rem;padding:0.9rem 0;">Belum ada playlist. Buat yang pertama di atas!</div>`;
+    return;
+  }
+  state.playlists.forEach(pl => {
+    const item = document.createElement("div");
+    item.className = "pl-modal-item";
+    item.onclick = () => {
+      if (plTargetTrack) {
+        addTrackToPlaylist(pl.id, plTargetTrack);
+        closePlaylistModal();
+      } else {
+        state.activePlaylistId = pl.id;
+        closePlaylistModal();
+        setView("favorites");
+      }
+    };
+    const left = document.createElement("span");
+    left.textContent = `${pl.name} (${pl.tracks.length})`;
+    left.style.cssText = "white-space:nowrap;overflow:hidden;text-overflow:ellipsis;";
+    const del = document.createElement("button");
+    del.type = "button";
+    del.className = "np-q-del";
+    del.textContent = "×";
+    del.title = "Hapus playlist";
+    del.onclick = e => {
+      e.stopPropagation();
+      state.playlists = state.playlists.filter(x => x.id !== pl.id);
+      if (state.activePlaylistId === pl.id) state.activePlaylistId = null;
+      savePlaylists();
+      renderPlaylistModalList();
+      if (state.view === "favorites") renderView();
+    };
+    item.append(left, del);
+    list.appendChild(item);
+  });
+}
+
+$("npAddPlBtn").onclick = () => {
+  if (!state.currentTrack) return toast("Putar lagu dulu untuk menyimpan ke playlist.", "info");
+  openPlaylistModal(state.currentTrack);
+};
+$("closePlModalBtn").onclick = closePlaylistModal;
+$("playlistModal").onclick = e => { if (e.target === $("playlistModal")) closePlaylistModal(); };
+$("plCreateBtn").onclick = () => {
+  const pl = createPlaylist($("plNameInput").value);
+  if (!pl) return;
+  $("plNameInput").value = "";
+  if (plTargetTrack) {
+    addTrackToPlaylist(pl.id, plTargetTrack);
+    closePlaylistModal();
+  } else {
+    renderPlaylistModalList();
+    if (state.view === "favorites") renderView();
+    toast(`Playlist "${pl.name}" dibuat.`, "success", 1800);
+  }
+};
+
+/* ===== Shareable Lyrics Card (Kartu Lirik PNG) ===== */
+let lcSelectedIdxs = [];
+let lcTheme = "sunset";
+
+function openLyricCardModal() {
+  if (!state.currentTrack || !activeLyrics?.lines?.length) {
+    return toast("Lirik belum tersedia untuk lagu ini.", "info");
+  }
+  // Pre-select active lyric line + 1 next line
+  const curIdx = Math.max(0, lastActiveLyricIdx);
+  lcSelectedIdxs = [];
+  for (let i = curIdx; i < Math.min(activeLyrics.lines.length, curIdx + 2); i++) {
+    lcSelectedIdxs.push(i);
+  }
+  const pickWrap = $("lcLinesPick");
+  pickWrap.innerHTML = "";
+  activeLyrics.lines.forEach((line, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `lc-pick-btn${lcSelectedIdxs.includes(idx) ? " selected" : ""}`;
+    btn.textContent = line.text;
+    btn.onclick = () => {
+      if (lcSelectedIdxs.includes(idx)) {
+        if (lcSelectedIdxs.length > 1) lcSelectedIdxs = lcSelectedIdxs.filter(x => x !== idx);
+      } else {
+        if (lcSelectedIdxs.length >= 4) return toast("Maksimal 4 baris lirik.", "info", 1400);
+        lcSelectedIdxs.push(idx);
+        lcSelectedIdxs.sort((a, b) => a - b);
+      }
+      pickWrap.querySelectorAll(".lc-pick-btn").forEach((b, i) => b.classList.toggle("selected", lcSelectedIdxs.includes(i)));
+      drawLyricCardCanvas();
+    };
+    pickWrap.appendChild(btn);
+  });
+  drawLyricCardCanvas();
+  $("lyricCardModal").classList.add("open");
+}
+
+function closeLyricCardModal() {
+  $("lyricCardModal").classList.remove("open");
+}
+
+function wrapCanvasText(ctx, text, maxWidth) {
+  const words = text.split(/\s+/);
+  const lines = [];
+  let cur = "";
+  words.forEach(w => {
+    const test = cur ? cur + " " + w : w;
+    if (ctx.measureText(test).width > maxWidth && cur) {
+      lines.push(cur);
+      cur = w;
+    } else {
+      cur = test;
+    }
+  });
+  if (cur) lines.push(cur);
+  return lines;
+}
+
+function drawLyricCardCanvas() {
+  const canvas = $("lcCanvas");
+  const t = state.currentTrack;
+  if (!canvas || !t) return;
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+
+  // Background gradient per chosen style
+  const grad = ctx.createLinearGradient(0, 0, W, H);
+  if (lcTheme === "night") {
+    grad.addColorStop(0, "#141225");
+    grad.addColorStop(0.55, "#1d1426");
+    grad.addColorStop(1, "#0b0a10");
+  } else if (lcTheme === "glass") {
+    grad.addColorStop(0, "#5e4c41");
+    grad.addColorStop(0.5, "#3a2f2d");
+    grad.addColorStop(1, "#1e1a1c");
+  } else {
+    grad.addColorStop(0, "#a83d2e");
+    grad.addColorStop(0.52, "#6c244c");
+    grad.addColorStop(1, "#18101c");
+  }
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Soft ambient glowing orbs
+  const drawGlow = (x, y, r, color) => {
+    const rg = ctx.createRadialGradient(x, y, 0, x, y, r);
+    rg.addColorStop(0, color);
+    rg.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = rg;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  };
+  drawGlow(W * 0.2, H * 0.18, 460, lcTheme === "night" ? "rgba(116,90,255,0.28)" : "rgba(255,156,96,0.34)");
+  drawGlow(W * 0.82, H * 0.80, 520, "rgba(244,63,94,0.26)");
+
+  // Frosted Glass Inner Card
+  const pad = 72;
+  const rx = pad, ry = 130, rw = W - pad * 2, rh = H - 260;
+  ctx.fillStyle = lcTheme === "glass" ? "rgba(255,255,255,0.14)" : "rgba(255,255,255,0.10)";
+  ctx.strokeStyle = "rgba(255,255,255,0.36)";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(rx, ry, rw, rh, 56);
+  else ctx.rect(rx, ry, rw, rh);
+  ctx.fill();
+  ctx.stroke();
+
+  // Top Quote Mark
+  ctx.fillStyle = "rgba(255,255,255,0.55)";
+  ctx.font = "800 120px system-ui, sans-serif";
+  ctx.textAlign = "left";
+  ctx.fillText("“", rx + 62, ry + 138);
+
+  // Selected Lyric Lines
+  const selected = lcSelectedIdxs.map(i => activeLyrics.lines[i]?.text).filter(Boolean);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "800 58px -apple-system, BlinkMacSystemFont, system-ui, sans-serif";
+  ctx.textAlign = "left";
+  const maxTextW = rw - 130;
+  const wrapped = [];
+  selected.forEach(line => {
+    wrapCanvasText(ctx, line, maxTextW).forEach(w => wrapped.push(w));
+  });
+  const lineH = 78;
+  const totalTextH = wrapped.length * lineH;
+  let startY = Math.max(ry + 250, ry + (rh - 220 - totalTextH) / 2 + 40);
+  wrapped.slice(0, 8).forEach(l => {
+    ctx.fillText(l, rx + 65, startY);
+    startY += lineH;
+  });
+
+  // Divider line
+  ctx.strokeStyle = "rgba(255,255,255,0.22)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(rx + 65, ry + rh - 185);
+  ctx.lineTo(rx + rw - 65, ry + rh - 185);
+  ctx.stroke();
+
+  // Track Info Footer
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "800 38px -apple-system, BlinkMacSystemFont, system-ui, sans-serif";
+  const tDisp = String(t.title || "Lagu").slice(0, 32);
+  ctx.fillText(tDisp, rx + 65, ry + rh - 115);
+
+  ctx.fillStyle = "rgba(255,255,255,0.75)";
+  ctx.font = "600 28px -apple-system, BlinkMacSystemFont, system-ui, sans-serif";
+  const aDisp = String(t.uploader || "YouTube").slice(0, 36);
+  ctx.fillText(aDisp, rx + 65, ry + rh - 70);
+
+  // Subtle app badge bottom
+  ctx.fillStyle = "rgba(255,255,255,0.52)";
+  ctx.font = "700 26px -apple-system, BlinkMacSystemFont, system-ui, sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText("♪ Velora", W / 2, H - 56);
+}
+
+$("npLyricCardBtn").onclick = openLyricCardModal;
+$("closeLcModalBtn").onclick = closeLyricCardModal;
+$("lyricCardModal").onclick = e => { if (e.target === $("lyricCardModal")) closeLyricCardModal(); };
+document.querySelectorAll("[data-lc-theme]").forEach(btn => {
+  btn.onclick = () => {
+    lcTheme = btn.dataset.lcTheme;
+    document.querySelectorAll("[data-lc-theme]").forEach(b => b.classList.toggle("active", b === btn));
+    drawLyricCardCanvas();
+  };
+});
+$("lcDownloadBtn").onclick = () => {
+  const canvas = $("lcCanvas");
+  if (!canvas) return;
+  try {
+    const a = document.createElement("a");
+    const safeName = (state.currentTrack?.title || "kartu-lirik").replace(/[\\/*?:"<>|]/g, "").trim().slice(0, 40) || "kartu-lirik";
+    a.download = `${safeName}.png`;
+    a.href = canvas.toDataURL("image/png");
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    toast("Kartu lirik berhasil diunduh!", "success", 2200);
+  } catch {
+    toast("Gagal mengunduh kartu lirik.", "error");
+  }
+};
+
 /* Boot */
 initSliders();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncSliders);
 loadGenre("all");
 </script>
+
 </body>
 </html>
