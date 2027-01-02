@@ -1285,7 +1285,7 @@ button:disabled { opacity: 0.65; cursor: not-allowed; }
 .switch.on .switch-knob { transform: translateX(20px); }
 .danger-pill { height: 38px; border-radius: 999px; background: rgba(225,29,72,0.18); border: 1px solid rgba(225,29,72,0.38); color: #fb7185; font-weight: 700; font-size: 0.84rem; }
 
-.window-foot { text-align: center; font-size: 0.72rem; color: var(--text-faint); }
+.window-foot { text-align: center; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.02em; color: var(--text-soft); }
 
 /* Separate Home vs Search layout & balanced proportions */
 .window[data-active-view="home"] .search-form,
@@ -2884,7 +2884,7 @@ body { padding-bottom: calc(9.8rem + env(safe-area-inset-bottom, 0px)); }
 
     <div id="contentArea"></div>
 
-    <div class="window-foot">Gunakan untuk konten milik sendiri atau yang diizinkan untuk diunduh.</div>
+    <div class="window-foot">Velora</div>
   </main>
 </div>
 
@@ -3006,7 +3006,7 @@ body { padding-bottom: calc(9.8rem + env(safe-area-inset-bottom, 0px)); }
     </div>
   </div>
 
-  <div class="np-foot">MP3 &amp; MP4 • Velora</div>
+  <div class="np-foot">Velora</div>
 
   <div id="npQueueBackdrop" class="np-queue-backdrop"></div>
   <div id="npQueueDrawer" class="np-queue-drawer" role="dialog" aria-label="Antrean Putar">
@@ -5622,6 +5622,10 @@ function drawLyricCardCanvas() {
   if (!canvas || !t) return;
   const ctx = canvas.getContext("2d");
   const W = canvas.width, H = canvas.height;
+  // Always wipe previous frame completely so transparent photos never stack/double
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = "#0b0a10";
+  ctx.fillRect(0, 0, W, H);
 
   // Background: custom user photo (cover-fit) or gradient preset
   if (lcTheme === "photo" && lcCustomImg) {
@@ -5756,6 +5760,7 @@ $("lcPhotoInput").onchange = e => {
   reader.onload = ev => {
     const img = new Image();
     img.onload = () => {
+      lcCustomImg = null;
       lcCustomImg = img;
       lcTheme = "photo";
       document.querySelectorAll("[data-lc-theme]").forEach(b => b.classList.toggle("active", b.dataset.lcTheme === "photo"));
